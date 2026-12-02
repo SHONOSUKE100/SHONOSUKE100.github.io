@@ -1,7 +1,7 @@
 ---
 title: "What Lies Beyond a Cache Miss: Inside Lakebase's Storage Design"
 locale: en
-description: "Why doesn't Postgres get slow when it gives up its local disk? I follow storage disaggregation, the WAL, and page reconstruction, and build a toy page store in Python to think it through."
+description: "Why doesn't Postgres get slow when it gives up its local disk? I follow storage disaggregation, the WAL, and page reconstruction, build a toy page store in Python, and check the results on the real Neon."
 publishedAt: 2026-12-02
 category: "engineering-systems"
 tags: ["database", "storage", "cache"]
@@ -262,13 +262,61 @@ To sum up, more images mean less work at read time, but they also add storage, p
 
 That said, I measured bytes and redo record counts, not latency. The cost of a single redo depends on the kind of WAL record, and I didn't account for I/O, compression, or caching. This is not a reproduction of Lakebase's performance, but a model that isolates a design trade-off.
 
+## Checking With the Real Neon
+
+Still, the experiment so far is a model that follows rules I made up, so most of its results can be calculated from formulas. What does the real Pageserver do? Lakebase's storage is based on Neon's technology, and Neon is open source. So I built Neon on my Mac, ran it, and asked the same question.
+
+### When Does the Real Pageserver Create Images?
+
+First, I read the [source code](https://github.com/neondatabase/neon/blob/fa504217c61bbcaf5c512d75830564541f917f8f/pageserver/src/tenant/timeline.rs) to find out when images are created. The real Pageserver doesn't create images at a fixed interval like my experiment did. For each key range, it counts the delta layers stacked on top of the last image, and when that count reaches `image_creation_threshold`, it creates a new image as part of compaction. The default is 3.
+
+The Pageserver also records the number of deltas applied per `GetPage` in a metric called `pageserver_deltas_per_read_global`. The Databricks post I cover later reports p90 and p99 for this same kind of number. With these two, I could measure on the real thing how changing image creation affects the work at read time.
+
+### How I Measured
+
+I tried four values of `image_creation_threshold`: 1, 3 (the default), 10, and 1000. For each one:
+
+1. Create a 1-million-row table with pgbench
+2. Update rows chosen from a Zipf distribution 200,000 times, so updates concentrate on some rows
+3. Wait for compaction to settle
+4. Restart compute to empty its caches, then run 20,000 queries that read one row by primary key, choosing rows either uniformly or from the Zipf distribution
+
+Reading with Zipf focuses on the rows that received the most updates. Compute ran with 1 MB of `shared_buffers` and no LFC, so almost every read became a `GetPage` to the Pageserver. There was one Pageserver and one Safekeeper, and a local directory stood in for object storage.
+
+### Results
+
+![Deltas applied and image storage by threshold](/images/writings/lakebase-storage/en/neon-threshold.svg)
+
+*Figure 7: Results of changing `image_creation_threshold` in Neon. Left: mean deltas applied per `GetPage` for skewed reads. Right: image layer storage.*
+
+| Threshold | Mean deltas applied (uniform / skewed) | Skewed p99 | Read TPS (uniform / skewed) | Image storage |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 0 / 0 | 0 | 7,257 / 15,548 | 51.8 MiB |
+| 3 (default) | 0 / 0 | 0 | 7,204 / 15,780 | 22.8 MiB |
+| 10 | 3.9 / 56.7 | over 256 | 5,968 / 9,967 | 3.8 MiB |
+| 1000 | 4.0 / 36.1 | over 256 | 6,548 / 11,992 | 3.8 MiB |
+
+*Table: Results on Neon. Deltas take about 300 MiB in every case. p99 is only known to the Pageserver's histogram buckets (0, 1, 2, 4, …, 256). Raw data: [GitHub](https://github.com/SHONOSUKE100/SHONOSUKE100.github.io/tree/main/experiments/lakebase-neon).*
+
+With thresholds 1 and 3, both kinds of reads applied no deltas at all. Images were created after the writes stopped, so the latest pages were already in images.
+
+With thresholds 10 and 1000, on the other hand, this amount of writing never triggered a new image. As a result, skewed reads applied 36 to 57 deltas per `GetPage` on average, and p99 went over 256. Read throughput was also about 10,000 to 12,000 TPS, 20 to 40% lower than the roughly 15,000 with images. Uniform reads, however, applied only about 4 deltas on average, and the TPS difference was small.
+
+This is what the Python experiment couldn't show. Long delta chains build up only on pages that receive many updates. So image creation matters less for the average than for the slow tail (p99) when reading frequently updated pages.
+
+The cost showed up too. Image storage grew to 22.8 MiB at threshold 3 and 51.8 MiB at threshold 1. With about 300 MiB of deltas, that's roughly 7% and 17% more in total. Since read performance at thresholds 1 and 3 was about the same, the default of 3 struck a good balance between storage and read work under these conditions.
+
+There are caveats, though. This ran Neon's open-source version on a single Mac; it isn't the performance of Databricks' production Lakebase. Caches were deliberately disabled, so far more reads went to the Pageserver than in practice. Reads also ran after writes had stopped. In production, where reads and writes happen at the same time, deltas keep stacking up after an image is created, so the count isn't zero. Databricks' production observations, which I cover later, of p90 under 1 and p99 around 6 come from that kind of state. Finally, each condition ran once, and TPS numbers are from my machine. I treat small differences, like the one between thresholds 10 and 1000, as noise.
+
+The experiment script and results are on [GitHub](https://github.com/SHONOSUKE100/SHONOSUKE100.github.io/tree/main/experiments/lakebase-neon). The README also covers what tripped me up when building on a Mac.
+
 ## Even After a Cache Miss, S3 Isn't the Next Stop
 
 So far we've seen how the Pageserver assembles pages from history. But compute doesn't go to the Pageserver every time it needs a page. A real read passes through several cache levels in turn.
 
 ![Cache hierarchy across Compute and the Pageserver](/images/writings/lakebase-storage/en/cache-hierarchy.svg)
 
-*Figure 7: Lakebase's read path. When a level doesn't have the data, the request moves to the next level.*
+*Figure 8: Lakebase's read path. When a level doesn't have the data, the request moves to the next level.*
 
 Besides Shared Buffers in memory, compute can have a Local File Cache (LFC) on local NVMe. If neither has the page, compute asks the Pageserver over the network. If the Pageserver holds the needed layers on its own NVMe, it can return the page from them. Otherwise, it fetches them from object storage.
 

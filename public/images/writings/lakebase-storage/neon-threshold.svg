@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 640" role="img" aria-labelledby="title desc">
+  <title id="title">Neon で image_creation_threshold を変えた結果</title>
+  <desc id="desc">threshold が 1 と 3 では偏った読み込みでも Delta の適用は平均 0 件だった。10 と 1000 では平均 57 件と 36 件になった。Image の保存量は threshold 1 で 51.8 MiB、3 で 22.8 MiB、10 と 1000 で 3.8 MiB。</desc>
+  <defs>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#26323D"/></marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#B45309"/></marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1D4E89"/></marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0F766E"/></marker>
+    <marker id="arrow-sub" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#52606D"/></marker>
+  </defs>
+  <style>
+    text { font-family: "Hiragino Sans", "Noto Sans CJK JP", "Noto Sans JP", "Helvetica Neue", Arial, sans-serif; fill: #26323D; }
+    .h { font-size: 32px; font-weight: 700; }
+    .b { font-size: 30px; font-weight: 700; }
+    .m { font-size: 28px; }
+    .s { font-size: 24px; fill: #52606D; }
+    .mono { font-family: Menlo, "SFMono-Regular", monospace; font-size: 24px; fill: #52606D; }
+    .halo { paint-order: stroke; stroke: #F4F6F8; stroke-width: 10px; stroke-linejoin: round; }
+  </style>
+  <rect width="1600" height="640" fill="#F4F6F8"/>
+  <text x="330" y="60" class="b" text-anchor="start">Delta 適用数（平均）</text>
+  <text x="330" y="100" class="s" text-anchor="start">偏った読み込みでの GetPage 1回あたり</text>
+  <line x1="330.0" y1="130" x2="330.0" y2="560" stroke="#DDE3EA" stroke-width="2"/>
+  <text x="330.0" y="600" class="s" text-anchor="middle">0</text>
+  <line x1="513.3" y1="130" x2="513.3" y2="560" stroke="#DDE3EA" stroke-width="2"/>
+  <text x="513.3" y="600" class="s" text-anchor="middle">20</text>
+  <line x1="696.7" y1="130" x2="696.7" y2="560" stroke="#DDE3EA" stroke-width="2"/>
+  <text x="696.7" y="600" class="s" text-anchor="middle">40</text>
+  <line x1="880.0" y1="130" x2="880.0" y2="560" stroke="#DDE3EA" stroke-width="2"/>
+  <text x="880.0" y="600" class="s" text-anchor="middle">60</text>
+  <text x="344.0" y="194" class="m" text-anchor="start" font-weight="700">0.0</text>
+  <text x="344.0" y="299" class="m" text-anchor="start" font-weight="700">0.0</text>
+  <rect x="330" y="360" width="519.6400000000001" height="64" rx="4" fill="#B45309" stroke="#B45309" stroke-width="0"/>
+  <text x="863.6" y="404" class="m" text-anchor="start" font-weight="700">56.7</text>
+  <rect x="330" y="465" width="331.1275" height="64" rx="4" fill="#B45309" stroke="#B45309" stroke-width="0"/>
+  <text x="675.1" y="509" class="m" text-anchor="start" font-weight="700">36.1</text>
+  <text x="1010" y="60" class="b" text-anchor="start">Image の保存量（MiB）</text>
+  <text x="1010" y="100" class="s" text-anchor="start">Delta は全条件で約 300 MiB</text>
+  <line x1="1010.0" y1="130" x2="1010.0" y2="560" stroke="#DDE3EA" stroke-width="2"/>
+  <text x="1010.0" y="600" class="s" text-anchor="middle">0</text>
+  <line x1="1173.3" y1="130" x2="1173.3" y2="560" stroke="#DDE3EA" stroke-width="2"/>
+  <text x="1173.3" y="600" class="s" text-anchor="middle">20</text>
+  <line x1="1336.7" y1="130" x2="1336.7" y2="560" stroke="#DDE3EA" stroke-width="2"/>
+  <text x="1336.7" y="600" class="s" text-anchor="middle">40</text>
+  <line x1="1500.0" y1="130" x2="1500.0" y2="560" stroke="#DDE3EA" stroke-width="2"/>
+  <text x="1500.0" y="600" class="s" text-anchor="middle">60</text>
+  <rect x="1010" y="150" width="423.0333333333333" height="64" rx="4" fill="#0F766E" stroke="#0F766E" stroke-width="0"/>
+  <text x="1447.0" y="194" class="m" text-anchor="start" font-weight="700">51.8</text>
+  <rect x="1010" y="255" width="186.2" height="64" rx="4" fill="#0F766E" stroke="#0F766E" stroke-width="0"/>
+  <text x="1210.2" y="299" class="m" text-anchor="start" font-weight="700">22.8</text>
+  <rect x="1010" y="360" width="31.033333333333328" height="64" rx="4" fill="#0F766E" stroke="#0F766E" stroke-width="0"/>
+  <text x="1055.0" y="404" class="m" text-anchor="start" font-weight="700">3.8</text>
+  <rect x="1010" y="465" width="31.033333333333328" height="64" rx="4" fill="#0F766E" stroke="#0F766E" stroke-width="0"/>
+  <text x="1055.0" y="509" class="m" text-anchor="start" font-weight="700">3.8</text>
+  <text x="60" y="194" class="m" text-anchor="start">threshold = 1</text>
+  <text x="60" y="299" class="m" text-anchor="start" font-weight="700">threshold = 3</text>
+  <text x="60" y="335" class="s" text-anchor="start">（初期値）</text>
+  <text x="60" y="404" class="m" text-anchor="start">threshold = 10</text>
+  <text x="60" y="509" class="m" text-anchor="start">threshold = 1000</text>
+</svg>

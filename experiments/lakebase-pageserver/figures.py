@@ -98,6 +98,8 @@ T = {
                   "なければ次へ", "速い", "遅い"),
         "labels": ["Image only", "16 更新ごと", "64 更新ごと", "256 更新ごと", "1024 更新ごと", "Delta only"],
         "storage": ("方式ごとの保存量", "Image only は約 32 MiB、64 更新ごとに Image を作ると約 0.59 MiB、Delta only は約 0.09 MiB。横軸は対数。", "保存量（MiB、対数目盛）"),
+        "neon": ("Neon で image_creation_threshold を変えた結果", "threshold が 1 と 3 では偏った読み込みでも Delta の適用は平均 0 件だった。10 と 1000 では平均 57 件と 36 件になった。Image の保存量は threshold 1 で 51.8 MiB、3 で 22.8 MiB、10 と 1000 で 3.8 MiB。",
+                 "Delta 適用数（平均）", "偏った読み込みでの GetPage 1回あたり", "Image の保存量（MiB）", "Delta は全条件で約 300 MiB", "初期値"),
         "replay": ("読み出し1回あたりの Redo 数", "Image を作る間隔が長いほど、読み出しで適用する Delta が増える。Delta only は平均約 2,077 件、p99 は 4,051 件。横軸は対数。", "Redo 数（対数目盛）", "平均", "p99"),
     },
     "en": {
@@ -116,6 +118,8 @@ T = {
                   "Miss: go to the next level", "Fast", "Slow"),
         "labels": ["Image only", "Every 16 updates", "Every 64 updates", "Every 256 updates", "Every 1024 updates", "Delta only"],
         "storage": ("Storage by strategy", "Image only needs about 32 MiB, an image every 64 updates about 0.59 MiB, and Delta only about 0.09 MiB. The horizontal axis is logarithmic.", "Storage (MiB, log scale)"),
+        "neon": ("Results of changing image_creation_threshold in Neon", "With thresholds 1 and 3, skewed reads applied 0 deltas on average. With 10 and 1000 they applied 57 and 36. Image storage was 51.8 MiB at threshold 1, 22.8 MiB at 3, and 3.8 MiB at 10 and 1000.",
+                 "Deltas applied (mean)", "per GetPage, skewed reads", "Image storage (MiB)", "Deltas are about 300 MiB in every case", "default"),
         "replay": ("Redo per read", "The longer the image interval, the more deltas a read must apply. Delta only averages about 2,077 with a p99 of 4,051. The horizontal axis is logarithmic.", "Redo records (log scale)", "Mean", "p99"),
     },
 }
@@ -303,6 +307,37 @@ def replay_chart(t, labels, rows, path):
     s.save(path)
 
 
+def neon_chart(t, path):
+    title, desc, left, left_sub, right, right_sub, default = t
+    with (HERE.parent / "lakebase-neon/results.csv").open() as f:
+        rows = list(csv.DictReader(f))
+    thresholds = [r["threshold"] for r in rows if r["read"] == "zipf"]
+    deltas = {r["threshold"]: float(r["deltas_mean"]) for r in rows if r["read"] == "zipf"}
+    images = {r["threshold"]: float(r["image_mib"]) for r in rows if r["read"] == "zipf"}
+    s = Svg(1600, 640, title, desc)
+    panels = [(330, 880, left, left_sub, deltas, 60, AMBER, "{:.1f}"), (1010, 1500, right, right_sub, images, 60, TEAL, "{:.1f}")]
+    for x0, x1, heading, sub, values, vmax, color, fmt in panels:
+        s.text(x0, 60, heading, "b")
+        s.text(x0, 100, sub, "s")
+        for tick in range(0, vmax + 1, 20):
+            x = x0 + tick / vmax * (x1 - x0)
+            s.add(f'<line x1="{x:.1f}" y1="130" x2="{x:.1f}" y2="560" stroke="#DDE3EA" stroke-width="2"/>')
+            s.text(round(x, 1), 600, str(tick), "s", "middle")
+        for i, th in enumerate(thresholds):
+            y = 150 + i * 105
+            v = values[th]
+            w = v / vmax * (x1 - x0)
+            if w > 0:
+                s.rect(x0, y, w, 64, color, color, rx=4, sw=0)
+            s.text(round(x0 + w + 14, 1), y + 44, fmt.format(v), "m", weight=700)
+    for i, th in enumerate(thresholds):
+        y = 150 + i * 105
+        s.text(60, y + 44, f"threshold = {th}", "m", weight=700 if th == "3" else None)
+        if th == "3":
+            s.text(60, y + 80, f"（{default}）" if "初期値" in default else f"({default})", "s")
+    s.save(path)
+
+
 def main() -> None:
     rows = load_rows()
     for lang, t in T.items():
@@ -314,6 +349,7 @@ def main() -> None:
         cache_hierarchy(t["cache"], out / "cache-hierarchy.svg")
         storage_chart(t["storage"], t["labels"], rows, out / "storage-cost.svg")
         replay_chart(t["replay"], t["labels"], rows, out / "replay-cost.svg")
+        neon_chart(t["neon"], out / "neon-threshold.svg")
     print("wrote figures to", OUT)
 
 
