@@ -14,21 +14,23 @@ A while ago I wrote [LRU vs. LFU vs. ARC: Which One Wins on Hit Rate?](/writing/
 
 After that, I went to [Data + AI World Tour Tokyo 2026](/writing/data-ai-world-tour-tokyo-2026/) and heard about Lakebase, the Postgres offered by Databricks. Lakebase separates compute from storage and uses object storage such as S3 as the foundation for durability.
 
-Studying CMU's database course, I keep running into the question of how to reduce disk access. So a design that deliberately uses storage slower than a local disk caught my attention.
+That struck me as a little odd. In CMU's database course, the question of how to reduce disk access comes up again and again. Yet Lakebase deliberately builds on storage that is even slower to access than a local disk.
 
-The last article was about what to keep in the cache. This time, I want to look at what happens when the page you want isn't in the cache.
+The last article was about what to keep in the cache. This time I want to go one step further and, using Lakebase's design as a guide, look at what happens when the page you want isn't in the cache.
 
 Here is the conclusion up front:
 
 > The place where data is stored durably and the place where data is read quickly don't have to be the same. But separating them means rethinking not only the cache, but also how writes work and how pages are stored.
 
-This article focuses on Lakebase's OLTP storage, the foundation underneath LTAP, rather than LTAP (combining row and columnar formats) itself.
+Lakebase also has a story around LTAP (combining row and columnar formats), but this article focuses on the OLTP storage underneath it.
 
 ## Where Does a Database Usually Read Data From?
 
+First, let's look at how a regular Postgres reads data.
+
 Postgres manages tables and indexes in fixed-size units called pages. The default page size is 8 KB. If the page you need is already in the buffer pool in memory (`shared_buffers` in Postgres), there's no need to go to disk.
 
-A typical Postgres uses the OS page cache in addition to its buffer pool. Simplified, the read path looks like this:
+A typical Postgres doesn't rely on the buffer pool alone, though; it also uses the OS page cache. Simplified, the read path looks like this:
 
 ```text
 Query Executor
@@ -40,21 +42,23 @@ OS Page Cache       ← managed by the OS
 Data File (SSD)
 ```
 
-The model in the previous article assumed 0.1 µs for a read from memory and 100 µs for a read from SSD. With hit rate h, the average time is:
+The average time per read then depends on the hit rate. The model in the previous article assumed 0.1 µs for a read from memory and 100 µs for a read from SSD. With hit rate h, the average time is:
 
 ```text
 average time = h × T_hit + (1 − h) × T_miss
 ```
 
-What if a miss went to remote storage at 10 ms instead of an SSD at 100 µs? At the same 99% hit rate, the average goes from about 1.1 µs to about 100.1 µs. These times are assumptions for illustration, not measurements of Postgres or Lakebase.
+What if a miss went to remote storage at 10 ms instead of an SSD at 100 µs? Even at the same 99% hit rate, the average jumps from about 1.1 µs to about 100.1 µs. These numbers are assumptions for illustration, not measurements of Postgres or Lakebase, but the point stands.
 
-Having a cache doesn't mean the storage behind it can be anything.
+In other words, having a cache in front doesn't mean the storage behind it can be slow.
 
 ## Why Separate Storage Anyway?
 
+Lakebase separates storage anyway because the benefits are worth it. Before getting to them, let's be clear about what Lakebase is for.
+
 Lakebase is an OLTP database for applications. You use it for things like registering orders, fetching user information, or serving recommendations computed on the analytics platform back to an app. It is not a drop-in replacement for analytics engines that scan large amounts of data.
 
-What changes when storage is separated? Let's take read replicas as an example.
+For workloads like these, what does separating storage change? Let's take read replicas as an example.
 
 Say you have a 1 TB database. Writes are keeping up fine, but read requests have grown, and you want to add two more servers for reads.
 
@@ -64,19 +68,21 @@ With traditional Postgres physical replication, each replica has its own data fi
 
 *Figure 1: Adding two read replicas to a 1 TB database, conceptually. Replication inside the storage for fault tolerance, history, and similar details are not shown.*
 
-In Lakebase, durable storage is a service independent of compute. You start another compute that fetches the pages it needs from the same storage, which adds read capacity without copying the whole database. Databricks' [post on read replicas](https://www.databricks.com/blog/rethinking-read-replicas-lakebase-architecture) explains this design in detail.
+In Lakebase, on the other hand, durable storage is a service independent of compute. You start another compute that fetches the pages it needs from the same storage, which adds read capacity without copying the whole database. Databricks' [post on read replicas](https://www.databricks.com/blog/rethinking-read-replicas-lakebase-architecture) explains this design in detail.
 
-The same idea makes it easier to stop idle compute (scale to zero) or restart failed compute on another machine. Combined with storage that can look up history, it also enables branching: creating a new database from a point in the past.
+Because compute holds no data, the same idea makes it easier to stop idle compute (scale to zero) or restart failed compute on another machine. Combined with storage that can look up history, it also enables branching: creating a new database from a point in the past.
 
-"Distributed" here doesn't mean splitting one SQL query across several computes. Read replicas mainly spread different queries over separate computes. And the write capacity of the primary doesn't grow with the number of replicas.
+Two points are easy to misread, though. First, "distributed" here doesn't mean splitting one SQL query across several computes; read replicas just spread different queries over separate computes. Second, adding replicas doesn't add to the primary's write capacity.
 
-Regular Postgres can also use network block storage such as EBS and swap out its compute. What sets Lakebase apart isn't just physical separation, but a storage layer built for databases that understands page versions.
+Separating storage from compute isn't unique to Lakebase, either. Regular Postgres can use network block storage such as EBS and swap out its compute. What sets Lakebase apart is that it doesn't just separate them physically, but adds a storage layer built for databases that understands page versions.
+
+Why does it need a dedicated storage layer? Because simply using object storage in place of a disk doesn't work.
 
 ## Just Swapping the Local Disk for S3 Doesn't Work
 
 With data files on a local file system, you can read and write the range that holds a given page. For example, you can overwrite just one 8 KB page at some position in a file.
 
-Ordinary object storage isn't a block device made for partial overwrites like that. You can read part of an object with a range GET, but updates generally mean creating or replacing an object. And every access goes over the network.
+Ordinary object storage, however, isn't a block device made for partial overwrites like that. You can read part of an object with a range GET, but updates generally mean creating or replacing an object. And every access goes over the network.
 
 | | Files on a local SSD | Object storage |
 | --- | --- | --- |
@@ -84,75 +90,79 @@ Ordinary object storage isn't a block device made for partial overwrites like th
 | Overwriting a small range | Possible | Not possible for ordinary objects |
 | Capacity and durability | Depends on the machine and setup | Provided by the storage service |
 
-So instead of putting Postgres data files on S3 as is, you have to change the read/write interface the database sees.
+So you can't just put Postgres data files on S3. You have to change how the database reads and writes in the first place.
 
-Lakebase's design makes reads and writes asymmetric:
+Lakebase does this by treating reads and writes asymmetrically:
 
-- Writes: send a log of changes.
-- Reads: ask for a page as of a point in time.
+- Writes: instead of overwriting pages, send a log of changes.
+- Reads: ask for "this page as of that point in time."
+
+Let's start with the write side.
 
 ## Treating Writes as WAL
 
 ### Why Do We Need a WAL?
 
+Sending a log of changes isn't something Lakebase invented. Postgres already uses a log called the WAL, so let's first see why a log is needed.
+
 When a page in the buffer pool is modified, the page in memory temporarily differs from the page in storage. Such a page is called a dirty page.
 
 Say you change a record's balance from 1000 to 1500. If the system crashes while the modified page exists only in memory, the change is lost.
 
-Writing every modified page to disk on each commit would help durability, but it causes random I/O across many pages, and you would still need a separate mechanism to update several pages atomically.
+The straightforward fix is to write every modified page to disk on each commit. But that causes random I/O across many pages, and you would still need a separate mechanism to update several pages atomically.
 
-Postgres uses WAL (write-ahead logging). It records a log that can restore the changes, and makes the WAL for a page durable before the data page itself. With normal synchronous commit, it can report success once the WAL up to the commit record is durable. The data pages don't need to be written at commit time.
+Instead, Postgres uses WAL (write-ahead logging). It records a log that can restore the changes, and makes the WAL for a page durable before the data page itself. With normal synchronous commit, it can report success once the WAL up to the commit record is durable. The data pages don't need to be written at commit time.
 
-After a crash, replaying the log restores changes that hadn't reached the data files. This is called redo. Because the WAL is append-only, it's easier to batch I/O than writing out modified pages one by one.
+Even after a crash, replaying the log restores changes that hadn't reached the data files. This is called redo. Because the WAL is append-only, it's easier to batch I/O than writing out modified pages one by one.
 
-The WAL stores binary change records about pages and transactions, not SQL statements. An LSN (log sequence number) marks a position in the WAL stream. Below I use integers for simplicity, but a real LSN is a byte position in the log.
+By the way, the WAL stores binary change records about pages and transactions, not SQL statements. An LSN (log sequence number) marks a position in the WAL stream. Below I use integers for simplicity, but a real LSN is a byte position in the log.
 
 ### Safekeepers and the Pageserver
 
-Instead of writing the WAL produced by compute to a local durable disk, Lakebase sends it to a service called the Safekeepers. Once a majority (quorum) of the Safekeepers acknowledge the WAL, the commit is complete.
+Lakebase changes where this WAL goes. Instead of writing the WAL produced by compute to a local disk, it sends it to a service called the Safekeepers. There are several Safekeepers, and once a majority (quorum) of them acknowledge the WAL, the commit is complete.
 
-But storing the WAL alone isn't enough to run queries. The Postgres executor wants 8 KB pages, not a list of log records.
+That takes care of durability for writes. But storing the WAL alone isn't enough to run queries. The Postgres executor wants 8 KB pages, not a list of log records.
 
-So there's a Pageserver that receives the WAL and rebuilds pages as of the point in time you need.
+So there's a Pageserver that receives the WAL and assembles pages as of the requested point in time. The overall picture looks like this:
 
 ![How Lakebase's Compute, Safekeepers, Pageserver, and object storage relate](/images/writings/lakebase-storage/en/architecture.png)
 
 *Figure 2: Lakebase's read and write paths. Streaming WAL from the Safekeepers and writing out to long-term storage happen independently of the commit response.*
 
-In this setup, a commit doesn't wait for files to be written to object storage. The cost of network round trips and agreement with the Safekeepers remains, though. Compared with syncing only to a local SSD, you need to account for that extra latency.
+Thanks to this setup, a commit never waits for object storage. The cost of network round trips and waiting for a majority of Safekeepers remains, though. Compared with syncing only to a local SSD, you need to account for that extra latency.
 
 For details, I referred to the [official Postgres documentation on WAL](https://www.postgresql.org/docs/current/wal-intro.html) and [Object Storage + WAL](https://www.databricks.com/blog/object-storage-wal-lakebase-postgres-agentic-era).
 
 ## How Are Pages Rebuilt?
 
-Now for what I was most curious about: what's inside the Pageserver.
+Writes can now arrive as a log. So when a read comes in, how is a page assembled from that log? This is the part I was most curious about: what's inside the Pageserver.
 
 ### Image Layers and Delta Layers
 
-The WAL is ordered by when changes happened. Page A changes, then page B, then page A again, and so on.
+The WAL is ordered by when changes happened. Page A changes, then page B, then page A again: changes to many pages are mixed together.
 
-To read by page, the log must be searchable per page. The Pageserver identifies data by page key and LSN, and stores it mainly as two kinds of files:
+That makes per-page reads awkward, so the log must be made searchable per page. The Pageserver identifies data by page key and LSN, and stores it mainly as two kinds of files:
 
 | File | What it stores |
 | --- | --- |
 | Image layer | The full state of the pages in a key range at a specific LSN |
 | Delta layer | Change records (WAL records or page images) within a key range and LSN range |
 
-Say page A is 1000 at LSN 100, then changes by +500 at 110, +300 at 130, and +200 at 160. If a new image is created at LSN 140, a request for the state at LSN 170 only needs to apply the one change at 160.
+Let's take a concrete example. Say page A is 1000 at LSN 100, then changes by +500 at 110, +300 at 130, and +200 at 160. If a new image is created at LSN 140, a request for the state at LSN 170 only needs to apply the one change at 160.
 
 ![Rebuilding a page from an image and deltas](/images/writings/lakebase-storage/en/reconstruction.png)
 
 *Figure 3: Applying deltas on top of an image. The additions are only for illustration; in reality, physical page changes are replayed.*
 
-`GetPage(PageKey, LSN)` collects the history it needs going backward from the requested LSN, and once it finds an image to start from, applies the collected changes from oldest to newest.
+In other words, `GetPage(PageKey, LSN)` collects the history it needs going backward from the requested LSN, and once it finds an image to start from, applies the collected changes from oldest to newest.
 
-When changes are small, storing them as deltas saves space compared with storing a full page every time. But with nothing but deltas, every read would have to apply a huge number of changes. Images keep that reconstruction cost down.
+This shows how images and deltas share the work. When changes are small, storing them as deltas saves space compared with storing a full page every time. But with nothing but deltas, every read would have to apply a huge number of changes. Creating an image now and then keeps that cost down.
 
 ### Why an LSM Tree?
 
-When I studied log-structured storage in the CMU course, the design was to write changes to new files instead of randomly rewriting existing ones, and to tidy up later. The Pageserver uses a similar idea.
+So how are these files created and kept tidy? This reminded me of log-structured storage from the CMU course. The design there was to write changes to new files instead of randomly rewriting existing ones, and to tidy up later. The Pageserver uses a similar idea.
 
-It accumulates incoming WAL, and when enough has built up, writes it out as a new delta layer (flush). Layer files, once created, are not modified. That fits well with object storage, where partial overwrites are hard.
+It accumulates incoming WAL, and when enough has built up, writes it out as a new delta layer (flush). Layer files, once created, are not modified, which is exactly why they fit well with object storage, where partial overwrites are hard.
 
 But if flushed files keep piling up, finding a page's history means looking through many files. So the Pageserver runs compaction, reorganizing files by key range.
 
@@ -160,7 +170,7 @@ But if flushed files keep piling up, finding a page's history means looking thro
 
 *Figure 4: Compaction, conceptually. If each of the three files on the left contains pages A to C, splitting them by key range as on the right reduces the candidates for page A. In practice, the split depends on things like file size.*
 
-In this figure, the candidate files for page A's history drop from three to one. The number of deltas stays the same. Delta compaction and creating new images have different effects:
+In this figure, the candidate files for page A's history drop from three to one. Note, though, that the number of deltas stays the same. Compaction reduces the number of files to read; creating images reduces the number of changes to apply. They solve different problems:
 
 | Operation | What it mainly reduces |
 | --- | --- |
@@ -169,17 +179,17 @@ In this figure, the candidate files for page A's history drop from three to one.
 
 The Layer Map keeps track of which layers exist, and reads look up the layers that contain the target page key and LSN through it. The LSM tree here manages history in storage. It doesn't replace the B-trees used for SQL lookups.
 
-Neon's public [Pageserver Storage Design](https://github.com/neondatabase/neon/blob/main/docs/pageserver-storage.md) describes the file lifecycle and key ranges. Parts of that document cover older designs, so I stick to the basic ideas here.
+For more on the file lifecycle and key ranges, see Neon's public [Pageserver Storage Design](https://github.com/neondatabase/neon/blob/main/docs/pageserver-storage.md) Parts of that document cover older designs, so I've only covered the basic ideas here.
 
 ## Experiment: How Often Should Images Be Created?
 
-Reading this far, I wondered whether creating images more often is always better. I built a toy page store in Python to see how image frequency changes storage size and the work needed at read time.
+This raises a question: is creating images more often always better? More images make reads easier, but they should also mean more data to store. To find out, I built a toy page store in Python to see how image frequency changes storage size and the work needed at read time.
 
 ### Setup
 
 I take one 8 KB page and overwrite a randomly chosen 8-byte region 4,096 times. Then I do 1,024 historical reads at LSNs drawn uniformly from 0 to 4096. The random seed is fixed at 20261202.
 
-Every strategy must be able to read any past version. A strategy that only overwrites the current page uses little storage but can't return past states, so it isn't part of this comparison.
+These are the strategies I compared. To keep the comparison fair, every strategy must be able to read any past version. A strategy that only overwrites the current page uses little storage but can't return past states, so it isn't part of this comparison.
 
 | Strategy | What it stores |
 | --- | --- |
@@ -203,11 +213,13 @@ for record in self.deltas[base:lsn]:
     redo(page, record)
 ```
 
-It binary-searches for the latest image, then applies the changes after it in order. The full code is in [pageserver.py](https://github.com/SHONOSUKE100/SHONOSUKE100.github.io/blob/main/experiments/lakebase-pageserver/pageserver.py). It's a one-page model that uses consecutive integers as LSNs. It doesn't reproduce the real Pageserver's layer map, file I/O, concurrency, or PostgreSQL's WAL redo.
+It binary-searches for the newest image at or before the requested LSN, then applies the changes after it in order. The full code is in [pageserver.py](https://github.com/SHONOSUKE100/SHONOSUKE100.github.io/blob/main/experiments/lakebase-pageserver/pageserver.py). It's a one-page model that uses consecutive integers as LSNs. It doesn't reproduce the real Pageserver's layer map, file I/O, concurrency, or PostgreSQL's WAL redo.
 
-Every read result was compared byte for byte with a separate reference implementation that keeps all versions. I checked all six strategies on the 1,024 random reads, plus the initial version, the latest version, and the image boundaries.
+To check correctness, every read result was compared byte for byte with a separate reference implementation that keeps all versions. I checked all six strategies on the 1,024 random reads, plus the initial version, the latest version, and the image boundaries.
 
 ### Result 1: Storage
+
+Let's start with storage.
 
 ![Storage size by strategy and image interval](/images/writings/lakebase-storage/storage-cost.png)
 
@@ -230,13 +242,15 @@ The reason is simple: a 20-byte delta describes an 8-byte change, while an image
 
 ### Result 2: Redo Needed per Read
 
+On the other hand, fewer images mean more work per read. The next figure compares how many deltas each read had to apply.
+
 ![Mean and p99 redo count by strategy and image interval](/images/writings/lakebase-storage/replay-cost.png)
 
 *Figure 6: Redo records per historical read. The vertical axis is symlog: linear near zero and logarithmic elsewhere.*
 
-Delta only uses the least storage, but reading a page at a random point required applying about 2,077 deltas on average. With an image every 64 updates, the average is about 31, roughly 1/66 as many redo operations.
+Delta only, which used the least storage, reading a page at a random point had to apply about 2,077 deltas on average. With an image every 64 updates, the average is about 31, roughly 1/66 as many redo operations.
 
-In this experiment, with N updates, image interval k, image size P bytes, and delta size D bytes, the storage for Image + Delta is:
+A simple formula explains this. With N updates, image interval k, image size P bytes, and delta size D bytes, the storage for Image + Delta is:
 
 ```text
 storage S(k) = (1 + ⌊N ÷ k⌋) × P + N × D
@@ -244,13 +258,13 @@ storage S(k) = (1 + ⌊N ÷ k⌋) × P + N × D
 
 If read points are uniformly distributed within each interval, the mean redo count is about (k − 1) ÷ 2 and the maximum is k − 1. Because the number of reads is finite, the observed mean differs slightly from the theory.
 
-More images mean less work at read time. But they also add storage, plus the write and compute cost of creating the images. In other words, this is a design choice about **how much page state to materialize ahead of time, and how much work to leave for read time**.
+To sum up, more images mean less work at read time, but they also add storage, plus the write and compute cost of creating the images. In other words, this is a design choice about **how much page state to materialize ahead of time, and how much work to leave for read time**.
 
-Note that I measured bytes and redo record counts, not latency. The cost of a single redo depends on the kind of WAL record, and I didn't account for I/O, compression, or caching. This is not a reproduction of Lakebase's performance, but a model that isolates a design trade-off.
+That said, I measured bytes and redo record counts, not latency. The cost of a single redo depends on the kind of WAL record, and I didn't account for I/O, compression, or caching. This is not a reproduction of Lakebase's performance, but a model that isolates a design trade-off.
 
 ## Even After a Cache Miss, S3 Isn't the Next Stop
 
-The Pageserver described so far is about efficiently building pages from history. But compute doesn't need to ask the Pageserver for every page.
+So far we've seen how the Pageserver assembles pages from history. But compute doesn't go to the Pageserver every time it needs a page. A real read passes through several cache levels in turn.
 
 ![Cache hierarchy across Compute and the Pageserver](/images/writings/lakebase-storage/en/cache-hierarchy.png)
 
@@ -258,7 +272,7 @@ The Pageserver described so far is about efficiently building pages from history
 
 Besides Shared Buffers in memory, compute can have a Local File Cache (LFC) on local NVMe. If neither has the page, compute asks the Pageserver over the network. If the Pageserver holds the needed layers on its own NVMe, it can return the page from them. Otherwise, it fetches them from object storage.
 
-In [Built on object storage, served from cache](https://www.databricks.com/blog/built-object-storage-served-cache), published on November 17, 2026, Databricks reports these observations from part of its production fleet:
+So where are pages actually found? In [Built on object storage, served from cache](https://www.databricks.com/blog/built-object-storage-served-cache), published on November 17, 2026, Databricks reports these observations from part of its production fleet:
 
 | Read path | Observed (approx.) |
 | --- | ---: |
@@ -266,41 +280,43 @@ In [Built on object storage, served from cache](https://www.databricks.com/blog/
 | Pageserver local NVMe | 6 million reads/s (about 0.54%) |
 | Object storage | 39 requests/s |
 
-These are fleet-wide totals, not the performance of a single instance. Also, page accesses and object storage requests are measured in different units, so you can't treat the three numbers as probabilities over the same denominator.
+Almost every read is served inside compute, and very few reach object storage. Note, though, that these are fleet-wide totals, not the performance of a single instance. Also, page accesses and object storage requests are measured in different units, so you can't treat the three numbers as probabilities over the same denominator.
 
-What I found interesting is that the same post also looks at the cost of page reconstruction in the Pageserver. Aggregated over us-east-1 from October 13 to 19, 2026, the p90 number of deltas applied per `GetPage` was under 1, and p99 was about 6 after a change that creates images more eagerly. As the experiment showed, creating images avoids long redo chains.
+Even more interesting, the same post also looks at the cost of page reconstruction in the Pageserver. Aggregated over us-east-1 from October 13 to 19, 2026, the p90 number of deltas applied per `GetPage` was under 1, and p99 was about 6 after a change that creates images more eagerly. As the experiment showed, creating images regularly avoids long redo chains.
 
-So the speed doesn't come from caching alone. Even past the cache, the system keeps page reconstruction from growing too expensive.
+So Lakebase's speed doesn't come from caching alone. Even past the cache, the system keeps page reconstruction from growing too expensive.
 
 ### It Reminded Me of "Don't Trust the OS"
 
-The CMU lecture on buffer pools covered double buffering, where the OS and the DBMS both cache the same page, and the problem of the OS choosing which pages to evict without knowing what the queries mean.
+Looking into these cache levels reminded me of the CMU lecture on buffer pools. It covered double buffering, where the OS and the DBMS both cache the same page, and the problem of the OS choosing which pages to evict without knowing what the queries mean.
 
-In Lakebase, reads from the Pageserver take a different path from normal file reads and don't go through the OS page cache. Also, Shared Buffers can't be resized while running, so the LFC was added as a cache whose size can change as compute scales up and down.
+In Lakebase, reads from the Pageserver take a different path from normal file reads and don't go through the OS page cache. On top of that, Shared Buffers can't be resized while running, so the LFC was added as a cache whose size can change as compute scales up and down.
 
-But adding cache levels isn't automatically optimal. In [Improving Lakebase Postgres Compute Cache, Part 1](https://neon.com/blog/improving-lakebase-compute-cache-part-1), published in September 2026, Neon describes disabling the LFC on some large fixed-size computes and giving 75% of DRAM to Shared Buffers.
+Still, more cache levels aren't automatically better. In [Improving Lakebase Postgres Compute Cache, Part 1](https://neon.com/blog/improving-lakebase-compute-cache-part-1), published in September 2026, Neon describes disabling the LFC on some large fixed-size computes and giving 75% of DRAM to Shared Buffers.
 
-If you can fit more of the working set in the faster level, there's no reason to pass through another level. This connects to the cache management I looked at in the previous article.
+If more of the working set fits in the faster level, there's no reason to go through another one. Deciding what to keep where ties back to the cache management in the previous article.
 
 ## When Does This Design Lose?
 
-How much the cache helps depends on the workload. When compute that was just stopped starts up again, or when you branch from old history, the data you need may not be local. Workloads whose working set is much larger than the cache also do more reads over the network.
+So far I've focused on the strengths, but this design has weak spots too.
 
-Even with a small average, a query that requests many pages is more likely to hit a slow access. This matters especially for B-tree traversal and similar work, where you can't read the next page until you have the previous one. You need to look at p95 and p99 query latency, not just the average cache hit rate.
+First, how much the cache helps depends on the workload. When compute that was just stopped starts up again, or when you branch from old history, the data you need may not be local. Workloads whose working set is much larger than the cache also do more reads over the network.
 
-Sharing the storage layer isolates CPU and buffer pools between computes, but load can contend at the Pageserver or on the network. Compaction also adds writes, and keeping old history costs storage.
+Also, even with a small average wait, a query that requests many pages is more likely to hit a slow access. This matters especially for B-tree traversal and similar work, where you can't read the next page until you have the previous one. That's why you need to look at p95 and p99 query latency, not just the average cache hit rate.
 
-For systems where local storage gives enough performance and is easy to operate, traditional Postgres, with its simpler setup and fewer network dependencies, may be the better choice. I think Lakebase's benefits grow as you actually need operations like adding read replicas, stopping and resuming compute, and branching.
+Furthermore, sharing the storage layer isolates CPU and buffer pools between computes, but load can contend at the Pageserver or on the network. Compaction also adds writes, and keeping old history costs storage.
+
+Given all this, for systems where local storage gives enough performance and is easy to operate, traditional Postgres, with its simpler setup and fewer network dependencies, may be the better choice. I think Lakebase's benefits grow as you actually need operations like adding read replicas, stopping and resuming compute, and branching.
 
 ## Final Thoughts
 
 Listening to database lectures, I had thought of pages as things stored on disk, and the buffer pool as the place that holds some of them in memory.
 
-Looking into Lakebase, I found that even with the same Postgres pages, the storage side represents them differently, as a combination of pages and change history. What I found interesting is that you can change the storage design entirely, as long as compute gets the pages it needs.
+In Lakebase, though, pages that look the same to compute are stored in a completely different form, as a combination of pages and change history. As long as compute gets the pages it needs, the storage can be built very differently. That's what I found interesting.
 
 What lies beyond a cache miss doesn't have to be the data file itself. It can be a storage engine that assembles data from history.
 
-Separating storage isn't the goal in itself. What do you want to achieve by handling storage and compute independently, and how do you keep the costs that come with it in check? What I learned from Lakebase's design is that you need to think about both together.
+Still, separating storage isn't the goal in itself. What do you want to achieve by handling storage and compute independently, and how do you keep the costs that come with it in check? What I learned from Lakebase's design is that you need to think about both together.
 
 ### References
 
