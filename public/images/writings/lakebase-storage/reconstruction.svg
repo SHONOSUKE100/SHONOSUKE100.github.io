@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 690" role="img" aria-labelledby="title desc">
+  <title id="title">Image を基点に、必要な Delta だけを適用する</title>
+  <desc id="desc">Page A の履歴は LSN 100 の Image、110・130・160 の Delta、140 の Image からなる。LSN 170 のページは、140 の Image に 160 の Delta を適用して組み立てる。</desc>
+  <defs>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#26323D"/></marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#B45309"/></marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1D4E89"/></marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0F766E"/></marker>
+    <marker id="arrow-sub" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#52606D"/></marker>
+  </defs>
+  <style>
+    text { font-family: "Hiragino Sans", "Noto Sans CJK JP", "Noto Sans JP", "Helvetica Neue", Arial, sans-serif; fill: #26323D; }
+    .h { font-size: 32px; font-weight: 700; }
+    .b { font-size: 30px; font-weight: 700; }
+    .m { font-size: 28px; }
+    .s { font-size: 24px; fill: #52606D; }
+    .mono { font-family: Menlo, "SFMono-Regular", monospace; font-size: 24px; fill: #52606D; }
+    .halo { paint-order: stroke; stroke: #F4F6F8; stroke-width: 10px; stroke-linejoin: round; }
+  </style>
+  <rect width="1600" height="690" fill="#F4F6F8"/>
+  <text x="60" y="80" class="h" text-anchor="start">Page A の履歴</text>
+  <text x="180" y="140" class="mono" text-anchor="middle">LSN 100</text>
+  <rect x="60" y="160" width="240" height="120" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2.5"/>
+  <text x="180.0" y="214.0" class="b" text-anchor="middle" style="fill:#94A3B8">Image</text>
+  <text x="180.0" y="250.0" class="s" text-anchor="middle" style="fill:#94A3B8">1000</text>
+  <line x1="304" y1="220" x2="356" y2="220" stroke="#CBD5E1" stroke-width="2.5" marker-end="url(#arrow-sub)"/>
+  <text x="480" y="140" class="mono" text-anchor="middle">LSN 110</text>
+  <rect x="360" y="160" width="240" height="120" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2.5"/>
+  <text x="480.0" y="214.0" class="b" text-anchor="middle" style="fill:#94A3B8">Delta</text>
+  <text x="480.0" y="250.0" class="s" text-anchor="middle" style="fill:#94A3B8">+500</text>
+  <line x1="604" y1="220" x2="656" y2="220" stroke="#CBD5E1" stroke-width="2.5" marker-end="url(#arrow-sub)"/>
+  <text x="780" y="140" class="mono" text-anchor="middle">LSN 130</text>
+  <rect x="660" y="160" width="240" height="120" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2.5"/>
+  <text x="780.0" y="214.0" class="b" text-anchor="middle" style="fill:#94A3B8">Delta</text>
+  <text x="780.0" y="250.0" class="s" text-anchor="middle" style="fill:#94A3B8">+300</text>
+  <line x1="904" y1="220" x2="956" y2="220" stroke="#94A3B8" stroke-width="2.5" marker-end="url(#arrow-sub)"/>
+  <text x="1080" y="140" class="mono" text-anchor="middle">LSN 140</text>
+  <rect x="960" y="160" width="240" height="120" rx="14" fill="#E6F2F1" stroke="#0F766E" stroke-width="2.5"/>
+  <text x="1080.0" y="214.0" class="b" text-anchor="middle">Image</text>
+  <text x="1080.0" y="250.0" class="s" text-anchor="middle">1800</text>
+  <line x1="1204" y1="220" x2="1256" y2="220" stroke="#94A3B8" stroke-width="2.5" marker-end="url(#arrow-sub)"/>
+  <text x="1380" y="140" class="mono" text-anchor="middle">LSN 160</text>
+  <rect x="1260" y="160" width="240" height="120" rx="14" fill="#FEF3C7" stroke="#B45309" stroke-width="2.5"/>
+  <text x="1380.0" y="214.0" class="b" text-anchor="middle">Delta</text>
+  <text x="1380.0" y="250.0" class="s" text-anchor="middle">+200</text>
+  <path d="M60 300 V316 H840 V300" fill="none" stroke="#94A3B8" stroke-width="3"/>
+  <text x="450.0" y="356" class="b" text-anchor="middle" style="fill:#94A3B8">使わない</text>
+  <path d="M960 300 V316 H1500 V300" fill="none" stroke="#0F766E" stroke-width="3"/>
+  <text x="1230.0" y="356" class="b" text-anchor="middle" style="fill:#0F766E">使う</text>
+  <text x="60" y="460" class="h" text-anchor="start">GetPage(A, LSN 170)</text>
+  <rect x="60" y="500" width="400" height="140" rx="14" fill="#E6F2F1" stroke="#0F766E" stroke-width="2.5"/>
+  <text x="260.0" y="564.0" class="b" text-anchor="middle">Image @ 140</text>
+  <text x="260.0" y="600.0" class="s" text-anchor="middle">1800</text>
+  <text x="520" y="590" class="h" text-anchor="middle">+</text>
+  <rect x="580" y="500" width="400" height="140" rx="14" fill="#FEF3C7" stroke="#B45309" stroke-width="2.5"/>
+  <text x="780.0" y="564.0" class="b" text-anchor="middle">Delta @ 160</text>
+  <text x="780.0" y="600.0" class="s" text-anchor="middle">+200</text>
+  <text x="1040" y="590" class="h" text-anchor="middle">=</text>
+  <rect x="1100" y="500" width="400" height="140" rx="14" fill="#E3ECF6" stroke="#1D4E89" stroke-width="2.5"/>
+  <text x="1300.0" y="564.0" class="b" text-anchor="middle">ページ @ 170</text>
+  <text x="1300.0" y="600.0" class="s" text-anchor="middle">2000</text>
+</svg>

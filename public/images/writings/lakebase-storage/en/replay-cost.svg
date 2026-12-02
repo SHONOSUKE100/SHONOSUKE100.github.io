@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 820" role="img" aria-labelledby="title desc">
+  <title id="title">Redo per read</title>
+  <desc id="desc">The longer the image interval, the more deltas a read must apply. Delta only averages about 2,077 with a p99 of 4,051. The horizontal axis is logarithmic.</desc>
+  <defs>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#26323D"/></marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#B45309"/></marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1D4E89"/></marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0F766E"/></marker>
+    <marker id="arrow-sub" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#52606D"/></marker>
+  </defs>
+  <style>
+    text { font-family: "Hiragino Sans", "Noto Sans CJK JP", "Noto Sans JP", "Helvetica Neue", Arial, sans-serif; fill: #26323D; }
+    .h { font-size: 32px; font-weight: 700; }
+    .b { font-size: 30px; font-weight: 700; }
+    .m { font-size: 28px; }
+    .s { font-size: 24px; fill: #52606D; }
+    .mono { font-family: Menlo, "SFMono-Regular", monospace; font-size: 24px; fill: #52606D; }
+    .halo { paint-order: stroke; stroke: #F4F6F8; stroke-width: 10px; stroke-linejoin: round; }
+  </style>
+  <rect width="1600" height="820" fill="#F4F6F8"/>
+  <line x1="420.0" y1="90" x2="420.0" y2="680" stroke="#DDE3EA" stroke-width="2"/>
+  <text x="420.0" y="716" class="s" text-anchor="middle">1</text>
+  <line x1="665.0" y1="90" x2="665.0" y2="680" stroke="#DDE3EA" stroke-width="2"/>
+  <text x="665.0" y="716" class="s" text-anchor="middle">10</text>
+  <line x1="910.0" y1="90" x2="910.0" y2="680" stroke="#DDE3EA" stroke-width="2"/>
+  <text x="910.0" y="716" class="s" text-anchor="middle">100</text>
+  <line x1="1155.0" y1="90" x2="1155.0" y2="680" stroke="#DDE3EA" stroke-width="2"/>
+  <text x="1155.0" y="716" class="s" text-anchor="middle">1,000</text>
+  <line x1="1400.0" y1="90" x2="1400.0" y2="680" stroke="#DDE3EA" stroke-width="2"/>
+  <text x="1400.0" y="716" class="s" text-anchor="middle">10,000</text>
+  <text x="910.0" y="760" class="s" text-anchor="middle">Redo records (log scale)</text>
+  <rect x="420" y="26" width="36" height="28" rx="4" fill="#0F766E" stroke="#0F766E" stroke-width="0"/>
+  <text x="470" y="50" class="m" text-anchor="start">Mean</text>
+  <rect x="620" y="26" width="36" height="28" rx="4" fill="#B45309" stroke="#B45309" stroke-width="0"/>
+  <text x="670" y="50" class="m" text-anchor="start">p99</text>
+  <text x="396" y="158" class="m" text-anchor="end">Image only</text>
+  <text x="430" y="149" class="m" text-anchor="start" font-weight="700">0</text>
+  <text x="430" y="185" class="m" text-anchor="start" font-weight="700">0</text>
+  <text x="396" y="250" class="m" text-anchor="end">Every 16 updates</text>
+  <rect x="420" y="214" width="214.04897671316462" height="30" rx="3" fill="#0F766E" stroke="#0F766E" stroke-width="0"/>
+  <text x="646.0" y="241" class="m" text-anchor="start" font-weight="700">7.5</text>
+  <rect x="420" y="250" width="288.142358468642" height="30" rx="3" fill="#B45309" stroke="#B45309" stroke-width="0"/>
+  <text x="720.1" y="277" class="m" text-anchor="start" font-weight="700">15</text>
+  <text x="396" y="342" class="m" text-anchor="end">Every 64 updates</text>
+  <rect x="420" y="306" width="366.8459879264376" height="30" rx="3" fill="#0F766E" stroke="#0F766E" stroke-width="0"/>
+  <text x="798.8" y="333" class="m" text-anchor="start" font-weight="700">31</text>
+  <rect x="420" y="342" width="440.83843461612753" height="30" rx="3" fill="#B45309" stroke="#B45309" stroke-width="0"/>
+  <text x="872.8" y="369" class="m" text-anchor="start" font-weight="700">63</text>
+  <text x="396" y="434" class="m" text-anchor="end">Every 256 updates</text>
+  <rect x="420" y="398" width="517.3959367402132" height="30" rx="3" fill="#0F766E" stroke="#0F766E" stroke-width="0"/>
+  <text x="949.4" y="425" class="m" text-anchor="start" font-weight="700">129</text>
+  <rect x="420" y="434" width="588.7645276880754" height="30" rx="3" fill="#B45309" stroke="#B45309" stroke-width="0"/>
+  <text x="1020.8" y="461" class="m" text-anchor="start" font-weight="700">253</text>
+  <text x="396" y="526" class="m" text-anchor="end">Every 1024 updates</text>
+  <rect x="420" y="490" width="665.801955767758" height="30" rx="3" fill="#0F766E" stroke="#0F766E" stroke-width="0"/>
+  <text x="1097.8" y="517" class="m" text-anchor="start" font-weight="700">522</text>
+  <rect x="420" y="526" width="735.7422202856364" height="30" rx="3" fill="#B45309" stroke="#B45309" stroke-width="0"/>
+  <text x="1167.7" y="553" class="m" text-anchor="start" font-weight="700">1,007</text>
+  <text x="396" y="618" class="m" text-anchor="end">Delta only</text>
+  <rect x="420" y="582" width="812.7650767749353" height="30" rx="3" fill="#0F766E" stroke="#0F766E" stroke-width="0"/>
+  <text x="1244.8" y="609" class="m" text-anchor="start" font-weight="700">2,077</text>
+  <rect x="420" y="618" width="883.852749579979" height="30" rx="3" fill="#B45309" stroke="#B45309" stroke-width="0"/>
+  <text x="1315.9" y="645" class="m" text-anchor="start" font-weight="700">4,051</text>
+</svg>

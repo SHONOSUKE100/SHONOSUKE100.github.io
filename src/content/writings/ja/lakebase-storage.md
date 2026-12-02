@@ -64,7 +64,7 @@ Lakebase は、アプリケーション向けの OLTP データベースだ。�
 
 従来の Postgres の物理レプリケーションでは、Replica がそれぞれ自分のデータファイルを持ち、Primary から受け取った WAL を適用していく。欲しかったのは読み込み用の CPU とメモリだけなのに、データファイルのコピーまで用意しなければならない。
 
-![従来の物理レプリケーションと共有ストレージ型の比較](/images/writings/lakebase-storage/replicas.png)
+![従来の物理レプリケーションと共有ストレージ型の比較](/images/writings/lakebase-storage/replicas.svg)
 
 *図1：1 TB のデータベースに Read Replica を2台追加する場合の概念図。ストレージ内部の耐障害性のための複製や履歴などは含まない。*
 
@@ -125,7 +125,7 @@ Lakebase は、この WAL の書き込み先を変えている。Compute が生�
 
 そこで、WAL を受け取って、要求された時点のページを組み立てる Pageserver という仕組みが置かれている。全体の関係は次のようになる。
 
-![LakebaseのCompute、Safekeeper、Pageserver、Object Storageの関係](/images/writings/lakebase-storage/architecture.png)
+![LakebaseのCompute、Safekeeper、Pageserver、Object Storageの関係](/images/writings/lakebase-storage/architecture.svg)
 
 *図2：Lakebase の読み書きの経路。Safekeeper からの WAL 転送や長期ストレージへの書き出しは、コミットの応答とは独立して進む。*
 
@@ -150,7 +150,7 @@ WAL は、変更が起きた順に並んでいる。Page A が変更され、次
 
 具体的な例で考えてみる。Page A の値が、LSN 100 で 1000 になり、その後 110 で +500、130 で +300、160 で +200 と変化したとしよう。もし LSN 140 の時点で新しい Image を作っておけば、LSN 170 の状態を求められたときに、その Image に 160 の変更を1つ適用するだけで済む。
 
-![ImageとDeltaによるページの再構築](/images/writings/lakebase-storage/reconstruction.png)
+![ImageとDeltaによるページの再構築](/images/writings/lakebase-storage/reconstruction.svg)
 
 *図3：Image を基点に Delta を適用する例。数値の加算は説明のための表現で、実際はページの物理的な変更を再適用する。*
 
@@ -166,7 +166,7 @@ Pageserver は受け取った WAL をためておき、ある程度の量にな�
 
 ただし、Flush されたファイルが増え続けると、あるページの履歴を探すために多くのファイルを見て回ることになる。そこで、Compaction によってファイルをキー範囲ごとに分け直す。
 
-![LSN順に生成されたDelta Layerをキー範囲ごとに再編成する](/images/writings/lakebase-storage/compaction.png)
+![LSN順に生成されたDelta Layerをキー範囲ごとに再編成する](/images/writings/lakebase-storage/compaction.svg)
 
 *図4：Compaction の概念図。左の3つのファイルがそれぞれ A〜C を含む場合、右のようにキー範囲で分け直せば A を探す候補が減る。実際の区切りはファイルの大きさなどに依存する。*
 
@@ -221,9 +221,9 @@ for record in self.deltas[base:lsn]:
 
 まずは保存容量から見ていく。
 
-![方式とImage生成間隔による保存容量の違い](/images/writings/lakebase-storage/storage-cost.png)
+![方式とImage生成間隔による保存容量の違い](/images/writings/lakebase-storage/storage-cost.svg)
 
-*図5：保持するバイナリデータの総バイト数。縦軸は対数スケール。Python のオブジェクトの管理領域、ファイルのメタデータ、圧縮は含めていない。*
+*図5：保持するバイナリデータの総バイト数。横軸は対数目盛。Python のオブジェクトの管理領域、ファイルのメタデータ、圧縮は含めていない。*
 
 | 方式 | 保存量 (MiB) | 平均 Redo 数 | p99 Redo 数 |
 | --- | ---: | ---: | ---: |
@@ -244,9 +244,9 @@ for record in self.deltas[base:lsn]:
 
 一方で、Image を減らすと読み出しの手間が増える。読み出し1回あたりに適用した Delta の数を比べたのが次の図だ。
 
-![方式とImage生成間隔による平均およびp99のRedo回数の違い](/images/writings/lakebase-storage/replay-cost.png)
+![方式とImage生成間隔による平均およびp99のRedo回数の違い](/images/writings/lakebase-storage/replay-cost.svg)
 
-*図6：履歴読み出し1回あたりの Redo レコード数。縦軸はゼロ付近を線形、それ以外を対数で表した symlog スケール。*
+*図6：履歴読み出し1回あたりの Redo レコード数。横軸は対数目盛で、Image only は常に 0 件。*
 
 保存量が最も小さかった Delta only は、ランダムな時点のページを読むのに、平均で約 2,077 件もの Delta を適用する必要があった。これが、64 更新ごとに Image を作る方式では平均約 31 件まで減る。Redo の回数でいえば、およそ 1/66 だ。
 
@@ -266,7 +266,7 @@ for record in self.deltas[base:lsn]:
 
 ここまでで、Pageserver が履歴からページを組み立てる仕組みを見てきた。とはいえ、Compute がページを必要とするたびに Pageserver へ問い合わせているわけではない。実際の読み込みは、何段ものキャッシュを順にたどっていく。
 
-![ComputeとPageserverのキャッシュ階層](/images/writings/lakebase-storage/cache-hierarchy.png)
+![ComputeとPageserverのキャッシュ階層](/images/writings/lakebase-storage/cache-hierarchy.svg)
 
 *図7：Lakebase の読み込み経路。各階層でデータを取得できなかったときに次の階層へ進む。*
 

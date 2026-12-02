@@ -1,6 +1,6 @@
 """Toy page version store: count encoded bytes and replay work, not wall-clock I/O.
 Run: python3 experiments/lakebase-pageserver/pageserver.py (from any working directory).
-Standard library only; --plot requires matplotlib.
+Standard library only. Figures are drawn by figures.py from results.csv.
 """
 from __future__ import annotations
 import argparse
@@ -18,7 +18,6 @@ SEED = 20261202
 PATCH = struct.Struct('>QI8s')  # synthetic LSN, offset, 8 replacement bytes
 IMAGE_HEADER = struct.Struct('>Q')
 HERE = Path(__file__).resolve().parent
-IMAGES = Path(__file__).resolve().parents[2] / 'public/images/writings/lakebase-storage'
 
 
 def redo(page: bytearray, record: bytes) -> None:
@@ -105,47 +104,15 @@ def run() -> list[dict]:
     return rows
 
 
-def plot(rows: list[dict]) -> None:
-    import matplotlib.pyplot as plt
-    from matplotlib.ticker import FuncFormatter
-    plt.rcParams.update({'font.family':'DejaVu Sans','font.size':11,'axes.spines.top':False,
-                         'axes.spines.right':False,'figure.facecolor':'white','axes.facecolor':'white'})
-    names = ['Image only','Every 16','Every 64','Every 256','Every 1024','Delta only']
-    fig, ax = plt.subplots(figsize=(10,4.8), layout='constrained')
-    bars = ax.bar(names,[r['stored_bytes']/2**20 for r in rows],color='#35677d')
-    ax.set_yscale('log'); ax.set_ylim(.045,65)
-    ax.set_ylabel('Retained encoded data (MiB, log scale)')
-    ax.set_title('More page images require more storage',loc='left',weight='bold',pad=14)
-    ax.grid(axis='y',alpha=.22,which='both'); ax.set_axisbelow(True)
-    for bar,r in zip(bars,rows):
-        ax.annotate(f"{r['stored_bytes']/2**20:.2f}",(bar.get_x()+bar.get_width()/2,bar.get_height()),
-                    xytext=(0,5),textcoords='offset points',ha='center',fontsize=10)
-    fig.savefig(IMAGES/'storage-cost.png',dpi=170); plt.close(fig)
-    fig, ax = plt.subplots(figsize=(10,4.8), layout='constrained')
-    x=range(len(rows))
-    ax.bar([v-.18 for v in x],[r['mean_redo'] for r in rows],width=.36,label='Mean',color='#35677d')
-    ax.bar([v+.18 for v in x],[r['p99_redo'] for r in rows],width=.36,label='p99',color='#d28c39')
-    ax.set_yscale('symlog',linthresh=1); ax.set_ylim(0,7000)
-    ax.set_xticks(list(x),names); ax.set_ylabel('Replay records per historical read (symlog)')
-    ax.set_title('More page images shorten replay chains',loc='left',weight='bold',pad=14)
-    ax.grid(axis='y',alpha=.22); ax.set_axisbelow(True); ax.legend(frameon=False,loc='upper left')
-    for i,r in enumerate(rows):
-        ax.annotate(str(r['p99_redo']),(i+.18,r['p99_redo']),xytext=(0,5),textcoords='offset points',ha='center',fontsize=9)
-    fig.savefig(IMAGES/'replay-cost.png',dpi=170); plt.close(fig)
-
-
 def main() -> None:
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--plot',action='store_true')
-    args=parser.parse_args()
+    parser.parse_args()
     rows=run()
     with (HERE/'results.csv').open('w',newline='',encoding='utf-8') as f:
         writer=csv.DictWriter(f,fieldnames=list(rows[0])); writer.writeheader(); writer.writerows(rows)
     print('All historical reads and boundary assertions passed.')
     for r in rows:
         print(r)
-    if args.plot:
-        plot(rows)
 
 if __name__ == '__main__':
     main()

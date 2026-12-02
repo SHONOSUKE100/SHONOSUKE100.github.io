@@ -64,7 +64,7 @@ Say you have a 1 TB database. Writes are keeping up fine, but read requests have
 
 With traditional Postgres physical replication, each replica has its own data files and applies the WAL it receives from the primary. You only wanted more CPU and memory for reads, but you also need another copy of the data files.
 
-![Traditional physical replication versus shared storage](/images/writings/lakebase-storage/en/replicas.png)
+![Traditional physical replication versus shared storage](/images/writings/lakebase-storage/en/replicas.svg)
 
 *Figure 1: Adding two read replicas to a 1 TB database, conceptually. Replication inside the storage for fault tolerance, history, and similar details are not shown.*
 
@@ -125,7 +125,7 @@ That takes care of durability for writes. But storing the WAL alone isn't enough
 
 So there's a Pageserver that receives the WAL and assembles pages as of the requested point in time. The overall picture looks like this:
 
-![How Lakebase's Compute, Safekeepers, Pageserver, and object storage relate](/images/writings/lakebase-storage/en/architecture.png)
+![How Lakebase's Compute, Safekeepers, Pageserver, and object storage relate](/images/writings/lakebase-storage/en/architecture.svg)
 
 *Figure 2: Lakebase's read and write paths. Streaming WAL from the Safekeepers and writing out to long-term storage happen independently of the commit response.*
 
@@ -150,7 +150,7 @@ That makes per-page reads awkward, so the log must be made searchable per page. 
 
 Let's take a concrete example. Say page A is 1000 at LSN 100, then changes by +500 at 110, +300 at 130, and +200 at 160. If a new image is created at LSN 140, a request for the state at LSN 170 only needs to apply the one change at 160.
 
-![Rebuilding a page from an image and deltas](/images/writings/lakebase-storage/en/reconstruction.png)
+![Rebuilding a page from an image and deltas](/images/writings/lakebase-storage/en/reconstruction.svg)
 
 *Figure 3: Applying deltas on top of an image. The additions are only for illustration; in reality, physical page changes are replayed.*
 
@@ -166,7 +166,7 @@ It accumulates incoming WAL, and when enough has built up, writes it out as a ne
 
 But if flushed files keep piling up, finding a page's history means looking through many files. So the Pageserver runs compaction, reorganizing files by key range.
 
-![Reorganizing delta layers written in LSN order by key range](/images/writings/lakebase-storage/en/compaction.png)
+![Reorganizing delta layers written in LSN order by key range](/images/writings/lakebase-storage/en/compaction.svg)
 
 *Figure 4: Compaction, conceptually. If each of the three files on the left contains pages A to C, splitting them by key range as on the right reduces the candidates for page A. In practice, the split depends on things like file size.*
 
@@ -221,9 +221,9 @@ To check correctness, every read result was compared byte for byte with a separa
 
 Let's start with storage.
 
-![Storage size by strategy and image interval](/images/writings/lakebase-storage/storage-cost.png)
+![Storage size by strategy and image interval](/images/writings/lakebase-storage/en/storage-cost.svg)
 
-*Figure 5: Total bytes of retained binary data. The vertical axis is log scale. Python object overhead, file metadata, and compression are not included.*
+*Figure 5: Total bytes of retained binary data. The horizontal axis is log scale. Python object overhead, file metadata, and compression are not included.*
 
 | Strategy | Storage (MiB) | Mean redo | p99 redo |
 | --- | ---: | ---: | ---: |
@@ -244,9 +244,9 @@ The reason is simple: a 20-byte delta describes an 8-byte change, while an image
 
 On the other hand, fewer images mean more work per read. The next figure compares how many deltas each read had to apply.
 
-![Mean and p99 redo count by strategy and image interval](/images/writings/lakebase-storage/replay-cost.png)
+![Mean and p99 redo count by strategy and image interval](/images/writings/lakebase-storage/en/replay-cost.svg)
 
-*Figure 6: Redo records per historical read. The vertical axis is symlog: linear near zero and logarithmic elsewhere.*
+*Figure 6: Redo records per historical read. The horizontal axis is log scale; Image only always needs 0.*
 
 Delta only, which used the least storage, reading a page at a random point had to apply about 2,077 deltas on average. With an image every 64 updates, the average is about 31, roughly 1/66 as many redo operations.
 
@@ -266,7 +266,7 @@ That said, I measured bytes and redo record counts, not latency. The cost of a s
 
 So far we've seen how the Pageserver assembles pages from history. But compute doesn't go to the Pageserver every time it needs a page. A real read passes through several cache levels in turn.
 
-![Cache hierarchy across Compute and the Pageserver](/images/writings/lakebase-storage/en/cache-hierarchy.png)
+![Cache hierarchy across Compute and the Pageserver](/images/writings/lakebase-storage/en/cache-hierarchy.svg)
 
 *Figure 7: Lakebase's read path. When a level doesn't have the data, the request moves to the next level.*
 

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 760" role="img" aria-labelledby="title desc">
+  <title id="title">方式ごとの保存量</title>
+  <desc id="desc">Image only は約 32 MiB、64 更新ごとに Image を作ると約 0.59 MiB、Delta only は約 0.09 MiB。横軸は対数。</desc>
+  <defs>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#26323D"/></marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#B45309"/></marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1D4E89"/></marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0F766E"/></marker>
+    <marker id="arrow-sub" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#52606D"/></marker>
+  </defs>
+  <style>
+    text { font-family: "Hiragino Sans", "Noto Sans CJK JP", "Noto Sans JP", "Helvetica Neue", Arial, sans-serif; fill: #26323D; }
+    .h { font-size: 32px; font-weight: 700; }
+    .b { font-size: 30px; font-weight: 700; }
+    .m { font-size: 28px; }
+    .s { font-size: 24px; fill: #52606D; }
+    .mono { font-family: Menlo, "SFMono-Regular", monospace; font-size: 24px; fill: #52606D; }
+    .halo { paint-order: stroke; stroke: #F4F6F8; stroke-width: 10px; stroke-linejoin: round; }
+  </style>
+  <rect width="1600" height="760" fill="#F4F6F8"/>
+  <line x1="520.3" y1="40" x2="520.3" y2="620" stroke="#DDE3EA" stroke-width="2"/>
+  <text x="520.3" y="656" class="s" text-anchor="middle">0.1</text>
+  <line x1="853.7" y1="40" x2="853.7" y2="620" stroke="#DDE3EA" stroke-width="2"/>
+  <text x="853.7" y="656" class="s" text-anchor="middle">1</text>
+  <line x1="1187.0" y1="40" x2="1187.0" y2="620" stroke="#DDE3EA" stroke-width="2"/>
+  <text x="1187.0" y="656" class="s" text-anchor="middle">10</text>
+  <text x="920.0" y="700" class="s" text-anchor="middle">保存量（MiB、対数目盛）</text>
+  <text x="396" y="104" class="m" text-anchor="end">Image only</text>
+  <rect x="420" y="70" width="935.5699662404054" height="52" rx="4" fill="#1D4E89" stroke="#1D4E89" stroke-width="0"/>
+  <text x="1369.6" y="106" class="m" text-anchor="start" font-weight="700">32.04 MiB</text>
+  <text x="396" y="196" class="m" text-anchor="end">16 更新ごと</text>
+  <rect x="420" y="162" width="540.2464422854808" height="52" rx="4" fill="#1D4E89" stroke="#1D4E89" stroke-width="0"/>
+  <text x="974.2" y="198" class="m" text-anchor="start" font-weight="700">2.09 MiB</text>
+  <text x="396" y="288" class="m" text-anchor="end" font-weight="700">64 更新ごと</text>
+  <rect x="420" y="254" width="356.4162336313111" height="52" rx="4" fill="#0F766E" stroke="#0F766E" stroke-width="0"/>
+  <text x="790.4" y="290" class="m" text-anchor="start" font-weight="700">0.59 MiB</text>
+  <text x="396" y="380" class="m" text-anchor="end">256 更新ごと</text>
+  <rect x="420" y="346" width="208.4835813088241" height="52" rx="4" fill="#1D4E89" stroke="#1D4E89" stroke-width="0"/>
+  <text x="642.5" y="382" class="m" text-anchor="start" font-weight="700">0.21 MiB</text>
+  <text x="396" y="472" class="m" text-anchor="end">1024 更新ごと</text>
+  <rect x="420" y="438" width="123.35087798956602" height="52" rx="4" fill="#1D4E89" stroke="#1D4E89" stroke-width="0"/>
+  <text x="557.4" y="474" class="m" text-anchor="start" font-weight="700">0.12 MiB</text>
+  <text x="396" y="564" class="m" text-anchor="end">Delta only</text>
+  <rect x="420" y="530" width="78.41708847871683" height="52" rx="4" fill="#1D4E89" stroke="#1D4E89" stroke-width="0"/>
+  <text x="512.4" y="566" class="m" text-anchor="start" font-weight="700">0.09 MiB</text>
+</svg>
