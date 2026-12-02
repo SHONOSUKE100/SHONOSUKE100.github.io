@@ -1,7 +1,7 @@
 ---
 title: "キャッシュミスの先に何があるのか ― Lakebase のストレージ設計を読み解く"
 locale: ja
-description: "ローカルディスクを手放した Postgres は、なぜ遅くならずに済むのか。ストレージ分離、WAL、ページの再構築をたどり、簡易的なページストアを Python で作って考える。"
+description: "ローカルディスクを手放した Postgres は、なぜ遅くならずに済むのか。ストレージ分離、WAL、ページの再構築をたどり、簡易的なページストアを Python で作り、本物の Neon でも確かめる。"
 publishedAt: 2026-12-02
 category: "engineering-systems"
 tags: ["database", "storage", "cache"]
@@ -262,13 +262,61 @@ for record in self.deltas[base:lsn]:
 
 ただし、この実験で測ったのはバイト数と Redo の件数で、実際の処理時間ではない。Redo 1件のコストは WAL の種類によって変わるし、I/O や圧縮、キャッシュの効果も考えていない。Lakebase の性能を再現したものではなく、設計のトレードオフだけを切り出したモデルとして見てほしい。
 
+## 本物の Neon で確かめる
+
+とはいえ、ここまでの実験は自分で決めたルールで動くモデルなので、結果のほとんどは式から計算できてしまう。では、実際の Pageserver ではどうなのか。Lakebase のストレージは Neon の技術がもとになっていて、Neon はオープンソースで公開されている。そこで、Neon を手元の Mac でビルドして動かし、同じ問いを確かめてみた。
+
+### 実際の Pageserver は、いつ Image を作るのか
+
+まず、[ソースコード](https://github.com/neondatabase/neon/blob/fa504217c61bbcaf5c512d75830564541f917f8f/pageserver/src/tenant/timeline.rs) を読んで、Image を作る条件を調べた。実際の Pageserver は、前の実験のように一定の間隔で Image を作るわけではない。キー範囲ごとに、最後の Image より後ろに積み重なった Delta Layer の数を数え、それが `image_creation_threshold` 以上になったら、Compaction のついでに新しい Image を作る。初期値は 3 だ。
+
+また、Pageserver は `GetPage` 1回あたりに適用した Delta の数を、`pageserver_deltas_per_read_global` というメトリクスに記録している。後で紹介する Databricks の記事でも、この数の p90 と p99 が報告されている。この2つを使えば、「Image の作り方を変えると、読み出し時の手間がどう変わるか」を本物で測れる。
+
+### 測り方
+
+`image_creation_threshold` を 1、3（初期値）、10、1000 の4通りに変え、それぞれ次の手順で測った。
+
+1. pgbench で 100万行のテーブルを作る
+2. Zipf 分布で選んだ行を 20万回更新する。一部の行に更新が集中する
+3. Compaction が落ち着くまで待つ
+4. Compute を再起動してキャッシュを空にし、主キーで1行を読むクエリを 2万回流す。行の選び方は、一様と Zipf の2通り
+
+Zipf で読むと、更新が集中した行を中心に読むことになる。なお、Compute は `shared_buffers` が 1MB で LFC もない設定にして、ほぼすべての読み込みが Pageserver への `GetPage` になるようにした。Pageserver と Safekeeper は1台ずつで、オブジェクトストレージの代わりにローカルのディレクトリを使っている。
+
+### 結果
+
+![threshold ごとの Delta 適用数と Image の保存量](/images/writings/lakebase-storage/neon-threshold.svg)
+
+*図7：Neon で `image_creation_threshold` を変えた結果。左は偏った読み込みでの `GetPage` 1回あたりの Delta 適用数の平均、右は Image Layer の保存量。*
+
+| threshold | Delta 適用数の平均（一様／偏り） | 偏り：p99 | 読み込み TPS（一様／偏り） | Image の保存量 |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 0 ／ 0 | 0 | 7,257 ／ 15,548 | 51.8 MiB |
+| 3（初期値） | 0 ／ 0 | 0 | 7,204 ／ 15,780 | 22.8 MiB |
+| 10 | 3.9 ／ 56.7 | 256 超 | 5,968 ／ 9,967 | 3.8 MiB |
+| 1000 | 4.0 ／ 36.1 | 256 超 | 6,548 ／ 11,992 | 3.8 MiB |
+
+*表：Neon での実行結果。Delta は全条件で約 300 MiB。p99 は Pageserver のヒストグラムの区切り（0, 1, 2, 4, …, 256）でしか分からない。元データは [GitHub](https://github.com/SHONOSUKE100/SHONOSUKE100.github.io/tree/main/experiments/lakebase-neon)。*
+
+threshold が 1 と 3 では、どちらの読み込みでも Delta を1件も適用せずに読めた。書き込みが止まったあとに Image が作られ、最新のページがそのまま Image に入っていたからだ。
+
+一方、threshold が 10 と 1000 では、この実験の書き込み量では新しい Image が1つも作られなかった。その結果、偏った読み込みでは `GetPage` 1回あたり平均 36〜57 件の Delta を適用し、p99 は 256 件を超えた。読み込みの TPS も約1万〜1万2千と、Image がある場合の約1万5千より2〜4割低い。ところが一様な読み込みでは、Delta の適用は平均約4件で、TPS の差も小さかった。
+
+ここが Python の実験では見えなかった点だ。Delta が長く積み重なるのは、更新が集中したページに限られる。そのため、Image の作り方が効いてくるのは平均よりも、よく更新されるページを読むときの遅い側（p99）だった。
+
+代償も確かめられた。Image の保存量は、threshold 3 で 22.8 MiB、1 で 51.8 MiB に増える。Delta が約 300 MiB あるので、全体ではそれぞれ約 7% と 17% の増加になる。threshold 1 と 3 の読み込み性能はほぼ同じなので、この条件では初期値の 3 が、保存量と読み出しの手間の釣り合いがよい設定だった。
+
+ただし、この結果にはいくつか注意がある。まず、これは Neon のオープンソース版を Mac 1台で動かしたもので、Databricks の本番の Lakebase の性能ではない。次に、キャッシュをわざと効かなくしているので、実際よりも Pageserver への読み込みがずっと多い。また、読み込みは書き込みが止まってから流している。書き込みと読み込みが同時に起きる本番では、Image を作ったあとにも Delta が積み重なるので、適用数は 0 にはならない。後で紹介する Databricks の本番の観測で、p90 が1未満、p99 が約6になっているのは、そうした状態での値だ。最後に、各条件1回ずつの測定で、TPS は手元のマシンでの値にすぎない。threshold 10 と 1000 の差のように、細かな違いは誤差の範囲だと考えている。
+
+実験のスクリプトと結果は [GitHub](https://github.com/SHONOSUKE100/SHONOSUKE100.github.io/tree/main/experiments/lakebase-neon) に置いた。Mac でのビルドで詰まった点も、README にまとめている。
+
 ## キャッシュミスの先でも、すぐに S3 を読まない
 
 ここまでで、Pageserver が履歴からページを組み立てる仕組みを見てきた。とはいえ、Compute がページを必要とするたびに Pageserver へ問い合わせているわけではない。実際の読み込みは、何段ものキャッシュを順にたどっていく。
 
 ![ComputeとPageserverのキャッシュ階層](/images/writings/lakebase-storage/cache-hierarchy.svg)
 
-*図7：Lakebase の読み込み経路。各階層でデータを取得できなかったときに次の階層へ進む。*
+*図8：Lakebase の読み込み経路。各階層でデータを取得できなかったときに次の階層へ進む。*
 
 Compute は、メモリ上の Shared Buffers に加えて、ローカルの NVMe を使った Local File Cache（LFC）を持てる。どちらにもページがなければ、ネットワーク越しに Pageserver に要求する。Pageserver は、必要な Layer を自分の NVMe 上に持っていればそこからページを組み立てて返し、持っていなければオブジェクトストレージから取ってくる。
 
