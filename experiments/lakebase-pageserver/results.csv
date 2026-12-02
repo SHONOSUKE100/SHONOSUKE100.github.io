@@ -1,0 +1,7 @@
+strategy,interval,images,deltas,stored_bytes,mean_redo,p99_redo,max_redo,mean_read_bytes
+Image only,1,4097,0,33595400,0,0,0,8200
+Image + Delta / 16,16,257,4096,2189320,7.476,15,15,8349.51
+Image + Delta / 64,64,65,4096,614920,31.429,63,63,8828.57
+Image + Delta / 256,256,17,4096,221320,129.366,253,255,10787.32
+Image + Delta / 1024,1024,5,4096,122920,521.866,1007,1021,18637.32
+Delta only,0,1,4096,90120,2076.866,4051,4093,49737.32

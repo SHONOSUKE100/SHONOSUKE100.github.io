@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 840" role="img" aria-labelledby="title desc">
+  <title id="title">Where a page is found</title>
+  <desc id="desc">A read checks compute&#x27;s Shared Buffers, the LFC, the Pageserver&#x27;s NVMe, and object storage in that order, moving on when the page isn&#x27;t found.</desc>
+  <defs>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#26323D"/></marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#B45309"/></marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1D4E89"/></marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0F766E"/></marker>
+    <marker id="arrow-sub" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#52606D"/></marker>
+  </defs>
+  <style>
+    text { font-family: "Hiragino Sans", "Noto Sans CJK JP", "Noto Sans JP", "Helvetica Neue", Arial, sans-serif; fill: #26323D; }
+    .h { font-size: 32px; font-weight: 700; }
+    .b { font-size: 30px; font-weight: 700; }
+    .m { font-size: 28px; }
+    .s { font-size: 24px; fill: #52606D; }
+    .mono { font-family: Menlo, "SFMono-Regular", monospace; font-size: 24px; fill: #52606D; }
+    .halo { paint-order: stroke; stroke: #F4F6F8; stroke-width: 10px; stroke-linejoin: round; }
+  </style>
+  <rect width="1600" height="840" fill="#F4F6F8"/>
+  <rect x="260" y="50" width="1280" height="130" rx="14" fill="#E6F2F1" stroke="#0F766E" stroke-width="2.5"/>
+  <text x="900.0" y="109.0" class="b" text-anchor="middle">Shared Buffers</text>
+  <text x="900.0" y="145.0" class="s" text-anchor="middle">Compute memory · materialized pages</text>
+  <line x1="900" y1="184" x2="900" y2="238" stroke="#52606D" stroke-width="3" marker-end="url(#arrow-sub)"/>
+  <text x="930" y="222" class="s" text-anchor="start">Miss: go to the next level</text>
+  <rect x="260" y="245" width="1280" height="130" rx="14" fill="#E6F2F1" stroke="#0F766E" stroke-width="2.5"/>
+  <text x="900.0" y="304.0" class="b" text-anchor="middle">Local File Cache (LFC)</text>
+  <text x="900.0" y="340.0" class="s" text-anchor="middle">Compute local NVMe · materialized pages</text>
+  <line x1="900" y1="379" x2="900" y2="433" stroke="#52606D" stroke-width="3" marker-end="url(#arrow-sub)"/>
+  <text x="930" y="417" class="s" text-anchor="start">Miss: go to the next level</text>
+  <rect x="260" y="440" width="1280" height="130" rx="14" fill="#E3ECF6" stroke="#1D4E89" stroke-width="2.5"/>
+  <text x="900.0" y="499.0" class="b" text-anchor="middle">Pageserver</text>
+  <text x="900.0" y="535.0" class="s" text-anchor="middle">Assembles pages from layers on NVMe</text>
+  <line x1="900" y1="574" x2="900" y2="628" stroke="#52606D" stroke-width="3" marker-end="url(#arrow-sub)"/>
+  <text x="930" y="612" class="s" text-anchor="start">Miss: go to the next level</text>
+  <rect x="260" y="635" width="1280" height="130" rx="14" fill="#FEF3C7" stroke="#B45309" stroke-width="2.5"/>
+  <text x="900.0" y="694.0" class="b" text-anchor="middle">Object storage</text>
+  <text x="900.0" y="730.0" class="s" text-anchor="middle">Long-term storage of layer files</text>
+  <defs><linearGradient id="speed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0F766E"/><stop offset="1" stop-color="#B45309"/></linearGradient></defs>
+  <rect x="150" y="60" width="14" height="690" rx="7" fill="url(#speed)"/>
+  <text x="157" y="40" class="b" text-anchor="middle" style="fill:#0F766E">Fast</text>
+  <text x="157" y="800" class="b" text-anchor="middle" style="fill:#B45309">Slow</text>
+</svg>

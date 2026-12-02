@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Lakebase の読み書きの経路</title>
+  <desc id="desc">Compute は WAL を Safekeeper に送り、過半数の応答でコミットが完了する。Pageserver は WAL を受け取り、Compute の GetPage 要求にページを返す。Layer はオブジェクトストレージに非同期でアップロードされる。</desc>
+  <defs>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#26323D"/></marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#B45309"/></marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1D4E89"/></marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0F766E"/></marker>
+    <marker id="arrow-sub" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#52606D"/></marker>
+  </defs>
+  <style>
+    text { font-family: "Hiragino Sans", "Noto Sans CJK JP", "Noto Sans JP", "Helvetica Neue", Arial, sans-serif; fill: #26323D; }
+    .h { font-size: 32px; font-weight: 700; }
+    .b { font-size: 30px; font-weight: 700; }
+    .m { font-size: 28px; }
+    .s { font-size: 24px; fill: #52606D; }
+    .mono { font-family: Menlo, "SFMono-Regular", monospace; font-size: 24px; fill: #52606D; }
+    .halo { paint-order: stroke; stroke: #F4F6F8; stroke-width: 10px; stroke-linejoin: round; }
+  </style>
+  <rect width="1600" height="900" fill="#F4F6F8"/>
+  <rect x="500" y="50" width="600" height="140" rx="14" fill="#E6F2F1" stroke="#0F766E" stroke-width="2.5"/>
+  <text x="800.0" y="114.0" class="b" text-anchor="middle">Compute (Postgres)</text>
+  <text x="800.0" y="150.0" class="s" text-anchor="middle">SQL の実行・Shared Buffers・LFC</text>
+  <rect x="60" y="380" width="480" height="140" rx="14" fill="#FEF3C7" stroke="#B45309" stroke-width="2.5"/>
+  <text x="300.0" y="444.0" class="b" text-anchor="middle">Safekeepers</text>
+  <text x="300.0" y="480.0" class="s" text-anchor="middle">WAL を複数台で保存</text>
+  <rect x="1060" y="380" width="480" height="140" rx="14" fill="#E3ECF6" stroke="#1D4E89" stroke-width="2.5"/>
+  <text x="1300.0" y="444.0" class="b" text-anchor="middle">Pageserver</text>
+  <text x="1300.0" y="480.0" class="s" text-anchor="middle">WAL からページを組み立てる</text>
+  <rect x="500" y="690" width="600" height="140" rx="14" fill="#E3ECF6" stroke="#1D4E89" stroke-width="2.5"/>
+  <text x="800.0" y="754.0" class="b" text-anchor="middle">オブジェクトストレージ</text>
+  <text x="800.0" y="790.0" class="s" text-anchor="middle">変更しない Layer ファイルを長期保存</text>
+  <line x1="560" y1="192" x2="300" y2="374" stroke="#B45309" stroke-width="4" marker-end="url(#arrow-amber)"/>
+  <text x="395" y="268" class="m halo" text-anchor="end" style="fill:#B45309" font-weight="700">① WAL を送る</text>
+  <line x1="370" y1="378" x2="630" y2="196" stroke="#B45309" stroke-width="4" marker-end="url(#arrow-amber)" stroke-dasharray="10 8"/>
+  <text x="530" y="318" class="m halo" text-anchor="start" style="fill:#B45309" font-weight="700">② 過半数が応答</text>
+  <line x1="542" y1="450" x2="1054" y2="450" stroke="#B45309" stroke-width="4" marker-end="url(#arrow-amber)"/>
+  <text x="800" y="432" class="m halo" text-anchor="middle" style="fill:#B45309" font-weight="700">③ WAL を転送</text>
+  <line x1="1040" y1="192" x2="1300" y2="374" stroke="#1D4E89" stroke-width="4" marker-end="url(#arrow-blue)"/>
+  <text x="1205" y="268" class="m halo" text-anchor="start" style="fill:#1D4E89" font-weight="700">GetPage@LSN</text>
+  <line x1="1230" y1="378" x2="970" y2="196" stroke="#1D4E89" stroke-width="4" marker-end="url(#arrow-blue)" stroke-dasharray="10 8"/>
+  <text x="1070" y="318" class="m halo" text-anchor="end" style="fill:#1D4E89" font-weight="700">8 KB のページ</text>
+  <line x1="1230" y1="522" x2="1010" y2="684" stroke="#52606D" stroke-width="3" marker-end="url(#arrow-sub)" stroke-dasharray="10 8"/>
+  <text x="1080" y="600" class="s halo" text-anchor="end">非同期で保存</text>
+  <line x1="1080" y1="688" x2="1300" y2="526" stroke="#1D4E89" stroke-width="4" marker-end="url(#arrow-blue)"/>
+  <text x="1215" y="640" class="m halo" text-anchor="start" style="fill:#1D4E89" font-weight="700">手元にない Layer を取得</text>
+  <line x1="60" y1="760" x2="130" y2="760" stroke="#B45309" stroke-width="5"/>
+  <text x="145" y="769" class="s" text-anchor="start">書き込みの経路</text>
+  <line x1="60" y1="810" x2="130" y2="810" stroke="#1D4E89" stroke-width="5"/>
+  <text x="145" y="819" class="s" text-anchor="start">読み込みの経路</text>
+</svg>

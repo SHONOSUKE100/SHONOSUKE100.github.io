@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" role="img" aria-labelledby="title desc">
+  <title id="title">What gets copied when you add read replicas</title>
+  <desc id="desc">With traditional physical replication, each replica needs its own 1 TB of data files. With shared storage, three computes share 1 TB of storage.</desc>
+  <defs>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#26323D"/></marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#B45309"/></marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1D4E89"/></marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0F766E"/></marker>
+    <marker id="arrow-sub" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#52606D"/></marker>
+  </defs>
+  <style>
+    text { font-family: "Hiragino Sans", "Noto Sans CJK JP", "Noto Sans JP", "Helvetica Neue", Arial, sans-serif; fill: #26323D; }
+    .h { font-size: 32px; font-weight: 700; }
+    .b { font-size: 30px; font-weight: 700; }
+    .m { font-size: 28px; }
+    .s { font-size: 24px; fill: #52606D; }
+    .mono { font-family: Menlo, "SFMono-Regular", monospace; font-size: 24px; fill: #52606D; }
+    .halo { paint-order: stroke; stroke: #F4F6F8; stroke-width: 10px; stroke-linejoin: round; }
+  </style>
+  <rect width="1600" height="700" fill="#F4F6F8"/>
+  <rect x="40" y="40" width="740" height="620" rx="20" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+  <text x="410" y="104" class="h" text-anchor="middle">Traditional physical replication</text>
+  <rect x="820" y="40" width="740" height="620" rx="20" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+  <text x="1190" y="104" class="h" text-anchor="middle">Shared storage (Lakebase)</text>
+  <rect x="75" y="160" width="210" height="100" rx="14" fill="#E6F2F1" stroke="#0F766E" stroke-width="2.5"/>
+  <text x="180.0" y="220.0" class="b" text-anchor="middle">Primary</text>
+  <line x1="180" y1="262" x2="180" y2="352" stroke="#26323D" stroke-width="3" marker-end="url(#arrow-ink)"/>
+  <rect x="75" y="360" width="210" height="130" rx="14" fill="#E3ECF6" stroke="#1D4E89" stroke-width="2.5"/>
+  <text x="180.0" y="419.0" class="b" text-anchor="middle">1 TB</text>
+  <text x="180.0" y="455.0" class="s" text-anchor="middle">data files</text>
+  <rect x="855" y="160" width="210" height="100" rx="14" fill="#E6F2F1" stroke="#0F766E" stroke-width="2.5"/>
+  <text x="960.0" y="220.0" class="b" text-anchor="middle">Primary</text>
+  <line x1="960" y1="262" x2="960" y2="352" stroke="#26323D" stroke-width="3" marker-end="url(#arrow-ink)"/>
+  <rect x="305" y="160" width="210" height="100" rx="14" fill="#E6F2F1" stroke="#0F766E" stroke-width="2.5"/>
+  <text x="410.0" y="220.0" class="b" text-anchor="middle">Replica 1</text>
+  <line x1="410" y1="262" x2="410" y2="352" stroke="#26323D" stroke-width="3" marker-end="url(#arrow-ink)"/>
+  <rect x="305" y="360" width="210" height="130" rx="14" fill="#E3ECF6" stroke="#1D4E89" stroke-width="2.5"/>
+  <text x="410.0" y="419.0" class="b" text-anchor="middle">1 TB</text>
+  <text x="410.0" y="455.0" class="s" text-anchor="middle">data files</text>
+  <rect x="1085" y="160" width="210" height="100" rx="14" fill="#E6F2F1" stroke="#0F766E" stroke-width="2.5"/>
+  <text x="1190.0" y="220.0" class="b" text-anchor="middle">Replica 1</text>
+  <line x1="1190" y1="262" x2="1190" y2="352" stroke="#26323D" stroke-width="3" marker-end="url(#arrow-ink)"/>
+  <rect x="535" y="160" width="210" height="100" rx="14" fill="#E6F2F1" stroke="#0F766E" stroke-width="2.5"/>
+  <text x="640.0" y="220.0" class="b" text-anchor="middle">Replica 2</text>
+  <line x1="640" y1="262" x2="640" y2="352" stroke="#26323D" stroke-width="3" marker-end="url(#arrow-ink)"/>
+  <rect x="535" y="360" width="210" height="130" rx="14" fill="#E3ECF6" stroke="#1D4E89" stroke-width="2.5"/>
+  <text x="640.0" y="419.0" class="b" text-anchor="middle">1 TB</text>
+  <text x="640.0" y="455.0" class="s" text-anchor="middle">data files</text>
+  <rect x="1315" y="160" width="210" height="100" rx="14" fill="#E6F2F1" stroke="#0F766E" stroke-width="2.5"/>
+  <text x="1420.0" y="220.0" class="b" text-anchor="middle">Replica 2</text>
+  <line x1="1420" y1="262" x2="1420" y2="352" stroke="#26323D" stroke-width="3" marker-end="url(#arrow-ink)"/>
+  <rect x="855" y="360" width="670" height="130" rx="14" fill="#E3ECF6" stroke="#1D4E89" stroke-width="2.5"/>
+  <text x="1190.0" y="419.0" class="b" text-anchor="middle">1 TB</text>
+  <text x="1190.0" y="455.0" class="s" text-anchor="middle">shared storage</text>
+  <text x="410" y="590" class="h" text-anchor="middle" style="fill:#B45309">Data: 3 TB in total</text>
+  <text x="1190" y="590" class="h" text-anchor="middle" style="fill:#0F766E">Data: 1 TB, shared</text>
+</svg>
