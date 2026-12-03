@@ -1,0 +1,5 @@
+tabby    P(cat)=16%  P(dog)=1%  top-3: great grey owl 32%, tiger cat 9%, ruffed grouse 7%
+rug      P(cat)=4%  P(dog)=6%  top-3: prayer rug 22%, doormat 12%, quilt 4%
+siamese  P(cat)=49%  P(dog)=5%  top-3: Siamese cat 43%, Egyptian cat 5%, lynx 1%
+cafe     P(cat)=1%  P(dog)=7%  top-3: dining table 48%, folding chair 2%, turnstile 2%
+pair     P(cat)=1%  P(dog)=47%  top-3: kelpie 5%, dingo 4%, Chesapeake Bay retriever 3%

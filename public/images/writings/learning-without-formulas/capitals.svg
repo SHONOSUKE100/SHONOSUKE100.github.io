@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">国と首都の関係は、ほぼ同じ向きの矢印になる</title>
+  <desc id="desc">日本語の単語ベクトルで、国と首都の7組を主成分分析で2次元に写した図。国から首都への矢印が、どの組でもほぼ同じ向きを向く。</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#B45309"/></marker></defs>
+  <style>
+    text { font-family: "Hiragino Sans", "Noto Sans CJK JP", "Noto Sans JP", "Helvetica Neue", Arial, sans-serif; fill: #26323D; }
+    .h { font-size: 30px; font-weight: 700; }
+    .m { font-size: 26px; }
+    .s { font-size: 22px; fill: #52606D; }
+    .halo { paint-order: stroke; stroke: #F4F6F8; stroke-width: 8px; stroke-linejoin: round; }
+  </style>
+  <rect width="1600" height="900" fill="#F4F6F8"/>
+  <rect x="80" y="70" width="1440" height="790" fill="#FFFFFF" stroke="#D5DCE3" stroke-width="2" rx="12"/>
+  <line x1="384.2" y1="196.5" x2="335.9" y2="587.8" stroke="#B45309" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="276.2" y1="264.6" x2="262.6" y2="675.3" stroke="#B45309" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="1110.9" y1="241.2" x2="1231.9" y2="504.6" stroke="#B45309" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="1331.4" y1="349.9" x2="1205.2" y2="634.7" stroke="#B45309" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="915.9" y1="261.1" x2="883.4" y2="624.3" stroke="#B45309" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="706.2" y1="319.4" x2="672.2" y2="644.1" stroke="#B45309" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="1074.0" y1="418.9" x2="947.5" y2="724.6" stroke="#B45309" stroke-width="3" marker-end="url(#arrow)"/>
+  <circle cx="386.2" cy="180.6" r="9" fill="#1D4E89" stroke="#F4F6F8" stroke-width="3"/>
+  <text x="386.2" y="162.6" class="m halo" text-anchor="middle">日本</text>
+  <circle cx="334.0" cy="603.7" r="9" fill="#0F766E" stroke="#F4F6F8" stroke-width="3"/>
+  <text x="334.0" y="641.7" class="m halo" text-anchor="middle">東京</text>
+  <circle cx="276.8" cy="248.6" r="9" fill="#1D4E89" stroke="#F4F6F8" stroke-width="3"/>
+  <text x="276.8" y="230.6" class="m halo" text-anchor="middle">韓国</text>
+  <circle cx="262.1" cy="691.3" r="9" fill="#0F766E" stroke="#F4F6F8" stroke-width="3"/>
+  <text x="262.1" y="729.3" class="m halo" text-anchor="middle">ソウル</text>
+  <circle cx="1104.2" cy="226.7" r="9" fill="#1D4E89" stroke="#F4F6F8" stroke-width="3"/>
+  <text x="1104.2" y="208.7" class="m halo" text-anchor="middle">イタリア</text>
+  <circle cx="1238.6" cy="519.1" r="9" fill="#0F766E" stroke="#F4F6F8" stroke-width="3"/>
+  <text x="1238.6" y="557.1" class="m halo" text-anchor="middle">ローマ</text>
+  <circle cx="1337.9" cy="335.2" r="9" fill="#1D4E89" stroke="#F4F6F8" stroke-width="3"/>
+  <text x="1337.9" y="317.2" class="m halo" text-anchor="middle">ギリシャ</text>
+  <circle cx="1198.7" cy="649.3" r="9" fill="#0F766E" stroke="#F4F6F8" stroke-width="3"/>
+  <text x="1198.7" y="687.3" class="m halo" text-anchor="middle">アテネ</text>
+  <circle cx="917.3" cy="245.2" r="9" fill="#1D4E89" stroke="#F4F6F8" stroke-width="3"/>
+  <text x="917.3" y="227.2" class="m halo" text-anchor="middle">ドイツ</text>
+  <circle cx="881.9" cy="640.3" r="9" fill="#0F766E" stroke="#F4F6F8" stroke-width="3"/>
+  <text x="881.9" y="678.3" class="m halo" text-anchor="middle">ベルリン</text>
+  <circle cx="707.9" cy="303.5" r="9" fill="#1D4E89" stroke="#F4F6F8" stroke-width="3"/>
+  <text x="707.9" y="285.5" class="m halo" text-anchor="middle">ロシア</text>
+  <circle cx="670.6" cy="660.0" r="9" fill="#0F766E" stroke="#F4F6F8" stroke-width="3"/>
+  <text x="670.6" y="698.0" class="m halo" text-anchor="middle">モスクワ</text>
+  <circle cx="1080.1" cy="404.1" r="9" fill="#1D4E89" stroke="#F4F6F8" stroke-width="3"/>
+  <text x="1080.1" y="386.1" class="m halo" text-anchor="middle">トルコ</text>
+  <circle cx="941.4" cy="739.4" r="9" fill="#0F766E" stroke="#F4F6F8" stroke-width="3"/>
+  <text x="941.4" y="777.4" class="m halo" text-anchor="middle">アンカラ</text>
+  <circle cx="110.0" cy="40.0" r="9" fill="#1D4E89" stroke="#F4F6F8" stroke-width="3"/>
+  <text x="128.0" y="48.0" class="s" text-anchor="start">国</text>
+  <circle cx="260.0" cy="40.0" r="9" fill="#0F766E" stroke="#F4F6F8" stroke-width="3"/>
+  <text x="278.0" y="48.0" class="s" text-anchor="start">首都</text>
+</svg>
