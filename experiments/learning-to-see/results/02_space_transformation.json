@@ -1,0 +1,269 @@
+{
+ "config": {
+  "width": 16,
+  "depth": 3,
+  "activation": "tanh",
+  "steps": 3000,
+  "lr": 0.01,
+  "optimizer": "Adam",
+  "n_train": 2000,
+  "n_test": 1000
+ },
+ "metrics": {
+  "spiral": [
+   {
+    "input_linear": 0.649,
+    "bottleneck_linear": 1.0,
+    "model": 0.999,
+    "layer_linear": [
+     0.634,
+     0.881,
+     0.998,
+     1.0
+    ],
+    "wide_model": 0.999
+   },
+   {
+    "input_linear": 0.666,
+    "bottleneck_linear": 1.0,
+    "model": 1.0,
+    "layer_linear": [
+     0.54,
+     0.958,
+     1.0,
+     1.0
+    ],
+    "wide_model": 1.0
+   },
+   {
+    "input_linear": 0.642,
+    "bottleneck_linear": 0.999,
+    "model": 0.999,
+    "layer_linear": [
+     0.582,
+     0.885,
+     0.999,
+     0.999
+    ],
+    "wide_model": 1.0
+   },
+   {
+    "input_linear": 0.658,
+    "bottleneck_linear": 0.841,
+    "model": 0.841,
+    "layer_linear": [
+     0.585,
+     0.748,
+     0.768,
+     0.841
+    ],
+    "wide_model": 1.0
+   },
+   {
+    "input_linear": 0.654,
+    "bottleneck_linear": 1.0,
+    "model": 1.0,
+    "layer_linear": [
+     0.549,
+     0.92,
+     1.0,
+     1.0
+    ],
+    "wide_model": 1.0
+   }
+  ],
+  "circles": [
+   {
+    "input_linear": 0.522,
+    "bottleneck_linear": 1.0,
+    "model": 1.0,
+    "layer_linear": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "wide_model": 1.0
+   },
+   {
+    "input_linear": 0.474,
+    "bottleneck_linear": 1.0,
+    "model": 1.0,
+    "layer_linear": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "wide_model": 1.0
+   },
+   {
+    "input_linear": 0.538,
+    "bottleneck_linear": 1.0,
+    "model": 1.0,
+    "layer_linear": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "wide_model": 1.0
+   },
+   {
+    "input_linear": 0.615,
+    "bottleneck_linear": 1.0,
+    "model": 1.0,
+    "layer_linear": [
+     0.999,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "wide_model": 1.0
+   },
+   {
+    "input_linear": 0.447,
+    "bottleneck_linear": 1.0,
+    "model": 1.0,
+    "layer_linear": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "wide_model": 1.0
+   }
+  ],
+  "moons": [
+   {
+    "input_linear": 0.877,
+    "bottleneck_linear": 0.999,
+    "model": 0.999,
+    "layer_linear": [
+     0.985,
+     1.0,
+     0.999,
+     0.999
+    ],
+    "wide_model": 0.999
+   },
+   {
+    "input_linear": 0.874,
+    "bottleneck_linear": 0.999,
+    "model": 0.999,
+    "layer_linear": [
+     0.976,
+     0.998,
+     0.999,
+     0.999
+    ],
+    "wide_model": 1.0
+   },
+   {
+    "input_linear": 0.874,
+    "bottleneck_linear": 1.0,
+    "model": 1.0,
+    "layer_linear": [
+     0.976,
+     0.997,
+     1.0,
+     1.0
+    ],
+    "wide_model": 0.999
+   },
+   {
+    "input_linear": 0.881,
+    "bottleneck_linear": 0.999,
+    "model": 0.999,
+    "layer_linear": [
+     0.949,
+     0.998,
+     0.999,
+     0.999
+    ],
+    "wide_model": 0.999
+   },
+   {
+    "input_linear": 0.879,
+    "bottleneck_linear": 1.0,
+    "model": 1.0,
+    "layer_linear": [
+     0.971,
+     0.997,
+     0.999,
+     1.0
+    ],
+    "wide_model": 0.998
+   }
+  ],
+  "xor": [
+   {
+    "input_linear": 0.677,
+    "bottleneck_linear": 0.998,
+    "model": 0.998,
+    "layer_linear": [
+     0.998,
+     0.998,
+     0.998,
+     0.998
+    ],
+    "wide_model": 0.996
+   },
+   {
+    "input_linear": 0.475,
+    "bottleneck_linear": 0.735,
+    "model": 0.735,
+    "layer_linear": [
+     0.988,
+     0.987,
+     0.737,
+     0.735
+    ],
+    "wide_model": 0.997
+   },
+   {
+    "input_linear": 0.543,
+    "bottleneck_linear": 0.995,
+    "model": 0.995,
+    "layer_linear": [
+     0.991,
+     0.996,
+     0.997,
+     0.995
+    ],
+    "wide_model": 0.996
+   },
+   {
+    "input_linear": 0.686,
+    "bottleneck_linear": 0.997,
+    "model": 0.997,
+    "layer_linear": [
+     0.996,
+     0.997,
+     0.996,
+     0.997
+    ],
+    "wide_model": 0.997
+   },
+   {
+    "input_linear": 0.481,
+    "bottleneck_linear": 0.998,
+    "model": 0.998,
+    "layer_linear": [
+     0.998,
+     0.998,
+     0.998,
+     0.998
+    ],
+    "wide_model": 0.998
+   }
+  ]
+ },
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ]
+}

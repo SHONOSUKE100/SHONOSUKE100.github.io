@@ -1,0 +1,156 @@
+{
+ "config": {
+  "n_train": 6000,
+  "epochs": 5,
+  "correlations": [
+   1.0,
+   0.99,
+   0.95,
+   0.8
+  ]
+ },
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "runs": {
+  "corr_1.0": [
+   {
+    "correlated": 1.0,
+    "reversed": 0.0,
+    "grey": 0.4909999966621399
+   },
+   {
+    "correlated": 1.0,
+    "reversed": 0.0,
+    "grey": 0.4805000126361847
+   },
+   {
+    "correlated": 1.0,
+    "reversed": 0.0,
+    "grey": 0.5049999952316284
+   },
+   {
+    "correlated": 1.0,
+    "reversed": 0.0,
+    "grey": 0.4909999966621399
+   },
+   {
+    "correlated": 1.0,
+    "reversed": 0.0,
+    "grey": 0.49050000309944153
+   }
+  ],
+  "corr_0.99": [
+   {
+    "correlated": 1.0,
+    "reversed": 0.0,
+    "grey": 0.5120000243186951
+   },
+   {
+    "correlated": 1.0,
+    "reversed": 0.0,
+    "grey": 0.5429999828338623
+   },
+   {
+    "correlated": 1.0,
+    "reversed": 0.0,
+    "grey": 0.5914999842643738
+   },
+   {
+    "correlated": 1.0,
+    "reversed": 0.0,
+    "grey": 0.5090000033378601
+   },
+   {
+    "correlated": 1.0,
+    "reversed": 0.0,
+    "grey": 0.5394999980926514
+   }
+  ],
+  "corr_0.95": [
+   {
+    "correlated": 0.9994999766349792,
+    "reversed": 0.9904999732971191,
+    "grey": 0.9480000138282776
+   },
+   {
+    "correlated": 1.0,
+    "reversed": 0.9829999804496765,
+    "grey": 0.7925000190734863
+   },
+   {
+    "correlated": 1.0,
+    "reversed": 0.9674999713897705,
+    "grey": 0.9700000286102295
+   },
+   {
+    "correlated": 1.0,
+    "reversed": 0.9909999966621399,
+    "grey": 0.7599999904632568
+   },
+   {
+    "correlated": 1.0,
+    "reversed": 0.8075000047683716,
+    "grey": 0.8259999752044678
+   }
+  ],
+  "corr_0.8": [
+   {
+    "correlated": 1.0,
+    "reversed": 1.0,
+    "grey": 0.9894999861717224
+   },
+   {
+    "correlated": 0.9994999766349792,
+    "reversed": 0.9994999766349792,
+    "grey": 0.8845000267028809
+   },
+   {
+    "correlated": 1.0,
+    "reversed": 1.0,
+    "grey": 0.9035000205039978
+   },
+   {
+    "correlated": 0.9994999766349792,
+    "reversed": 1.0,
+    "grey": 0.8575000166893005
+   },
+   {
+    "correlated": 1.0,
+    "reversed": 0.9994999766349792,
+    "grey": 0.8725000023841858
+   }
+  ],
+  "random_bg": [
+   {
+    "correlated": 0.9990000128746033,
+    "reversed": 0.9994999766349792,
+    "grey": 1.0
+   },
+   {
+    "correlated": 1.0,
+    "reversed": 0.9984999895095825,
+    "grey": 0.9990000128746033
+   },
+   {
+    "correlated": 1.0,
+    "reversed": 1.0,
+    "grey": 1.0
+   },
+   {
+    "correlated": 0.9994999766349792,
+    "reversed": 0.9990000128746033,
+    "grey": 1.0
+   },
+   {
+    "correlated": 1.0,
+    "reversed": 0.9984999895095825,
+    "grey": 0.9994999766349792
+   }
+  ]
+ }
+}

@@ -1,0 +1,19 @@
+[project]
+name = "learning-to-see"
+version = "1.0.0"
+description = "Experiments for the article 世界の見方を学習する機械 (Machines That Learn How to See the World)"
+requires-python = ">=3.12"
+dependencies = [
+    "torch==2.15.0",
+    "torchvision==0.29.2",
+    "numpy==2.5.5",
+    "scipy==1.18.1",
+    "scikit-learn==1.9.1",
+    "matplotlib==3.11.2",
+    "gensim==4.4.0",
+    "networkx==3.7",
+    "pillow==13.0.0",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
