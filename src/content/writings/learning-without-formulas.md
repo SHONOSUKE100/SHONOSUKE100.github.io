@@ -1,109 +1,32 @@
 ---
-title: "How Machines Learn What Can't Be Written as a Formula: Bends, Cats, and Word Arithmetic"
+title: "How Machines See What Can't Be Written as a Formula: Cat Faces, Neuron Patterns, and the Textures of Nature"
 locale: en
-description: "What makes machine learning fascinating is that it can grasp things no formula defines, just from examples. I check this with three small experiments: approximating sin with bends, seeing where an image model looks at a cat, and doing arithmetic with word vectors."
+description: "Inside an image model trained on photos, there is no definition of a cat or a leaf. Instead there is a vocabulary of patterns. I check this with three experiments: where a model looks in cat photos, what patterns individual channels respond to, and redrawing bark, leaves, and honeycomb from feature statistics alone."
 publishedAt: 2026-12-04
 category: "learning-data"
-tags: ["machine-learning", "deep-learning", "embedding"]
+tags: ["machine-learning", "deep-learning", "visualization"]
 draft: false
 ---
 
 ## Introduction
 
-When generative AI comes up, the attention usually goes to what it can produce: essays, pictures, code. That is remarkable, but what fascinates me about machine learning sits a step earlier.
+When generative AI makes the news, the focus is usually on its ability to write text or draw pictures. That is remarkable, but what I find fascinating about machine learning sits a little earlier than that.
 
-Computers used to handle only what people could write down as formulas or rules. Tax calculations and database queries both work because someone spelled out the procedure exactly. But the fact that a handwritten "A" is an "A", or that a photo shows a cat, is something people know without being able to write it as a formula or a rule.
+Computers used to handle only what people could write down as formulas or rules. Tax calculations and database queries work because someone wrote out the procedure exactly. But the fact that a photo shows a cat, or that the surface of a trunk feels like bark, is obvious to people and impossible to write as a formula or rule.
 
-Machine learning picks up these unwritable things from lots of examples. Put another way, it grasps the continuous texture of the world directly, without passing through definitions, which are discrete words. I feel a movement here from digital to analog, from machine to nature.
+Machine learning picks up these unwritable things just by being shown many examples. It grasps the continuous texture of the world directly, without going through the discrete language of definitions. I see in this a shift from digital to analog, from machine to nature.
 
-In this article I want to check that with three small experiments.
+In this article, I open up image recognition models that have already been trained on large numbers of photos, and use three experiments to see what is stored inside.
 
-1. Draw the sin curve by combining bends.
-2. See where an image recognition model looks in a photo of a cat.
-3. Turn words into vectors and add and subtract them.
+1. Visualize where a model looks when it judges a cat photo
+2. Have the model draw the pattern that each of its channels responds to
+3. Have the model redraw the textures of bark, leaves, and honeycomb using only the features it has learned
 
-Here is the conclusion up front.
+Experiments that train small models from scratch and watch the learning itself are collected in another article, "[Machines That Learn How to See the World](/writing/learning-to-see/)." This one is about looking inside models that have already grown large.
 
-> Machine learning learns shapes instead of formulas. The positions of bends, the features of an image, the directions between words: these shapes organize themselves through training. And once something has become a shape, you can look at it, add it, and subtract it.
+Here's the conclusion up front.
 
-## From Bends to a Curve
-
-### One Neuron, One Bend
-
-First, let's see how a neural network represents a shape at all.
-
-A neuron, the building block of a neural network, multiplies its input x by a weight w, adds a bias b, and passes the result through an activation function. ReLU, a common choice, simply turns negative values into 0.
-
-```text
-neuron output = ReLU(w × x + b)
-ReLU(z) = max(0, z)
-```
-
-Plotted, this output is a straight line that bends once, at x = −b ÷ w. In other words, one ReLU neuron is one bend. A network's output is a sum of such bent lines, so all it can draw is a polyline.
-
-Even so, adding more bends gets you closer to a curve. The next figure starts from a single straight line and adds one neuron at a time.
-
-![Each neuron adds one bend](/images/writings/learning-without-formulas/en/neuron-parts.svg)
-
-*Figure 1: Each neuron added puts one more bend in the line. The coefficients were chosen by hand for illustration, not learned.*
-
-With just two bends, the shape of sin(x) already appears. With more bends, smoother curves should be possible too. In fact, the universal approximation theorem says that with enough neurons, a network can approximate any continuous function as closely as you like.
-
-### More Neurons, Closer to the Curve
-
-So what happens if, instead of placing the bends by hand, we let training decide? I built a one-hidden-layer network in plain NumPy to find out.
-
-The input is 256 points from −π to π, the target is sin(x), and training minimizes the squared error between the two. I used the Adam optimizer for 20,000 updates and tried five sizes: 1, 2, 4, 8, and 32 neurons.
-
-![More neurons bring the polyline closer to the curve](/images/writings/learning-without-formulas/en/neuron-count.svg)
-
-*Figure 2: Networks with different numbers of neurons trained on sin(x). The dashed line is sin(x), the solid line is the learned polyline, and the dots are bends.*
-
-| Neurons | Bends in range | Squared error |
-| ---: | ---: | ---: |
-| 1 | 1 | 0.1622 |
-| 2 | 2 | 0.0344 |
-| 4 | 3 | 0.0053 |
-| 8 | 7 | 0.0005 |
-| 32 | 24 | 0.00003 |
-
-*Table: Number of neurons and error. A neuron whose bend falls outside −π to π acts as a straight line within the range.*
-
-One neuron gives one bend, which is nowhere near the shape of sin. Two neurons can draw a single valley, and eight nearly match sin. With 32, you can't tell them apart by eye.
-
-What's interesting is that the 32 bends aren't spaced evenly. Around x = 0, where sin is almost a straight line, there isn't a single bend between −0.4 and 0.3. Where the curve doesn't bend, no bends are needed. Training finds on its own where bends are worth placing.
-
-### As Training Goes On, the Bends Move by Themselves
-
-Here are snapshots of the 8-neuron network during training.
-
-![As training goes on, the bends move by themselves](/images/writings/learning-without-formulas/en/training.svg)
-
-*Figure 3: An 8-neuron network partway through training.*
-
-The weights start random, so the polyline has nothing to do with sin, and its bends are bunched between 0 and 1.6. After 100 updates the peak has formed, after 500 the valley too, and by 2,000 the two nearly overlap. Along the way, the bends shift little by little, spreading out to where sin curves: the valley on the left and the peak on the right.
-
-Nobody told the network where to put the bends. All training does is nudge the weights, a little at a time, in whichever direction makes the error smaller.
-
-```python
-# The core of training in sin_fit.py (simplified)
-pre = np.outer(X, w1) + b1          # input to each neuron
-h = np.maximum(0, pre)              # ReLU
-err = h @ w2 + b2 - Y               # difference from sin
-d = 2 * err / len(X)
-dh = np.outer(d, w2) * (pre > 0)    # gradient flows only on the active side of each bend
-grads = {"w2": h.T @ d, "b2": d.sum(), "w1": (dh * X[:, None]).sum(0), "b1": dh.sum(0)}
-```
-
-The key point is that moving a weight by 0.001 moves the output only a little. That makes the error differentiable, so we can tell which direction reduces it. A rule written as an if statement is either true or false, so it can't creep toward the right answer like this. Learning depends on this continuity.
-
-The full code is in [sin_fit.py](https://github.com/SHONOSUKE100/SHONOSUKE100.github.io/blob/main/experiments/learning-without-formulas/sin_fit.py).
-
-### But sin Has a Formula
-
-Still, sin(x) is a function with a formula. You don't need to learn it; you can just compute it. This experiment was about the mechanism. The real appeal of machine learning lies beyond it.
-
-Nobody can write a formula that looks at a photo and decides "cat." Yet the very same mechanism, adding up bends and nudging them toward smaller error, scaled up enormously, can learn to recognize cats.
+> A model trained on images contains no definition of a cat or a leaf. What it has instead is a vocabulary of patterns that builds up from lines and dots to scales, leaves, fur, and faces. The statistics of how that vocabulary combines are enough to redraw textures of nature that no formula can describe.
 
 ## Where Does the Model Look at a Cat?
 
@@ -121,7 +44,7 @@ The photos are public domain or CC0 images from Wikimedia Commons. Sources are l
 
 ![Four cat photos with the evidence for the cat score overlaid](/images/writings/learning-without-formulas/cat-heatmaps.jpg)
 
-*Figure 4: Grad-CAM for the cat score. Redder means stronger evidence.*
+*Figure 1: Grad-CAM for the cat score. Redder means stronger evidence.*
 
 In all four photos, the reddest spot is the cat's face. A cat on a branch, a cat lounging in front of a rug, a Siamese on a table, a small cat on a floor: the backgrounds and sizes vary, yet the model finds the face every time. In the top right photo it also responds to the white front paw.
 
@@ -133,7 +56,7 @@ What if one photo shows both a cat and a dog?
 
 ![A cat-and-dog photo with the evidence for the cat score and the dog score](/images/writings/learning-without-formulas/cat-and-dog.jpg)
 
-*Figure 5: From left: the original photo, evidence for the cat score, evidence for the dog score.*
+*Figure 2: From left: the original photo, evidence for the cat score, evidence for the dog score.*
 
 In the same photo, asking about the cat lights up the cat at the bottom right, and asking about the dog lights up the dog. The model isn't just pasting "cat" or "dog" on the whole photo; it can tell where in the photo the cat is and where the dog is.
 
@@ -159,7 +82,7 @@ I visualized the evidence for those labels as well.
 
 ![Evidence for the wrong labels](/images/writings/learning-without-formulas/wrong-labels.jpg)
 
-*Figure 6: From left, Grad-CAM for great grey owl, prayer rug, and dining table.*
+*Figure 3: From left, Grad-CAM for great grey owl, prayer rug, and dining table.*
 
 The evidence for "owl" was the cat's fluffy body and the branches around it: a richly furred creature perched among branches, typical of owl photos. "Prayer rug" looks at the patterned rug in the background, and "dining table" looks at the chair legs at the top of the frame.
 
@@ -175,108 +98,194 @@ A famous example of a model leaning on the background is the classifier that see
 
 The code is in [gradcam.py](https://github.com/SHONOSUKE100/SHONOSUKE100.github.io/blob/main/experiments/learning-without-formulas/gradcam.py).
 
-## Word Arithmetic
+## What Do the Neurons Respond To?
 
-### Turning Words Into Vectors
+### Change the Image, Not the Model
 
-After images come words. The meaning of a word can't be defined by a formula either. Look up "winter" in a dictionary and you'll find an explanation, but that explanation is made of other words.
+Grad-CAM tells us where the model looked in a given photo, but it only reveals what the model holds within the range of photos we happen to have. So this time we flip it around: freeze the model and train the image instead.
 
-In machine learning, a word is represented as a vector, a list of a few hundred numbers. I used the fastText word vectors published by Facebook's research team. They were trained on Common Crawl, a huge collection of web text, plus Wikipedia, with 300 dimensions for each language. I used only the 200,000 most frequent words for Japanese and English.
+Each intermediate layer of the model has hundreds of feature detectors called channels. We pick one channel and gradually rewrite the input image so that the channel's output grows. The starting point is plain noise. It is exactly the same differentiation used to learn the weights, pointed at the pixels instead. This technique is called feature visualization, and Olah and colleagues described it in detail in 2017.
 
-The training is simple: predict a word from the words around it. Words used in similar contexts, like "winter" in "cold winter morning" and "winter is cold," end up with similar vectors. Nobody teaches the model what any word means.
+Moving pixels directly tends to produce fine noise that means nothing to a human, so I added two tricks:
 
-### Adding and Subtracting Words
+- Represent the image by its frequency components rather than pixels, so that low frequencies move more easily
+- At every step, shift, scale, and rotate the image a little before feeding it to the model. Only patterns that keep the channel active despite these shifts survive
 
-Once words are vectors, you can add and subtract them. For example, compute "Tokyo − Japan + France" and look for the word closest to the result. Closeness is measured by cosine similarity, and, following convention, the three words in the expression are excluded from the candidates.
+The model is GoogLeNet (Szegedy et al., 2015), a well-known image recognition network, with ImageNet weights from torchvision. I chose four layers from shallow to deep and picked four channels from each at random, so as not to pick the ones that make pretty pictures. Each image was updated 512 times.
 
-| Expression | 1st | 2nd |
-| --- | --- | --- |
-| Tokyo − Japan + France | Paris | Toulouse |
-| Paris − France + Germany | Berlin | Munich |
-| summer − hot + cold | winter | autumn |
-| father − man + woman | mother | daughter |
-| doctor − hospital + school | teacher | high-school |
-| walk − walked + ran | run | running |
-| king − man + woman | queen | princess |
-| sushi − Japan + Italy | pizza | pasta |
-| cat − kitten + puppy | dog | pup |
+### Shallow Layers See Lines and Dots; Deep Layers See Parts of Things
 
-*Table: Results with the English word vectors.*
+![Patterns that channels in four GoogLeNet layers respond to](/images/writings/learning-without-formulas/feature-vis-layers.jpg)
 
-"Tokyo − Japan + France" gives Paris: we asked for France's equivalent of what Tokyo is to Japan. "summer − hot + cold" gives winter, and "doctor − hospital + school" gives teacher. Nobody taught the concepts of "capital," "season," or "workplace," yet the relationships show up as differences between vectors.
+*Figure 4: Images drawn from noise so that each channel's output grows. From top to bottom, shallow (inception3a) to deep (inception5a) layers. Channels were picked at random.*
 
-### Relationships Become Directions
+In the shallowest layer at the top, simple patterns repeat across the whole image: fine dots, diagonal stripes, and grids. In the second row come spiky round clusters, scale-like patterns of overlapping fans, and eyeball-like spheres. The third row shows long blades like grass, folded cloth, and leaf shapes like maple leaves. In the deepest layer at the bottom, fur, what look like animal faces, and something like woven baskets blend together.
 
-Why does this work? I projected the vectors for countries and their capitals into two dimensions with principal component analysis.
+From shallow to deep, the patterns grow larger and more concrete. Nobody wrote "first detect stripes, then combine them into scales." A vocabulary of patterns builds up layer by layer from nothing but the goal of predicting 1,000 labels.
 
-![Country and capital word vectors projected into two dimensions](/images/writings/learning-without-formulas/en/capitals.svg)
+The numbers back this up. With a plain grey image, each channel's mean output was between 0 and 1.7. With the drawn images, 15 of the 16 channels rose to between 4.6 and 17.
 
-*Figure 7: Seven country and capital pairs projected into two dimensions with PCA. I chose the seven pairs, out of sixteen candidates, so that the labels wouldn't overlap.*
+One channel, at the bottom right (channel 676 of inception5a), stayed grey and drew nothing. Its output on the grey image was exactly 0, and it stayed at 0 from start to finish. ReLU sets every negative input to 0, so no gradient flows where the output is 0, and there's nothing to push the image with. I left it in the figure as an example of what didn't work.
 
-The arrow from each country to its capital points roughly downward in every pair. The relationship "is the capital of" is represented as a particular direction in the vector space. So "Tokyo − Japan" extracts that direction, and adding it to "France" lands near Paris.
+### The Same Pattern Every Time
 
-Squeezing 300 dimensions into two shows only one face of the space. Still, you can see that relationships of meaning have taken the shape of distances and directions.
+We should also check that the drawn images aren't accidents of the noise. I drew the same channels again, starting from different random noise.
 
-### When It Doesn't Work
+![The same channels drawn from two random seeds](/images/writings/learning-without-formulas/feature-vis-seeds.jpg)
 
-This arithmetic doesn't always work, though.
+*Figure 5: The top and bottom rows draw the same channels starting from different noise. From left, the first channel of each layer.*
 
-The English vectors turned "sushi − Japan + Italy" into pizza, but the Japanese vectors, given the same expression in Japanese, returned another spelling of sushi. The synonyms of sushi cluster so tightly in the Japanese space that a small step toward Italy wasn't enough to escape them. "Ramen − Japan + Korea" in Japanese gave tonkotsu and fried rice, relatives of ramen rather than Korean dishes. The shape of the space depends on the language and the data.
+The positions and arrangement change, but the patterns themselves are almost the same between the rows. The spiky round clusters in the second column and the grassy thicket in the third arrive at the same thing from different starting points. For all 16 channels, the outputs from the two seeds differed by at most 1.2. The drawn patterns seem to be properties of the channels, not accidents.
 
-In Japanese, "king − man + woman" put "queen consort" first and "queen" second. A queen consort is the female counterpart in the sense of a king's wife, so it isn't entirely wrong.
+### Drawing a "Cat"
 
-One more caveat: the results above exclude the three words in each expression. Without that exclusion, the Japanese vectors returned one of the input words (for "Tokyo − Japan + France," Tokyo itself) as the top answer in seven of nine expressions. The English vectors did so in two of nine. The result of the arithmetic often stays right next to where it started. The word-arithmetic examples you often see are ones that worked under these conditions.
+Finally, instead of an intermediate layer, I drew an image that raises the output score for "tabby." For comparison, I also drew "goldfinch" and "daisy."
 
-The code is in [word_arithmetic.py](https://github.com/SHONOSUKE100/SHONOSUKE100.github.io/blob/main/experiments/learning-without-formulas/word_arithmetic.py).
+![Images drawn to raise the tabby, goldfinch, and daisy scores](/images/writings/learning-without-formulas/feature-vis-classes.jpg)
+
+*Figure 6: From left, images drawn to raise the tabby, goldfinch, and daisy scores.*
+
+The tabby image is scattered with striped fur and many cat faces. Faces with pointed ears and eyes appear all over the image, in every orientation and size. Goldfinch produced small yellow-and-black birds, and daisy produced white petals.
+
+This is not the model's idea of "a photo of a cat." The cat faces aren't gathered in one place, and the bodies don't connect properly. What the model has is not a whole picture of a cat but a collection of parts that raise the cat score. That matches how Grad-CAM concentrated on the cat's face in Figure 1.
+
+The code is in [feature_vis.py](https://github.com/SHONOSUKE100/SHONOSUKE100.github.io/blob/main/experiments/learning-without-formulas/feature_vis.py).
+
+## Redrawing Nature's Textures from Feature Statistics
+
+### Can "Bark-ness" Be Written as a Formula?
+
+Tree bark, hedge leaves, ripples on water, honeycomb, lichen on rock. You recognize these textures at a glance, but writing down "what bark is" as a formula is hard.
+
+Part of it can be written as a formula, though. The classic approach is the power spectrum: how strong each frequency is when the image is split into frequency components. Whether there are many fine or many coarse patterns, and which way the stripes run, show up there. If you keep the power spectrum and randomize only the phases (the offsets of each component), you get a different image with the same statistics as the original photo.
+
+The other approach uses the features of a trained model. In 2015, Gatys and colleagues passed photos through the image recognition model VGG-19 and used how strongly each pair of channels in a layer fires together (the Gram matrix) as a description of texture. Starting from noise and rewriting the image until its Gram matrices match the photo's yields a different image with the same texture. In effect, it imitates which patterns from a vocabulary like the one in Figure 4 appear together, and in what proportions.
+
+### Comparing Three Methods
+
+I had three methods redraw the textures of five nature photos.
+
+| Method | Description of texture |
+| --- | --- |
+| Spectrum | The photo's power spectrum (a statistic you can write as a formula) |
+| Untrained VGG | Gram matrices of a VGG-19 with random weights |
+| Trained VGG | Gram matrices of an ImageNet-trained VGG-19 |
+
+The untrained VGG is there to separate two explanations: is it the features learned in training that matter, or just the shape of a network of stacked convolutions? Networks with random weights are known to draw textures to some extent (Ustyuzhaninov et al., 2017).
+
+Each photo was resized so its short side was 512 pixels, and the top-left 256 × 256 pixels were cut out. Optimization used L-BFGS for up to 500 iterations. Each method was run three times with different random seeds.
+
+First, here is the trained VGG redrawing the leaves, partway through.
+
+![Leaf texture emerging from noise](/images/writings/learning-without-formulas/texture-progress.jpg)
+
+*Figure 7: Matching the trained VGG's Gram matrices, partway through. From left: the starting noise, then after up to 20, 60, 160, and 500 iterations.*
+
+It starts as colored noise, but after about 20 iterations small leaf shapes already cover the image. From there the leaves grow larger and the colors settle, and after 500 iterations it has become a thicket of glossy, overlapping leaves. Every leaf is in a new arrangement that appears nowhere in the original photo.
+
+Near the middle of the image, though, a greyish, translucent patch appears partway through and never goes away. The optimization seems to have gotten stuck there.
+
+### Leaves and Honeycomb Show the Biggest Gap
+
+Here are the results for all five photos.
+
+![Five nature photos and their textures redrawn by three methods](/images/writings/learning-without-formulas/texture-grid.jpg)
+
+*Figure 8: From top: bark, hedge leaves, water, honeycomb, lichen. From left: the original photo, spectrum, untrained VGG, trained VGG. All with random seed 0.*
+
+The difference is clearest for leaves and honeycomb. The leaves redrawn from the spectrum form a mottled green pattern but have no leaf shapes at all. The untrained VGG also produced a grainy cluster of green dots. Only the trained VGG draws glossy oval leaves, shadows included. For the honeycomb, too, only the trained VGG produced rows of hexagonal cells.
+
+The trained VGG's results aren't perfect either. The honeycomb's hexagons are warped in places and merge with their neighbors, and the leaf image has a few greyish, translucent regions.
+
+Bark and lichen, on the other hand, are textures dominated by fine graininess, so the three methods look similar to the eye.
+
+### Measuring with a Different Model
+
+Visual impressions alone aren't very reassuring, so I compared numbers as well. I passed each redrawn image and the original photo through a different model (ResNet-50) and measured how far apart the feature distributions were in its first three stages. The distance is the sliced Wasserstein distance; smaller means closer to the original. Measuring with the VGG used for redrawing would be grading its own homework, so the evaluation uses a separate model.
+
+As a reference, I also measured the distance for a second 256 × 256 crop from the bottom right of the same photo, which was never used for redrawing. This is how far apart real photos get just by being taken from a different spot.
+
+| Photo | Spectrum | Untrained VGG | Trained VGG | Another spot in the same photo |
+| --- | ---: | ---: | ---: | ---: |
+| Bark | 0.32 | 0.22 | **0.20** | 0.21 |
+| Hedge leaves | 0.52 | 0.54 | **0.20** | 0.11 |
+| Water | **0.33** | 0.95 | 0.42 | 0.60 |
+| Honeycomb | 0.55 | 0.71 | **0.34** | 0.21 |
+| Lichen | 0.29 | 0.41 | **0.24** | 0.13 |
+
+*Table: Distance to the original photo measured with ResNet-50 features (smaller is closer). Means over three seeds; the largest standard deviation across seeds was 0.016.*
+
+For four of the five photos, the trained VGG came closest to the original. For the leaves in particular, its distance (0.20) is less than half that of the spectrum (0.52) or the untrained VGG (0.54). For bark, it got as close as another spot in the same photo (0.21).
+
+For leaves, honeycomb, and lichen, though, it is still farther away than another spot in the same photo. It hasn't reached the point of being indistinguishable from the real thing.
+
+The untrained VGG was closer than the spectrum for bark but farther for the other four. The shape of the network alone can draw fine graininess, but drawing coherent shapes like leaves and hexagons takes the features learned in training.
+
+### Water Could Be Written as a Formula
+
+The exception was water. For water alone, the spectrum came closest (0.33).
+
+On reflection, this makes sense. Ripples on water are close to a superposition of waves of many directions and wavelengths. Describing an image by its frequency components is exactly suited to that kind of thing. What can be written as a formula works better when written as a formula.
+
+That said, this water photo changes a lot from place to place, from large waves in the foreground to fine ones in the distance. That's why another spot in the same photo is 0.60 away, farther than the redrawn images, and why the reference isn't very reliable for this photo. The untrained VGG (0.95) turned the water into a blue-and-brown mottle, the worst breakdown among the five photos.
+
+The code is in [texture.py](https://github.com/SHONOSUKE100/SHONOSUKE100.github.io/blob/main/experiments/learning-without-formulas/texture.py).
 
 ## What Ties the Three Experiments Together
 
-The three experiments have different subjects, but I think they show the same thing.
+The three experiments look inside trained models from different directions.
 
-| Experiment | What was learned | The shape it takes |
+| Experiment | How it looks | What it showed |
 | --- | --- | --- |
-| sin | The shape of a curve | Positions of the bends |
-| Cats | What a cat looks like (and the photo's context) | Feature maps of the image |
-| Words | Relationships between words | Distances and directions in vector space |
+| Grad-CAM | Fix the photo, trace the evidence for the decision | The cat's face, plus context like owls and rugs |
+| Feature visualization | Fix the model, draw the image it responds to | Patterns building from lines and dots to scales, leaves, fur, and faces |
+| Texture redrawing | Imitate only the statistics of how patterns combine | Leaf and honeycomb shapes that the formula couldn't draw |
 
-In every case, the model holds no formula or rule. What it holds is a shape that training has organized. The space of internal representations that results from learning on data is called the latent space.
+In every case, the model holds no definition of a cat or a leaf. What it has is a vocabulary of patterns shaped by training, and the ways they combine. Once that vocabulary exists, it can be used both to tell cats apart and to draw a thicket of leaves it has never seen.
 
-And inside the latent space, meaning appears as shape, so you can look at it, add it, and subtract it. That's why a cat's face rose up as a heatmap, and why "capital of" appeared as the direction of an arrow.
+A model trained only to predict labels also becomes a tool for drawing the textures of nature. That's where I feel the breadth of what learning picks up.
 
 ## The Limits of This View
 
-Of course, it's unwise to take what we've seen here entirely at face value.
+Of course, it's a mistake to take what we saw here at face value.
 
-First, heatmaps and word arithmetic each show only one face of the latent space. Grad-CAM is coarse, and word arithmetic works or fails depending on the conditions. As with Figure 7, picking clean examples makes for a clean figure, which I learned firsthand while making it.
+First, every visualization looks at only a tiny part of the model. Grad-CAM is coarse, and feature visualization looked at just 16 of the hundreds of channels. A single channel can respond to several unrelated patterns (Olah et al., 2017). A drawn image isn't everything about a channel.
 
-Second, a model learns the patterns in its training data. Just as it used the background context when looking at cats, it absorbs the data's biases too. Word vectors are known to carry social biases such as associations between occupations and gender (Bolukbasi et al., 2016).
+The look of feature visualizations also depends heavily on our tricks: the frequency representation, the shifts and rotations. Without them, the result is noise that means nothing to a human. Some of the beauty comes from our choices.
 
-Finally, a neural network is not a copy of the brain. Its parts are called neurons, but what they do is add up bends and reduce an error. Even so, what fascinates me is that stacking up that simple calculation turns things no formula can write into shapes.
+The ResNet-50 used to evaluate the textures was also trained on ImageNet, like the VGG. This doesn't measure whether a human would find the result realistic, and models trained on ImageNet may emphasize similar things.
+
+Finally, what a model learns are the patterns in its training data. Just as it used background context when looking at cats, it picks up the data's biases as well.
 
 ## Conclusion
 
-Programming with rules could only handle what people could put into words. Machine learning learns directly from examples the things people know without being able to say: what a cat looks like, what a word means.
+Programming by writing rules could only handle what people could put into words. Machine learning picks up, directly from examples, things people know without being able to put them into words: what makes a cat a cat, or a leaf a leaf.
 
-As the sin experiment showed, the mechanism itself is simple: move bends a little at a time. Scaled up, it finds a cat's face and holds the relationship "capital of" as a direction. It grasps the world as continuous shapes instead of going through definitions, which are discrete words. That is the movement from digital to analog I feel in machine learning.
-
-Next, I'd like to write about how images and words come to share one latent space, and about how AI is starting to find patterns in nature.
+Looking inside the model, that knowledge isn't stored as definitions but as a vocabulary of patterns that builds up from lines to faces and leaves. Things that can be written as a formula, like ripples on water, are fine as formulas, but the textures of a leafy hedge or a honeycomb could only be drawn with that vocabulary. Grasping the world as combinations of patterns, without going through definitions: that's the shift from digital to analog that I feel in machine learning.
 
 ### References
 
 - Kaiming He, Xiangyu Zhang, Shaoqing Ren, Jian Sun. "Deep Residual Learning for Image Recognition." CVPR, 2016.
 - Ramprasaath R. Selvaraju et al. "Grad-CAM: Visual Explanations from Deep Networks via Gradient-based Localization." ICCV, 2017.
 - Marco Tulio Ribeiro, Sameer Singh, Carlos Guestrin. "\"Why Should I Trust You?\": Explaining the Predictions of Any Classifier." KDD, 2016.
-- Tomas Mikolov, Wen-tau Yih, Geoffrey Zweig. "Linguistic Regularities in Continuous Space Word Representations." NAACL, 2013.
-- Edouard Grave, Piotr Bojanowski, Prakhar Gupta, Armand Joulin, Tomas Mikolov. "Learning Word Vectors for 157 Languages." LREC, 2018.
-- Tolga Bolukbasi et al. "Man is to Computer Programmer as Woman is to Homemaker? Debiasing Word Embeddings." NIPS, 2016.
-- George Cybenko. "Approximation by Superpositions of a Sigmoidal Function." Mathematics of Control, Signals and Systems, 1989.
+- Christian Szegedy et al. "Going Deeper with Convolutions." CVPR, 2015.
+- Chris Olah, Alexander Mordvintsev, Ludwig Schubert. "Feature Visualization." Distill, 2017.
+- Karen Simonyan, Andrew Zisserman. "Very Deep Convolutional Networks for Large-Scale Image Recognition." ICLR, 2015.
+- Leon A. Gatys, Alexander S. Ecker, Matthias Bethge. "Texture Synthesis Using Convolutional Neural Networks." NIPS, 2015.
+- Ivan Ustyuzhaninov, Wieland Brendel, Leon A. Gatys, Matthias Bethge. "What Does It Take to Generate Natural Textures?" ICLR, 2017.
+- Julien Rabin, Gabriel Peyré, Julie Delon, Marc Bernot. "Wasserstein Barycenter and Its Application to Texture Mixing." SSVM, 2011.
 
 ### Photo Credits
 
-All photos are from Wikimedia Commons, with Grad-CAM heatmaps overlaid.
+All photos are from Wikimedia Commons. The cat photos have Grad-CAM heatmaps overlaid; the texture photos were resized and cropped.
 
 - [Brown tabby cat 2018 G1](https://commons.wikimedia.org/wiki/File:Brown_tabby_cat_2018_G1.jpg) (George Chernilevsky, public domain)
 - [Domestic cat 2011 G02](https://commons.wikimedia.org/wiki/File:Domestic_cat_2011_G02.jpg) (George Chernilevsky, public domain)
 - [Siamese-Cat Andreas-LischkaPixabay](https://commons.wikimedia.org/wiki/File:Siamese-Cat_Andreas-LischkaPixabay.jpg) (webandi, CC0)
 - [Tabby Cat at a Cat Cafe (Taipei)](https://commons.wikimedia.org/wiki/File:Tabby_Cat_at_a_Cat_Cafe_(Taipei).jpg) (Battlesnake1, CC0)
 - [Dog and cat, Arco, Madeira](https://commons.wikimedia.org/wiki/File:Dog_and_cat,_Arco,_Madeira.jpg) (Gerda Arendt, CC0)
+- [Pine tree bark texture](https://commons.wikimedia.org/wiki/File:Pine_tree_bark_texture.jpg) (Titus Tscharntke, public domain)
+- [Green healthy seamless vegetation leaves foliage dense bush hedge texture](https://commons.wikimedia.org/wiki/File:Green_healthy_seamless_vegetation_leaves_foliage_dense_bush_hedge_texture.jpg) (Sisters.seamless, CC0)
+- [Ripples in Calm Water at Lake Mead](https://commons.wikimedia.org/wiki/File:Ripples_in_Calm_Water_at_Lake_Mead_(e082fea3-1c90-4bf1-b543-00d8348e5c69).jpg) (Andrew Cattoir, Lake Mead National Recreation Area, public domain)
+- [Apis florea nest closeup2](https://commons.wikimedia.org/wiki/File:Apis_florea_nest_closeup2.jpg) (Sean.hoyland, public domain)
+- [Moss and lichen tileable](https://commons.wikimedia.org/wiki/File:Moss_and_lichen_tileable.jpg) (Coyau, public domain)
