@@ -118,11 +118,9 @@ B+Tree はページを前提にした構造だ。1ノードを1ページに合�
 
 ## 探索を速くすることの代償
 
-表の右端の列を一般化したのが、Athanassoulis らの論文 Designing Access Methods: The RUM Conjecture（2016）だ。アクセス方式のコストを、**Read**（必要なデータのために余分に読む量）、**Update**（1回の更新で実際に書き換える量）、**Memory**（元データに加えて持つ補助データの量）の3つで捉え、このうち2つに上限を設けると、残る1つに下げられない下限が生じる、と予想した。
+表の右端の列を一般化したのが、Athanassoulis らの論文 Designing Access Methods: The RUM Conjecture（2016）だ。アクセス方式のコストを、**Read**（必要なデータのために余分に読む量）、**Update**（1回の更新で実際に書き換える量）、**Memory**（元データに加えて持つ補助データの量）の3つで捉え、このうち2つに上限を設けると、残る1つに下げられない下限が生じる、と予想した。ただし、これは名前どおり予想（Conjecture）で、証明された法則ではない。設計のトレードオフを考える枠組みとして使うのがよいと思う。
 
-読み取りを速くするために補助的な情報を持てば、その置き場所と、更新のたびに直す手間が要る。ただし、これは名前どおり予想（Conjecture）で、証明された法則ではない。設計のトレードオフを考える枠組みとして使うのがよいと思う。
-
-近似近傍探索には、さらに **精度** の軸がある。これは原論文にはなく、この記事で加えたものだ。同順位などの扱いを省くと、Recall@k は次のように書ける。
+近似近傍探索には、さらに **Accuracy**（精度）の軸がある。これは原論文にはなく、この記事で加えたものだ。同順位などの扱いを省くと、Recall@k は次のように書ける。
 
 ```text
 Recall@k = |厳密な上位 k 件 ∩ 近似検索の上位 k 件| / k
@@ -130,56 +128,87 @@ Recall@k = |厳密な上位 k 件 ∩ 近似検索の上位 k 件| / k
 
 これは情報検索の Recall とは別物だ。ANN の Recall@k は厳密な距離計算の結果にどれだけ近いかを測り、情報検索の Recall は本当に関連する資料をどれだけ取り出せたかを測る。インデックスが厳密な近傍を完璧に返しても、それが人にとって役立つとは限らない。Embedding の質と、インデックスの探索性能は、別の層の問題である。
 
-だからインデックスの評価では、計算量のほかに、検索条件と選択率、読み取りと更新の頻度、キーの型と分布、CPU キャッシュ・メモリ・ストレージ I/O、必要な精度を見る必要がある。
-
 ## 実際のデータベースではどう選ぶのか
 
-データ構造としてできることと、DBMS でユーザーが選べるアクセス方式は同じではない。
+ここまでの話を、インデックスを選ぶ手順にまとめてみる。私は2段階で考えるのがよいと思う。
 
-**PostgreSQL 17** には6種類のインデックスがある。B-tree は既定で、完全一致・範囲・並べ替えに使え、一意制約を作れるのも B-tree だけだ。Hash は `=` だけ。GIN は配列や全文検索、JSONB のように複数の要素を含む値のための転置インデックスだ。補足として、BRIN はブロックの範囲ごとに値の要約だけを持ち、値が物理的な並びと相関する大きなテーブルで小さく済む。GiST と SP-GiST は特定の構造ではなく、演算子クラスでさまざまな探索構造を実装する枠組みで、SP-GiST は Radix Tree や四分木なども表せる。
+![第一段階で検索要求から候補を絞り、第二段階で RUM、精度、データ、ワークロードをもとに、作らないことも含めて決める](/images/writings/the-art-of-finding-information/index-selection.svg)
 
-**MySQL の InnoDB** では、テーブル自体が主キーの B-tree（クラスタ化インデックス）で、葉に行データが入る。セカンダリインデックスは主キーの値を持ち、そこから行をたどる。PostgreSQL の B-tree がヒープ上の行の位置を指すのとは配置が違う。InnoDB の Adaptive Hash Index は、よく使われる B-tree のページに InnoDB が自動で作るもので、ユーザーが作る Hash Index ではない。InnoDB で指定できる種類は BTREE だけだ。
+*図9：インデックス選択の2段階。この記事のための整理*
 
-**RocksDB** は LSM-Tree 系のストレージエンジンで、書き込みを受けるメモリ上の MemTable の既定の実装が Skip List だ。Skip List は RocksDB 全体ではなく、その部品の1つである。
+**第一段階では、検索要求から候補を絞る。** PostgreSQL なら、完全一致は B-tree か Hash、範囲や順序は B-tree か BRIN、前方一致は演算子クラスを指定した B-tree、全文検索や JSONB の包含は GIN、近傍検索は HNSW・IVFFlat・厳密な探索になる。範囲検索が要るのに Hash は選べない。必要な検索ができることが前提で、コストの比較はそのあとだ。なお、Skip List や ART は、RocksDB の MemTable のような DBMS 内部の部品だ。
 
-**pgvector** は PostgreSQL の拡張で、インデックスがなければ厳密な探索を行い、近似インデックスとして HNSW と IVFFlat を作れる。README によれば、HNSW は速度と Recall のバランスで優れるが、構築が遅くメモリを多く使う。IVFFlat は構築が速く省メモリだが、そのバランスでは劣り、データを入れてから作る必要がある。どちらかが常に優れるわけではなく、小さなデータや厳密さが要る場面では厳密な探索も選択肢だ。検索の範囲と精度は `hnsw.ef_search` や `ivfflat.probes` で調整できる。専用のベクトルデータベースの Qdrant もベクトルのインデックスに HNSW を使う。Faiss はベクトル検索のライブラリで、DBMS ではない。
+**第二段階では、残った候補を Read・Update・Memory と、近似検索なら Accuracy で比べる。** ただし、どの軸がどれだけ重いかは、データの件数・分布・物理配置と、検索と更新の頻度、選択率で決まる。RUM は比べる軸を与えてくれるが、答えはワークロードが決める。以下、4つの比較で見てみる。
 
-| 検索の要求 | 第一候補 | 注意点 |
-| --- | --- | --- |
-| ISBN の完全一致 | B-tree / Hash | 範囲検索や一意制約も要るか |
-| 出版日の範囲検索 | B-tree | 選択率 |
-| 時系列順に追記される大きな表 | BRIN | 物理的な並びとの相関 |
-| 書名の前方一致 | B-tree（演算子クラス）/ Radix 系 | 照合順序 |
-| 本文のキーワード検索 | 転置インデックス / GIN | トークン化、言語設定 |
-| 内容が似た本 | HNSW / IVFFlat | Recall、メモリ、構築時間 |
-| メモリ上での順序付きの更新 | Skip List / ART | 局所性、並行性 |
-| 小さな表、多くの行を返す検索 | Scan | インデックスが効くとは限らない |
+### Case A：B-tree か Hash か
 
-Skip List や ART は主に DBMS の内部で使われ、ユーザーが直接選ぶものではない。また、インデックスがあっても、表の大部分を読むなら、オプティマイザは順に読む Sequential Scan を選ぶことがある。
+ISBN や会員 ID の完全一致では、PostgreSQL の第一候補は B-tree だ。範囲検索や並べ替えにも使え、一意制約を作れるのも B-tree だけである。Hash が比較対象になるのは、完全一致しか要らないと分かっている場合だ。Hash Index はキーではなく4バイトのハッシュ値だけを持つので、URL や UUID のような長いキーでは B-tree よりかなり小さくなりうる、と公式文書は説明している。一方で、単一列にしか作れず、一意性の検査もできない。
 
-仮想的な電子図書館の `books` テーブルで、PostgreSQL での候補を並べてみる。pgvector を導入済みで、`embedding` の次元数は埋め込みモデルに合わせる前提だ。
+期待 O(1) という計算量だけで、Hash のほうが速いとは言えない。B-tree も根に近いページは Buffer Pool に残りやすく、数ページで葉に着く。実際の差は、インデックスの大きさ、メモリに載る割合、衝突やバケット分割の手間で決まり、自分のデータで測るまで分からない。
+
+MySQL の InnoDB では前提が違う。テーブル自体が主キーの B-tree（クラスタ化インデックス）で、セカンダリインデックスは主キーの値を持つ。通常のインデックスの `USING` 句で HASH を使えるのは MEMORY などのエンジンで、InnoDB が対応するのは BTREE だ（FULLTEXT と SPATIAL は別の種類として作る）。Adaptive Hash Index は InnoDB が内部で自動的に作るもので、8.4 では既定で無効である。
+
+### Case B：B-tree か BRIN か
+
+貸出履歴やアクセスログのように、時刻順に追記され続ける大きなテーブルを、期間で絞って検索する場合を考える。
+
+![12ページの貸出履歴で 3/6〜3/7 を探す。B-tree は行ごとのエントリから2ページだけを指し、BRIN は4ページごとの最小値と最大値から4ページを読んで再検査する。並びと値の相関がないと、すべてのページを読む](/images/writings/the-art-of-finding-information/btree-vs-brin.svg)
+
+*図10：B-tree と BRIN が持つ情報の違い。ページ数と範囲は説明用の値*
+
+B-tree は1行ごとに「キー → 行の位置」を持ち、条件に合う行を直接指せる。BRIN は、連続するページの範囲ごとに最小値と最大値のような要約しか持たない。範囲の大きさは `pages_per_range` で決まり（既定は128ページ）、小さくするほど要約は細かく、インデックスは大きくなる。
 
 ```sql
-CREATE EXTENSION IF NOT EXISTS vector;  -- pgvector（データベースごとに1回）
-
-CREATE TABLE books (
-  id           bigint PRIMARY KEY,
-  isbn         text NOT NULL,
-  title        text NOT NULL,
-  published_at date,
-  description  text,
-  embedding    vector(768)
-);
-
--- 以下は独立した候補で、すべてを作ることを勧めるものではない
-CREATE INDEX ON books (published_at);                                   -- 範囲検索・並べ替え
-CREATE INDEX ON books USING hash (isbn);                                -- 完全一致だけでよい場合
-CREATE INDEX ON books (title text_pattern_ops);                         -- C ロケール以外での前方一致
-CREATE INDEX ON books USING gin (to_tsvector('english', description));  -- 英語の全文検索
-CREATE INDEX ON books USING hnsw (embedding vector_cosine_ops);         -- コサイン距離での類似検索
+CREATE INDEX ON loans USING brin (loaned_at);  -- 必要なら WITH (pages_per_range = 32)
 ```
 
-全文検索のインデックスは、クエリでも `to_tsvector('english', description) @@ to_tsquery('english', 'index & database')` と同じ式と言語設定を使ったときに使われる。類似検索は `ORDER BY embedding <=> $1 LIMIT 10` の形だ。どのインデックスが使われ、Buffer Pool から何ページ読んだかは `EXPLAIN (ANALYZE, BUFFERS)` で確かめられる。
+BRIN はとても小さく、追記で更新する量も少ない。その代わり、条件に重なる範囲のページはすべて読み、行を再検査する。Memory を大きく減らして Read を少し払う、RUM の分かりやすい例だ。この取引が割に合うのは、値と物理的な並びが相関しているときに限られる。並びが崩れると、どの範囲も広くなり、ほとんどのページを読むことになる。
+
+### Case C：GIN か、インデックスなしか
+
+本の説明文の全文検索や、JSONB の属性の包含検索を考える。検索が頻繁なら、GIN は全行を読んで照合する Sequential Scan より読み取りを大きく減らせる。代わりに更新のコストを払う。PostgreSQL の文書も、GIN の更新は転置インデックスの性質上遅くなりがちだと書いている。
+
+その対策が `fastupdate` だ。新しい項目をいったん未整列の pending list に入れ、VACUUM や自動 ANALYZE のとき、または `gin_pending_list_limit` を超えたときに、まとめて本体に移す。更新は速くなるが、検索は pending list も走査するので、溜まるほど遅くなる。応答時間をそろえたいなら fastupdate を切る。同じ更新コストを、いつ払うかを選んでいるわけだ。
+
+```sql
+CREATE INDEX ON books USING gin (to_tsvector('english', description)) WITH (fastupdate = off);
+```
+
+検索がめったになく、更新が非常に多いなら、インデックスを作らないのも正当な選択だ。
+
+### Case D：HNSW か IVFFlat か、厳密な探索か
+
+RAG で大量の文書から質問に近いものを探す場合を考える。RAG 自体はインデックスではなく、検索した外部の情報を LLM に渡して回答を作らせる仕組みだ。ここで選ぶのは、その検索の部分である。
+
+pgvector の README は、HNSW を速度と Recall のバランスに優れるが、構築が遅くメモリを多く使うもの、IVFFlat を構築が速く省メモリだが、そのバランスで劣るものと説明している。HNSW は挿入のたびにグラフに辺を張り、構築時の `ef_construction` を上げるほど Recall は上がり、挿入は遅くなる。これは一般的な傾向で、どちらが良いかは自分のデータで Recall と速度を測って決めるしかない。
+
+文書が少ないなら、インデックスなしの厳密な探索で十分なこともある。属性で候補が大きく減る場合も同じだ。例えば言語の条件で対象が数千件になるなら、その列の B-tree で絞ってから厳密に距離を計算すれば、近似による取りこぼしもない。pgvector の README も、まずフィルタの列にインデックスを作ることを勧めている。
+
+```sql
+CREATE EXTENSION IF NOT EXISTS vector;                                 -- pgvector
+CREATE INDEX ON documents USING hnsw (embedding vector_cosine_ops);    -- 近似検索用
+CREATE INDEX ON documents (lang);                                      -- 絞り込み用
+SELECT id FROM documents WHERE lang = 'ja' ORDER BY embedding <=> $1 LIMIT 10;
+```
+
+どちらのインデックスを使うかはオプティマイザが選ぶ。実際の選択と、Buffer Pool から何ページ読んだかは、`EXPLAIN (ANALYZE, BUFFERS)` で確かめられる。
+
+### 同じ種類のインデックスでも設計は変わる
+
+種類を決めたあとにも、選択は残る。
+
+- **複合インデックス**：(member_id, loaned_at) のように複数の列で作る。B-tree では、先頭の列に条件があるときに最もよく効く。
+- **カバリングインデックス**：`INCLUDE` で列を足し、テーブル本体を読まずに答える（index-only scan）。インデックスは大きくなり、更新の多い表では効果が薄い。
+- **部分インデックス**：条件に合う行だけに作る。
+- **作らない**：小さな表や、大部分の行を読む検索では、オプティマイザも Sequential Scan を選ぶ。
+
+部分インデックスは、整理する対象を絞って Update と Memory を抑える例だ。図書館が毎日調べるのは、まだ返却されていない貸出だけかもしれない。
+
+```sql
+CREATE INDEX ON loans (due_date) WHERE returned_at IS NULL;  -- 未返却の貸出だけ
+```
+
+返却済みの記録が何百万件あっても、インデックスに入るのは貸出中の分だけになる。ただし、このインデックスが使われるのは、クエリの条件が `returned_at IS NULL` を含む場合に限られる。
 
 ## 情報へのアクセスを設計する
 
@@ -187,7 +216,7 @@ CREATE INDEX ON books USING hnsw (embedding vector_cosine_ops);         -- コ�
 
 ![上から Information Need、Knowledge Representation、Retrieval Model、Access Method の4層と、似た本を探す例](/images/writings/the-art-of-finding-information/layers.svg)
 
-*図9：情報へのアクセスの4つの層。この記事のための整理で、標準的な分類ではない*
+*図11：情報へのアクセスの4つの層。この記事のための整理で、標準的な分類ではない*
 
 似た本がほしいという **Information Need** があり、本を Embedding で表し（**Knowledge Representation**）、コサイン類似度での k-NN を基準にし（**Retrieval Model**）、それを HNSW で実行する（**Access Method**）。インデックスは出発点ではなく、この順で決まる選択肢の最後にある。
 
@@ -206,8 +235,8 @@ CREATE INDEX ON books USING hnsw (embedding vector_cosine_ops);         -- コ�
 - William Pugh. "Skip Lists: A Probabilistic Alternative to Balanced Trees." Communications of the ACM, 33(6), 1990.
 - Viktor Leis, Alfons Kemper, Thomas Neumann. "The Adaptive Radix Tree: ARTful Indexing for Main-Memory Databases." ICDE, 2013.
 - Yu. A. Malkov, D. A. Yashunin. "[Efficient and Robust Approximate Nearest Neighbor Search Using Hierarchical Navigable Small World Graphs](https://arxiv.org/abs/1603.09320)." IEEE TPAMI, 2020.
-- PostgreSQL 17, [Index Types](https://www.postgresql.org/docs/17/indexes-types.html), [Operator Classes and Operator Families](https://www.postgresql.org/docs/17/indexes-opclass.html), [Preferred Index Types for Text Search](https://www.postgresql.org/docs/17/textsearch-indexes.html).
-- MySQL 8.4, [Clustered and Secondary Indexes](https://dev.mysql.com/doc/refman/8.4/en/innodb-index-types.html), [Adaptive Hash Index](https://dev.mysql.com/doc/refman/8.4/en/innodb-adaptive-hash.html), [CREATE INDEX](https://dev.mysql.com/doc/refman/8.4/en/create-index.html).
+- PostgreSQL 17, [Index Types](https://www.postgresql.org/docs/17/indexes-types.html), [Multicolumn Indexes](https://www.postgresql.org/docs/17/indexes-multicolumn.html), [Partial Indexes](https://www.postgresql.org/docs/17/indexes-partial.html), [Index-Only Scans and Covering Indexes](https://www.postgresql.org/docs/17/indexes-index-only-scans.html), [Operator Classes and Operator Families](https://www.postgresql.org/docs/17/indexes-opclass.html), [Preferred Index Types for Text Search](https://www.postgresql.org/docs/17/textsearch-indexes.html), [Hash Indexes](https://www.postgresql.org/docs/17/hash-index.html), [BRIN Indexes](https://www.postgresql.org/docs/17/brin.html), [GIN Indexes](https://www.postgresql.org/docs/17/gin.html).
+- MySQL 8.4, [Clustered and Secondary Indexes](https://dev.mysql.com/doc/refman/8.4/en/innodb-index-types.html), [Adaptive Hash Index](https://dev.mysql.com/doc/refman/8.4/en/innodb-adaptive-hash.html), [CREATE INDEX](https://dev.mysql.com/doc/refman/8.4/en/create-index.html), [innodb_adaptive_hash_index](https://dev.mysql.com/doc/refman/8.4/en/innodb-parameters.html#sysvar_innodb_adaptive_hash_index).
 - RocksDB Wiki, [MemTable](https://github.com/facebook/rocksdb/wiki/MemTable).
 - [pgvector](https://github.com/pgvector/pgvector).
 - Qdrant, [Indexing](https://qdrant.tech/documentation/concepts/indexing/).

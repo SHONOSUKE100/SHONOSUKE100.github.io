@@ -609,8 +609,113 @@ def layers(t, path):
     s.save(path)
 
 
+
+# --------------------------------------------------------------------------- figure 10
+
+def selection(t, path):
+    s = Svg(1080, 760, t["title"], t["desc"])
+    s.text(40, 62, t["stage1"], "b")
+    s.text(1040, 62, t["stage2"], "b", "end")
+    for i, (need, cand) in enumerate(t["rows"]):
+        y = 100 + i * 96
+        s.rect(40, y, 270, 72, BLUE_BG, BLUE, rx=10)
+        s.text(175, y + 45, need, "m", "middle")
+        s.line(310, y + 36, 352, y + 36, INK, 2.5, end="ink")
+        s.rect(356, y, 334, 72, WHITE, INK, rx=10, sw=2)
+        s.text(523, y + 45, cand, "s", "middle", INK)
+        s.line(690, y + 36, 726, y + 36, SUB, 2, end="sub")
+    s.rect(730, 100, 310, 470, TEAL_BG, TEAL, rx=12)
+    y = 144
+    for label, lines in t["criteria"]:
+        s.text(756, y, label, "b")
+        for j, line in enumerate(lines):
+            s.text(756, y + 34 + j * 30, line, "s")
+        y += 34 + 30 * len(lines) + 22
+    s.line(885, 570, 885, 600, INK, 3, end="ink")
+    s.rect(730, 604, 310, 100, AMBER_BG, AMBER, rx=12)
+    s.text(885, 646, t["out"], "b", "middle")
+    s.text(885, 682, t["out_sub"], "s", "middle")
+    s.text(40, 640, t["note1"], "s")
+    s.text(40, 676, t["note2"], "s")
+    s.save(path)
+
+
+# --------------------------------------------------------------------------- figure 11
+
+def btree_vs_brin(t, path):
+    s = Svg(1080, 850, t["title"], t["desc"])
+    PX = lambda i: 40 + i * 84  # noqa: E731
+    hit_pages = {5, 6}          # days 3/6 and 3/7
+    s.text(1040, 62, t["query"], "monob", "end", AMBER)
+
+    s.text(40, 62, "B-tree", "h")
+    s.text(40, 100, t["btree_sub"], "s")
+    for k in range(48):
+        x = 40 + k * (1000 / 48)
+        hit = k // 4 in hit_pages
+        s.rect(x + 2, 130, 1000 / 48 - 4, 44, AMBER_BG if hit else WHITE, AMBER if hit else LINE, rx=2, sw=2)
+    for pg in sorted(hit_pages):
+        cx = 40 + (pg * 4 + 2) * (1000 / 48)
+        s.line(cx, 176, PX(pg) + 38, 296, AMBER, 3, end="amber")
+
+    s.text(40, 284, t["pages"], "s")
+    for i in range(12):
+        hit = i in hit_pages
+        s.rect(PX(i), 300, 76, 80, AMBER_BG if hit else WHITE, AMBER if hit else INK, rx=6, sw=2.5 if hit else 2)
+        s.text(PX(i) + 38, 348, f"3/{i + 1}", "mono", "middle")
+
+    # BRIN, minmax with pages_per_range = 4: a range is read when [min, max] overlaps the query.
+    q_lo, q_hi = 6, 7
+    ranges = [(1 + 4 * j, 4 + 4 * j) for j in range(3)]
+    matched = [j for j, (lo, hi) in enumerate(ranges) if lo <= q_hi and q_lo <= hi]
+    assert matched == [1]
+    gx0, gx1 = PX(4) - 6, PX(7) + 82
+    s.rect(gx0, 292, gx1 - gx0, 96, "none", BLUE, rx=10, sw=3.5, dash="12 8")
+    s.text((gx0 + gx1) / 2, 424, t["brin_reads"], "s", "middle", BLUE)
+
+    s.text(40, 490, "BRIN", "h")
+    s.text(40, 528, t["brin_sub"], "s")
+    for j, (lo, hi) in enumerate(ranges):
+        x = PX(4 * j)
+        m = j in matched
+        s.rect(x, 552, 328, 60, AMBER_BG if m else WHITE, AMBER if m else INK, rx=8, sw=2.5)
+        s.text(x + 164, 591, f"3/{lo} – 3/{hi}", "mono", "middle")
+
+    s.line(40, 652, 1040, 652, LINE, 2, dash="8 8")
+    s.text(40, 704, t["nocorr"], "b")
+    for j in range(3):
+        x = PX(4 * j)
+        s.rect(x, 726, 328, 56, AMBER_BG, AMBER, rx=8, sw=2.5)
+        s.text(x + 164, 763, "3/1 – 3/12", "mono", "middle")
+    s.text(40, 824, t["nocorr_sub"], "s")
+    s.save(path)
+
+
 T = {
     "ja": {
+        "select": {
+            "title": "インデックス選択の2段階",
+            "desc": "第一段階では、完全一致、範囲・順序、前方一致、全文・包含、近傍という検索要求から候補を絞る。第二段階では、Read・Update・Memory、近似の精度、データの件数・分布・物理配置、検索頻度・更新頻度・選択率をもとに、作らないことも含めて決める。",
+            "stage1": "① 検索要求で候補を絞る", "stage2": "② 制約で選ぶ",
+            "rows": [("完全一致", "B-tree / Hash"), ("範囲・順序", "B-tree / BRIN"), ("前方一致", "B-tree（演算子クラス）"),
+                     ("全文・包含", "GIN"), ("近傍", "HNSW / IVFFlat / Exact")],
+            "criteria": [("RUM", ["Read / Update /", "Memory"]), ("精度", ["近似検索の Recall"]),
+                         ("データ", ["件数・分布・物理配置"]), ("ワークロード", ["検索頻度・更新頻度", "選択率"])],
+            "out": "決める", "out_sub": "作らないことも含めて",
+            "note1": "① を満たさない方式は、② で比べる対象にならない。",
+            "note2": "② に RUM だけで答えが出るわけでもない。",
+        },
+        "brin": {
+            "title": "B-tree と BRIN が持つ情報の違い",
+            "desc": "12ページのテーブルに、3月1日から12日の貸出記録が日付順に入っている。3/6〜3/7 を探すと、B-tree は行ごとのエントリから該当する2ページだけを指す。BRIN は4ページごとの最小値と最大値だけを持ち、3/5〜3/8 の範囲が条件に重なるので4ページを読んで行を再検査する。並びと日付の相関がないと、どの範囲も 3/1〜3/12 になり、すべてのページを読むことになる。",
+            "query": "検索：3/6 〜 3/7",
+            "btree_sub": "1行ごとに「キー → 行の位置」を持つ",
+            "pages": "テーブルのページ（追記順。各ページにその日の記録）",
+            "brin_reads": "BRIN はこの4ページを読み、行を再検査する",
+            "brin_sub": "4ページごとに最小値〜最大値だけを持つ（pages_per_range = 4）",
+            "nocorr": "並びと値の相関がないと",
+            "nocorr_sub": "どの範囲も条件に重なり、結局すべてのページを読む",
+        },
         "access": {
             "title": "同じ資料群への、5つの探し方",
             "desc": "中央に同じ本の集まりがあり、ISBN、著者、主題、キーワード、類似という5つのアクセス経路が、それぞれ矢印で本の集まりにつながっている。",
@@ -680,6 +785,29 @@ T = {
         },
     },
     "en": {
+        "select": {
+            "title": "Choosing an index in two stages",
+            "desc": "Stage one narrows the candidates by query type: exact match, range or order, prefix, full text or containment, and nearest neighbors. Stage two decides, including the option of no index, by read, update, and memory costs, approximate-search accuracy, data size, distribution, and physical order, and search frequency, update frequency, and selectivity.",
+            "stage1": "① Narrow by query type", "stage2": "② Choose by workload",
+            "rows": [("Exact match", "B-tree / Hash"), ("Range / order", "B-tree / BRIN"), ("Prefix", "B-tree (opclass)"),
+                     ("Full text / JSON", "GIN"), ("Similarity", "HNSW / IVFFlat / exact")],
+            "criteria": [("RUM", ["Read / Update /", "Memory"]), ("Accuracy", ["recall of ANN search"]),
+                         ("Data", ["size, distribution,", "physical order"]), ("Workload", ["read & write rates,", "selectivity"])],
+            "out": "Decide", "out_sub": "including no index",
+            "note1": "A method that fails ① never reaches ②.",
+            "note2": "And RUM alone doesn't settle ②.",
+        },
+        "brin": {
+            "title": "What B-tree and BRIN keep",
+            "desc": "A 12-page table holds loan records for March 1 to 12 in date order. Searching for 3/6 to 3/7, the B-tree points from per-row entries to just the two matching pages. BRIN keeps only the minimum and maximum for every four pages; the 3/5 to 3/8 range overlaps the query, so it reads four pages and rechecks the rows. Without correlation between order and date, every range spans 3/1 to 3/12 and every page is read.",
+            "query": "Query: 3/6 – 3/7",
+            "btree_sub": "One entry per row: key → row location",
+            "pages": "Table pages (append order, one day per page)",
+            "brin_reads": "BRIN reads these four pages and rechecks rows",
+            "brin_sub": "Only min–max per 4 pages (pages_per_range = 4)",
+            "nocorr": "Without correlation",
+            "nocorr_sub": "Every range overlaps the query, so every page is read",
+        },
         "access": {
             "title": "Five ways into the same collection",
             "desc": "A collection of books sits in the middle. Five access paths, ISBN, author, subject, keywords, and similarity, each point to the same collection.",
@@ -763,6 +891,8 @@ def main() -> None:
         inverted_index(t["inv"], out / "inverted-index.svg")
         hops = vector_search(t["vec"], out / "vector-search.svg")
         layers(t["layers"], out / "layers.svg")
+        selection(t["select"], out / "index-selection.svg")
+        btree_vs_brin(t["brin"], out / "btree-vs-brin.svg")
     print("HNSW hops per layer:", hops)
     print("wrote", OUT)
 

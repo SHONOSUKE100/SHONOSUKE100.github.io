@@ -118,11 +118,9 @@ The same lectures also cover filters such as Bloom filters. They cheaply answer 
 
 ## The Cost of Searching
 
-The last column of that table is what Athanassoulis and colleagues generalized in "Designing Access Methods: The RUM Conjecture" (2016). They describe an access method's overheads along three axes: **Read** (extra data read to get what you need), **Update** (data physically rewritten per logical update), and **Memory** (auxiliary data stored on top of the base data). Their conjecture is that bounding two of these sets a lower bound on the third.
+The last column of that table is what Athanassoulis and colleagues generalized in "Designing Access Methods: The RUM Conjecture" (2016). They describe an access method's overheads along three axes: **Read** (extra data read to get what you need), **Update** (data physically rewritten per logical update), and **Memory** (auxiliary data stored on top of the base data). Their conjecture is that bounding two of these sets a lower bound on the third. As the name says, it's a conjecture, not a proven law. I find it most useful as a frame for thinking about design trade-offs.
 
-Keeping extra information to speed up reads means storing it and fixing it on every update. Still, as the name says, it's a conjecture, not a proven law. I find it most useful as a frame for thinking about design trade-offs.
-
-Approximate search adds a fourth axis, **accuracy**, which is not part of the original paper; I'm adding it here. Ignoring ties, Recall@k can be written as:
+Approximate search adds a fourth axis, **Accuracy**, which is not part of the original paper; I'm adding it here. Ignoring ties, Recall@k can be written as:
 
 ```text
 Recall@k = |exact top k ∩ approximate top k| / k
@@ -130,56 +128,87 @@ Recall@k = |exact top k ∩ approximate top k| / k
 
 This is not the recall of information retrieval. ANN recall measures how close you got to the exact distance ranking. IR recall measures how many of the truly relevant documents you found. An index can return the exact nearest neighbors and still give results that don't help a person. The quality of the embedding and the search performance of the index are problems at different layers.
 
-So when evaluating an index, look beyond complexity: the query conditions and their selectivity, how often you read versus update, the type and distribution of keys, CPU caches, memory, and storage I/O, and how much accuracy you need.
-
 ## Indexes in Practice
 
-What a data structure can do and what a DBMS lets you choose are different things.
+Let me turn all this into a way of choosing an index. I think it works best in two stages.
 
-**PostgreSQL 17** offers six index types. B-tree is the default, handles equality, ranges, and sorting, and is the only type that can enforce uniqueness. Hash supports only `=`. GIN is an inverted index for values with multiple components, such as arrays, full-text documents, and JSONB. Beyond the seven structures above, BRIN keeps only a summary per range of blocks, which stays tiny for large tables whose values follow the physical order. GiST and SP-GiST are not single structures but frameworks that implement different search structures through operator classes; SP-GiST can express radix trees, quadtrees, and more.
+![Stage one narrows candidates by query type; stage two decides by RUM, accuracy, data, and workload, including the option of no index](/images/writings/the-art-of-finding-information/en/index-selection.svg)
 
-**MySQL's InnoDB** stores each table as a B-tree on the primary key, the clustered index, with rows in the leaves. Secondary index records carry the primary key, which is used to find the row. That differs from PostgreSQL, where a B-tree entry points to a row in a separate heap. InnoDB's adaptive hash index is built automatically by InnoDB on frequently accessed B-tree pages; it is not a hash index you create, and InnoDB only offers BTREE as an index type.
+*Figure 9: Choosing an index in two stages. A framing for this article*
 
-**RocksDB** is an LSM-tree storage engine. Writes first go to an in-memory memtable, and its default implementation is a skip list. The skip list is one in-memory component, not RocksDB as a whole.
+**Stage one narrows the candidates by what the query needs.** In PostgreSQL, exact match points to B-tree or hash; ranges and ordering to B-tree or BRIN; prefixes to a B-tree with the right operator class; full text and JSONB containment to GIN; nearest neighbors to HNSW, IVFFlat, or exact search. If you need ranges, hash is out, however cheap it looks. Skip lists and ART are internal components of engines, like RocksDB's memtable, rather than something you choose.
 
-**pgvector** is a PostgreSQL extension. Without an index it does exact search; it can also build HNSW and IVFFlat indexes. Its README says HNSW has a better speed-recall trade-off but builds more slowly and uses more memory, while IVFFlat builds faster with less memory but has a worse trade-off and should be created after the table has data. Neither always wins, and for small data or when exact results matter, exact search is a real option. `hnsw.ef_search` and `ivfflat.probes` trade search breadth against accuracy. Qdrant, a dedicated vector database, also uses HNSW for its vector index. Faiss is a vector search library, not a DBMS.
+**Stage two compares what's left on Read, Update, Memory, and, for approximate search, Accuracy.** How much each axis matters depends on the data (size, distribution, physical order) and the workload (how often you read and write, and how selective the queries are). RUM gives you the axes; the workload gives you the answer. Here are four comparisons.
 
-| Search need | First choice | Watch for |
-| --- | --- | --- |
-| Exact ISBN match | B-tree / Hash | Do you also need ranges or uniqueness? |
-| Publication date range | B-tree | Selectivity |
-| Large append-only table in time order | BRIN | Correlation with physical order |
-| Title prefix | B-tree (operator class) / radix-based | Collation |
-| Keywords in the text | Inverted index / GIN | Tokenization, language config |
-| Books with similar content | HNSW / IVFFlat | Recall, memory, build time |
-| Ordered updates in memory | Skip list / ART | Locality, concurrency |
-| Small table, or a query returning many rows | Scan | An index may not help |
+### Case A: B-tree or Hash
 
-Skip lists and ART mostly live inside database engines; PostgreSQL and MySQL users don't pick them directly. And even with an index in place, the optimizer may choose a sequential scan when a query reads most of the table.
+For an exact match on an ISBN or member ID, PostgreSQL's first choice is a B-tree. It also handles ranges and sorting, and it's the only type that can enforce uniqueness. Hash becomes worth comparing when you know you'll only ever need equality. A hash index stores only a 4-byte hash value instead of the key, so the documentation notes it can be much smaller than a B-tree for long keys like URLs or UUIDs. On the other hand, it covers a single column and can't check uniqueness.
 
-Here are some candidate indexes for a `books` table in a hypothetical digital library. It assumes pgvector is installed and that the embedding dimension matches your model.
+Expected O(1) alone doesn't make hash faster. A B-tree's upper pages tend to stay in the buffer pool, and a lookup reaches a leaf in a few pages. The real difference comes from index size, how much of it fits in memory, and the cost of collisions and bucket splits, and you only know it by measuring on your own data.
+
+InnoDB starts from a different place. Each table is a B-tree on the primary key, the clustered index, and secondary indexes carry the primary key. In the `USING` clause of an ordinary index, HASH is available to engines like MEMORY, while InnoDB supports BTREE (FULLTEXT and SPATIAL are created as separate kinds of index). The adaptive hash index is something InnoDB builds internally on its own, and it is off by default in 8.4.
+
+### Case B: B-tree or BRIN
+
+Consider a large table that keeps growing in time order, like loan history or access logs, queried by date range.
+
+![Searching 12 pages of loan records for 3/6 to 3/7. The B-tree points from per-row entries to just two pages; BRIN uses a min and max per four pages, reads four pages, and rechecks them. Without correlation, every page is read](/images/writings/the-art-of-finding-information/en/btree-vs-brin.svg)
+
+*Figure 10: What B-tree and BRIN keep. Page counts and ranges are illustrative*
+
+A B-tree keeps a key and a row location for every row, so it points straight at matching rows. BRIN keeps only a summary, such as the minimum and maximum, for each range of consecutive pages. `pages_per_range` sets the size of that range (128 pages by default); smaller ranges give finer summaries and a bigger index.
 
 ```sql
-CREATE EXTENSION IF NOT EXISTS vector;  -- pgvector, once per database
-
-CREATE TABLE books (
-  id           bigint PRIMARY KEY,
-  isbn         text NOT NULL,
-  title        text NOT NULL,
-  published_at date,
-  description  text,
-  embedding    vector(768)
-);
-
--- Independent candidates, not a recommendation to create all of them
-CREATE INDEX ON books (published_at);                                   -- ranges and sorting
-CREATE INDEX ON books USING hash (isbn);                                -- if exact match is all you need
-CREATE INDEX ON books (title text_pattern_ops);                         -- prefix match outside the C locale
-CREATE INDEX ON books USING gin (to_tsvector('english', description));  -- English full-text search
-CREATE INDEX ON books USING hnsw (embedding vector_cosine_ops);         -- similarity by cosine distance
+CREATE INDEX ON loans USING brin (loaned_at);  -- optionally WITH (pages_per_range = 32)
 ```
 
-The full-text index is used only when the query repeats the same expression and configuration, as in `to_tsvector('english', description) @@ to_tsquery('english', 'index & database')`. A similarity query looks like `ORDER BY embedding <=> $1 LIMIT 10`. `EXPLAIN (ANALYZE, BUFFERS)` shows which index was used and how many pages came from the buffer pool.
+BRIN is tiny and appends barely touch it. In exchange, it reads every page in each range that overlaps the query and rechecks the rows. It gives up a little Read to save a lot of Memory, which makes it a clear RUM example. The deal only works when values correlate with physical order. Once the order breaks down, every range becomes wide and most pages get read.
+
+### Case C: GIN or No Index
+
+Think of full-text search over book descriptions, or containment queries on JSONB attributes. If you search often, GIN cuts reads dramatically compared with a sequential scan that checks every row. You pay on updates instead; the PostgreSQL documentation says updating a GIN index tends to be slow because of the nature of inverted indexes.
+
+That's what `fastupdate` is for. New entries go into an unsorted pending list and are moved into the main structure on VACUUM or autoanalyze, or when the list exceeds `gin_pending_list_limit`. Updates get faster, but searches also scan the pending list, so they slow down as it grows. If consistent response time matters more, turn fastupdate off. Either way you pay the update cost; the choice is when.
+
+```sql
+CREATE INDEX ON books USING gin (to_tsvector('english', description)) WITH (fastupdate = off);
+```
+
+If you rarely search and update constantly, not creating an index at all is a legitimate choice.
+
+### Case D: HNSW, IVFFlat, or Exact Search
+
+Consider searching a large document collection for RAG. RAG itself isn't an index; it's a way of having an LLM answer using external information that was retrieved. What we're choosing here is the retrieval part.
+
+pgvector's README describes HNSW as having a better speed-recall trade-off but slower builds and more memory, and IVFFlat as building faster with less memory but with a worse trade-off. HNSW adds edges to its graph on every insert, and raising `ef_construction` improves recall at the cost of build time and insert speed. These are general tendencies; which one is better for you is something to measure on your own data.
+
+With a small collection, exact search without an index may be enough. The same goes when attributes cut the candidates sharply. If a language filter leaves a few thousand documents, narrowing with a B-tree on that column and computing exact distances avoids approximation misses entirely. The pgvector README suggests starting with an index on the filter column.
+
+```sql
+CREATE EXTENSION IF NOT EXISTS vector;                                 -- pgvector
+CREATE INDEX ON documents USING hnsw (embedding vector_cosine_ops);    -- for approximate search
+CREATE INDEX ON documents (lang);                                      -- for filtering
+SELECT id FROM documents WHERE lang = 'ja' ORDER BY embedding <=> $1 LIMIT 10;
+```
+
+The optimizer decides which index to use. `EXPLAIN (ANALYZE, BUFFERS)` shows what it chose and how many pages came from the buffer pool.
+
+### Same Type, Different Design
+
+Choosing a type doesn't end the decisions.
+
+- **Composite index**: built on several columns, such as (member_id, loaned_at). A B-tree works best when the leading column has a condition.
+- **Covering index**: adds columns with `INCLUDE` so a query can be answered without touching the table (an index-only scan). The index grows, and the benefit fades on frequently updated tables.
+- **Partial index**: built only on rows that match a condition.
+- **No index**: for small tables or queries that read most rows, the optimizer picks a sequential scan anyway.
+
+A partial index limits what gets organized, keeping Update and Memory down. A library may only ever check loans that haven't been returned yet.
+
+```sql
+CREATE INDEX ON loans (due_date) WHERE returned_at IS NULL;  -- only open loans
+```
+
+However many millions of returned loans pile up, only the open ones go into the index. The catch is that it's only used when the query's condition includes `returned_at IS NULL`.
 
 ## Designing Access to Knowledge
 
@@ -187,7 +216,7 @@ Back to the library. The same collection needed different organization depending
 
 ![Four layers from top to bottom, information need, knowledge representation, retrieval model, and access method, with the example of finding similar books](/images/writings/the-art-of-finding-information/en/layers.svg)
 
-*Figure 9: Four layers of information access. A framing for this article, not a standard taxonomy*
+*Figure 11: Four layers of information access. A framing for this article, not a standard taxonomy*
 
 You have an **information need**, books like this one. You choose a **knowledge representation**, embeddings. You choose a **retrieval model**, k-NN by cosine similarity. Only then do you choose an **access method**, HNSW. The index isn't the starting point; it's the last choice in that chain.
 
@@ -206,8 +235,8 @@ Storing information and making it findable are different problems. Designing an 
 - William Pugh. "Skip Lists: A Probabilistic Alternative to Balanced Trees." Communications of the ACM, 33(6), 1990.
 - Viktor Leis, Alfons Kemper, Thomas Neumann. "The Adaptive Radix Tree: ARTful Indexing for Main-Memory Databases." ICDE, 2013.
 - Yu. A. Malkov, D. A. Yashunin. "[Efficient and Robust Approximate Nearest Neighbor Search Using Hierarchical Navigable Small World Graphs](https://arxiv.org/abs/1603.09320)." IEEE TPAMI, 2020.
-- PostgreSQL 17, [Index Types](https://www.postgresql.org/docs/17/indexes-types.html), [Operator Classes and Operator Families](https://www.postgresql.org/docs/17/indexes-opclass.html), [Preferred Index Types for Text Search](https://www.postgresql.org/docs/17/textsearch-indexes.html).
-- MySQL 8.4, [Clustered and Secondary Indexes](https://dev.mysql.com/doc/refman/8.4/en/innodb-index-types.html), [Adaptive Hash Index](https://dev.mysql.com/doc/refman/8.4/en/innodb-adaptive-hash.html), [CREATE INDEX](https://dev.mysql.com/doc/refman/8.4/en/create-index.html).
+- PostgreSQL 17, [Index Types](https://www.postgresql.org/docs/17/indexes-types.html), [Multicolumn Indexes](https://www.postgresql.org/docs/17/indexes-multicolumn.html), [Partial Indexes](https://www.postgresql.org/docs/17/indexes-partial.html), [Index-Only Scans and Covering Indexes](https://www.postgresql.org/docs/17/indexes-index-only-scans.html), [Operator Classes and Operator Families](https://www.postgresql.org/docs/17/indexes-opclass.html), [Preferred Index Types for Text Search](https://www.postgresql.org/docs/17/textsearch-indexes.html), [Hash Indexes](https://www.postgresql.org/docs/17/hash-index.html), [BRIN Indexes](https://www.postgresql.org/docs/17/brin.html), [GIN Indexes](https://www.postgresql.org/docs/17/gin.html).
+- MySQL 8.4, [Clustered and Secondary Indexes](https://dev.mysql.com/doc/refman/8.4/en/innodb-index-types.html), [Adaptive Hash Index](https://dev.mysql.com/doc/refman/8.4/en/innodb-adaptive-hash.html), [CREATE INDEX](https://dev.mysql.com/doc/refman/8.4/en/create-index.html), [innodb_adaptive_hash_index](https://dev.mysql.com/doc/refman/8.4/en/innodb-parameters.html#sysvar_innodb_adaptive_hash_index).
 - RocksDB Wiki, [MemTable](https://github.com/facebook/rocksdb/wiki/MemTable).
 - [pgvector](https://github.com/pgvector/pgvector).
 - Qdrant, [Indexing](https://qdrant.tech/documentation/concepts/indexing/).
