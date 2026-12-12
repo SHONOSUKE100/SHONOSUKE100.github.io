@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 700" role="img" aria-labelledby="title desc">
+  <title id="title">対応を逆にする：転置インデックス</title>
+  <desc id="desc">左は本から語への対応で、Book A は database と memory、Book B は database と machine learning、Book C は machine learning と statistics を含む。右はそれを転置した語から本への対応。下では database と machine learning の Posting List の積集合をとり、Book B が残る。右下は本の巻末索引で、同じく語からページへの対応になっている。</desc>
+  <defs>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#26323D"/></marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#B45309"/></marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1D4E89"/></marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0F766E"/></marker>
+    <marker id="arrow-sub" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#52606D"/></marker>
+  </defs>
+  <style>
+    text { font-family: "Hiragino Sans", "Noto Sans CJK JP", "Noto Sans JP", "Helvetica Neue", Arial, sans-serif; fill: #26323D; }
+    .h { font-size: 34px; font-weight: 700; }
+    .b { font-size: 30px; font-weight: 700; }
+    .m { font-size: 28px; }
+    .s { font-size: 25px; fill: #52606D; }
+    .mono { font-family: Menlo, "SFMono-Regular", Consolas, monospace; font-size: 25px; }
+    .monob { font-family: Menlo, "SFMono-Regular", Consolas, monospace; font-size: 27px; font-weight: 700; }
+    .halo { paint-order: stroke; stroke: #F4F6F8; stroke-width: 9px; stroke-linejoin: round; }
+    .haloW { paint-order: stroke; stroke: #FFFFFF; stroke-width: 9px; stroke-linejoin: round; }
+  </style>
+  <rect width="1080" height="700" fill="#F4F6F8"/>
+  <text x="40.0" y="60.0" class="b" text-anchor="start">本 → 語</text>
+  <rect x="40.0" y="99.0" width="110.0" height="52.0" rx="6" fill="#E3ECF6" stroke="#1D4E89" stroke-width="2.5"/>
+  <text x="95" y="133" class="mono" style="font-size:22px" text-anchor="middle">Book A</text>
+  <rect x="162.0" y="103.0" width="131.6" height="44.0" rx="22" fill="#FFFFFF" stroke="#26323D" stroke-width="2"/>
+  <text x="227.8" y="133.0" class="mono" style="font-size:22px" text-anchor="middle">database</text>
+  <rect x="303.6" y="103.0" width="105.2" height="44.0" rx="22" fill="#FFFFFF" stroke="#26323D" stroke-width="2"/>
+  <text x="356.2" y="133.0" class="mono" style="font-size:22px" text-anchor="middle">memory</text>
+  <rect x="40.0" y="171.0" width="110.0" height="52.0" rx="6" fill="#E3ECF6" stroke="#1D4E89" stroke-width="2.5"/>
+  <text x="95" y="205" class="mono" style="font-size:22px" text-anchor="middle">Book B</text>
+  <rect x="162.0" y="175.0" width="131.6" height="44.0" rx="22" fill="#FFFFFF" stroke="#26323D" stroke-width="2"/>
+  <text x="227.8" y="205.0" class="mono" style="font-size:22px" text-anchor="middle">database</text>
+  <rect x="303.6" y="175.0" width="237.2" height="44.0" rx="22" fill="#FFFFFF" stroke="#26323D" stroke-width="2"/>
+  <text x="422.2" y="205.0" class="mono" style="font-size:22px" text-anchor="middle">machine learning</text>
+  <rect x="40.0" y="243.0" width="110.0" height="52.0" rx="6" fill="#E3ECF6" stroke="#1D4E89" stroke-width="2.5"/>
+  <text x="95" y="277" class="mono" style="font-size:22px" text-anchor="middle">Book C</text>
+  <rect x="162.0" y="247.0" width="237.2" height="44.0" rx="22" fill="#FFFFFF" stroke="#26323D" stroke-width="2"/>
+  <text x="280.6" y="277.0" class="mono" style="font-size:22px" text-anchor="middle">machine learning</text>
+  <rect x="409.2" y="247.0" width="158.0" height="44.0" rx="22" fill="#FFFFFF" stroke="#26323D" stroke-width="2"/>
+  <text x="488.2" y="277.0" class="mono" style="font-size:22px" text-anchor="middle">statistics</text>
+  <line x1="556.0" y1="197.0" x2="612.0" y2="197.0" stroke="#B45309" stroke-width="4" stroke-linecap="butt" marker-end="url(#arrow-amber)"/>
+  <text x="584.0" y="178.0" class="s" text-anchor="middle" style="fill:#B45309">転置</text>
+  <text x="1040.0" y="60.0" class="b" text-anchor="end">語 → 本（Posting List）</text>
+  <text x="850" y="126" class="mono" style="font-size:22px" text-anchor="end">database</text>
+  <line x1="858.0" y1="118.0" x2="896.0" y2="118.0" stroke="#52606D" stroke-width="2" stroke-linecap="butt" marker-end="url(#arrow-sub)"/>
+  <rect x="904.0" y="96.0" width="50.0" height="44.0" rx="6" fill="#E3ECF6" stroke="#1D4E89" stroke-width="2"/>
+  <text x="929.0" y="127.0" class="mono" text-anchor="middle">A</text>
+  <rect x="964.0" y="96.0" width="50.0" height="44.0" rx="6" fill="#E3ECF6" stroke="#1D4E89" stroke-width="2"/>
+  <text x="989.0" y="127.0" class="mono" text-anchor="middle">B</text>
+  <text x="850" y="186" class="mono" style="font-size:22px" text-anchor="end">memory</text>
+  <line x1="858.0" y1="178.0" x2="896.0" y2="178.0" stroke="#52606D" stroke-width="2" stroke-linecap="butt" marker-end="url(#arrow-sub)"/>
+  <rect x="904.0" y="156.0" width="50.0" height="44.0" rx="6" fill="#E3ECF6" stroke="#1D4E89" stroke-width="2"/>
+  <text x="929.0" y="187.0" class="mono" text-anchor="middle">A</text>
+  <text x="850" y="246" class="mono" style="font-size:22px" text-anchor="end">machine learning</text>
+  <line x1="858.0" y1="238.0" x2="896.0" y2="238.0" stroke="#52606D" stroke-width="2" stroke-linecap="butt" marker-end="url(#arrow-sub)"/>
+  <rect x="904.0" y="216.0" width="50.0" height="44.0" rx="6" fill="#E3ECF6" stroke="#1D4E89" stroke-width="2"/>
+  <text x="929.0" y="247.0" class="mono" text-anchor="middle">B</text>
+  <rect x="964.0" y="216.0" width="50.0" height="44.0" rx="6" fill="#E3ECF6" stroke="#1D4E89" stroke-width="2"/>
+  <text x="989.0" y="247.0" class="mono" text-anchor="middle">C</text>
+  <text x="850" y="306" class="mono" style="font-size:22px" text-anchor="end">statistics</text>
+  <line x1="858.0" y1="298.0" x2="896.0" y2="298.0" stroke="#52606D" stroke-width="2" stroke-linecap="butt" marker-end="url(#arrow-sub)"/>
+  <rect x="904.0" y="276.0" width="50.0" height="44.0" rx="6" fill="#E3ECF6" stroke="#1D4E89" stroke-width="2"/>
+  <text x="929.0" y="307.0" class="mono" text-anchor="middle">C</text>
+  <line x1="40.0" y1="370.0" x2="1040.0" y2="370.0" stroke="#94A3B8" stroke-width="2" stroke-linecap="butt" stroke-dasharray="8 8"/>
+  <text x="40.0" y="420.0" class="monob" text-anchor="start">database AND machine learning</text>
+  <rect x="392.0" y="450.0" width="72.0" height="124.0" rx="8" fill="#FEF3C7" stroke="#B45309" stroke-width="2.5"/>
+  <text x="310" y="488" class="mono" style="font-size:22px" text-anchor="end">database</text>
+  <rect x="330.0" y="458.0" width="56.0" height="44.0" rx="6" fill="#E3ECF6" stroke="#1D4E89" stroke-width="2"/>
+  <text x="358.0" y="489.0" class="mono" text-anchor="middle">A</text>
+  <rect x="400.0" y="458.0" width="56.0" height="44.0" rx="6" fill="#E3ECF6" stroke="#1D4E89" stroke-width="2"/>
+  <text x="428.0" y="489.0" class="mono" text-anchor="middle">B</text>
+  <text x="310" y="553" class="mono" style="font-size:22px" text-anchor="end">machine learning</text>
+  <rect x="400.0" y="523.0" width="56.0" height="44.0" rx="6" fill="#E3ECF6" stroke="#1D4E89" stroke-width="2"/>
+  <text x="428.0" y="554.0" class="mono" text-anchor="middle">B</text>
+  <rect x="470.0" y="523.0" width="56.0" height="44.0" rx="6" fill="#E3ECF6" stroke="#1D4E89" stroke-width="2"/>
+  <text x="498.0" y="554.0" class="mono" text-anchor="middle">C</text>
+  <text x="310.0" y="638.0" class="s" text-anchor="end">両方を含む本</text>
+  <line x1="428.0" y1="576.0" x2="428.0" y2="604.0" stroke="#B45309" stroke-width="3" stroke-linecap="butt" marker-end="url(#arrow-amber)"/>
+  <rect x="400.0" y="612.0" width="56.0" height="44.0" rx="6" fill="#B45309" stroke="#B45309" stroke-width="2"/>
+  <text x="428.0" y="643.0" class="mono" text-anchor="middle" style="fill:#FFFFFF">B</text>
+  <rect x="620.0" y="400.0" width="420.0" height="260.0" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+  <text x="645.0" y="446.0" class="b" text-anchor="start">本の巻末索引</text>
+  <text x="645" y="500" class="mono" style="font-size:23px">database ....... 12, 48</text>
+  <text x="645" y="546" class="mono" style="font-size:23px">memory ........... 30</text>
+  <text x="645" y="592" class="mono" style="font-size:23px">statistics ... 77, 102</text>
+  <text x="645.0" y="636.0" class="s" text-anchor="start">これも「語 → 場所」の対応</text>
+</svg>

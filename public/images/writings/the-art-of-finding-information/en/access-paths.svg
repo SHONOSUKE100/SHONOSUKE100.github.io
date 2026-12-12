@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 700" role="img" aria-labelledby="title desc">
+  <title id="title">Five ways into the same collection</title>
+  <desc id="desc">A collection of books sits in the middle. Five access paths, ISBN, author, subject, keywords, and similarity, each point to the same collection.</desc>
+  <defs>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#26323D"/></marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#B45309"/></marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1D4E89"/></marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0F766E"/></marker>
+    <marker id="arrow-sub" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#52606D"/></marker>
+  </defs>
+  <style>
+    text { font-family: "Hiragino Sans", "Noto Sans CJK JP", "Noto Sans JP", "Helvetica Neue", Arial, sans-serif; fill: #26323D; }
+    .h { font-size: 34px; font-weight: 700; }
+    .b { font-size: 30px; font-weight: 700; }
+    .m { font-size: 28px; }
+    .s { font-size: 25px; fill: #52606D; }
+    .mono { font-family: Menlo, "SFMono-Regular", Consolas, monospace; font-size: 25px; }
+    .monob { font-family: Menlo, "SFMono-Regular", Consolas, monospace; font-size: 27px; font-weight: 700; }
+    .halo { paint-order: stroke; stroke: #F4F6F8; stroke-width: 9px; stroke-linejoin: round; }
+    .haloW { paint-order: stroke; stroke: #FFFFFF; stroke-width: 9px; stroke-linejoin: round; }
+  </style>
+  <rect width="1080" height="700" fill="#F4F6F8"/>
+  <rect x="330.0" y="240.0" width="420.0" height="230.0" rx="16" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+  <text x="540.0" y="284.0" class="b" text-anchor="middle">One collection</text>
+  <rect x="372.0" y="315.0" width="36.0" height="130.0" rx="4" fill="#E6F2F1" stroke="#0F766E" stroke-width="2"/>
+  <line x1="380.0" y1="333.0" x2="400.0" y2="333.0" stroke="#0F766E" stroke-width="2" stroke-linecap="butt"/>
+  <rect x="422.0" y="333.0" width="36.0" height="112.0" rx="4" fill="#E3ECF6" stroke="#1D4E89" stroke-width="2"/>
+  <line x1="430.0" y1="351.0" x2="450.0" y2="351.0" stroke="#1D4E89" stroke-width="2" stroke-linecap="butt"/>
+  <rect x="472.0" y="305.0" width="36.0" height="140.0" rx="4" fill="#FEF3C7" stroke="#B45309" stroke-width="2"/>
+  <line x1="480.0" y1="323.0" x2="500.0" y2="323.0" stroke="#B45309" stroke-width="2" stroke-linecap="butt"/>
+  <rect x="522.0" y="325.0" width="36.0" height="120.0" rx="4" fill="#E6F2F1" stroke="#0F766E" stroke-width="2"/>
+  <line x1="530.0" y1="343.0" x2="550.0" y2="343.0" stroke="#0F766E" stroke-width="2" stroke-linecap="butt"/>
+  <rect x="572.0" y="309.0" width="36.0" height="136.0" rx="4" fill="#E3ECF6" stroke="#1D4E89" stroke-width="2"/>
+  <line x1="580.0" y1="327.0" x2="600.0" y2="327.0" stroke="#1D4E89" stroke-width="2" stroke-linecap="butt"/>
+  <rect x="622.0" y="341.0" width="36.0" height="104.0" rx="4" fill="#FEF3C7" stroke="#B45309" stroke-width="2"/>
+  <line x1="630.0" y1="359.0" x2="650.0" y2="359.0" stroke="#B45309" stroke-width="2" stroke-linecap="butt"/>
+  <rect x="672.0" y="319.0" width="36.0" height="126.0" rx="4" fill="#E6F2F1" stroke="#0F766E" stroke-width="2"/>
+  <line x1="680.0" y1="337.0" x2="700.0" y2="337.0" stroke="#0F766E" stroke-width="2" stroke-linecap="butt"/>
+  <rect x="40.0" y="40.0" width="300.0" height="110.0" rx="12" fill="#E6F2F1" stroke="#0F766E" stroke-width="2.5"/>
+  <text x="190.0" y="86.0" class="b" text-anchor="middle">ISBN</text>
+  <text x="190.0" y="124.0" class="s" text-anchor="middle">one specific book</text>
+  <line x1="190.0" y1="150.0" x2="420.0" y2="240.0" stroke="#26323D" stroke-width="2.5" stroke-linecap="butt" marker-end="url(#arrow-ink)"/>
+  <rect x="390.0" y="40.0" width="300.0" height="110.0" rx="12" fill="#E6F2F1" stroke="#0F766E" stroke-width="2.5"/>
+  <text x="540.0" y="86.0" class="b" text-anchor="middle">Author</text>
+  <text x="540.0" y="124.0" class="s" text-anchor="middle">browse A to Z</text>
+  <line x1="540.0" y1="150.0" x2="540.0" y2="240.0" stroke="#26323D" stroke-width="2.5" stroke-linecap="butt" marker-end="url(#arrow-ink)"/>
+  <rect x="740.0" y="40.0" width="300.0" height="110.0" rx="12" fill="#E6F2F1" stroke="#0F766E" stroke-width="2.5"/>
+  <text x="890.0" y="86.0" class="b" text-anchor="middle">Subject</text>
+  <text x="890.0" y="124.0" class="s" text-anchor="middle">books on databases</text>
+  <line x1="890.0" y1="150.0" x2="660.0" y2="240.0" stroke="#26323D" stroke-width="2.5" stroke-linecap="butt" marker-end="url(#arrow-ink)"/>
+  <rect x="130.0" y="560.0" width="300.0" height="110.0" rx="12" fill="#E6F2F1" stroke="#0F766E" stroke-width="2.5"/>
+  <text x="280.0" y="606.0" class="b" text-anchor="middle">Keywords</text>
+  <text x="280.0" y="644.0" class="s" text-anchor="middle">text mentions “index”</text>
+  <line x1="280.0" y1="560.0" x2="430.0" y2="470.0" stroke="#26323D" stroke-width="2.5" stroke-linecap="butt" marker-end="url(#arrow-ink)"/>
+  <rect x="650.0" y="560.0" width="300.0" height="110.0" rx="12" fill="#E6F2F1" stroke="#0F766E" stroke-width="2.5"/>
+  <text x="800.0" y="606.0" class="b" text-anchor="middle">Similarity</text>
+  <text x="800.0" y="644.0" class="s" text-anchor="middle">books like this one</text>
+  <line x1="800.0" y1="560.0" x2="650.0" y2="470.0" stroke="#26323D" stroke-width="2.5" stroke-linecap="butt" marker-end="url(#arrow-ink)"/>
+</svg>

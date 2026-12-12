@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 680" role="img" aria-labelledby="title desc">
+  <title id="title">情報へのアクセスの4つの層</title>
+  <desc id="desc">上から Information Need、Knowledge Representation、Retrieval Model、Access Method の4層が並ぶ。例として、この本に似た本を探したい、Embedding、コサイン類似度による k-NN、HNSW が対応する。</desc>
+  <defs>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#26323D"/></marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#B45309"/></marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1D4E89"/></marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0F766E"/></marker>
+    <marker id="arrow-sub" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#52606D"/></marker>
+  </defs>
+  <style>
+    text { font-family: "Hiragino Sans", "Noto Sans CJK JP", "Noto Sans JP", "Helvetica Neue", Arial, sans-serif; fill: #26323D; }
+    .h { font-size: 34px; font-weight: 700; }
+    .b { font-size: 30px; font-weight: 700; }
+    .m { font-size: 28px; }
+    .s { font-size: 25px; fill: #52606D; }
+    .mono { font-family: Menlo, "SFMono-Regular", Consolas, monospace; font-size: 25px; }
+    .monob { font-family: Menlo, "SFMono-Regular", Consolas, monospace; font-size: 27px; font-weight: 700; }
+    .halo { paint-order: stroke; stroke: #F4F6F8; stroke-width: 9px; stroke-linejoin: round; }
+    .haloW { paint-order: stroke; stroke: #FFFFFF; stroke-width: 9px; stroke-linejoin: round; }
+  </style>
+  <rect width="1080" height="680" fill="#F4F6F8"/>
+  <text x="40.0" y="52.0" class="s" text-anchor="start">層</text>
+  <text x="620.0" y="52.0" class="s" text-anchor="start">例：似た本を探す</text>
+  <rect x="40.0" y="80.0" width="520.0" height="100.0" rx="12" fill="#E6F2F1" stroke="#0F766E" stroke-width="2.5"/>
+  <text x="70.0" y="124.0" class="b" text-anchor="start">Information Need</text>
+  <text x="70.0" y="160.0" class="s" text-anchor="start">何を知りたいのか</text>
+  <line x1="560.0" y1="130.0" x2="616.0" y2="130.0" stroke="#52606D" stroke-width="2" stroke-linecap="butt" stroke-dasharray="6 6"/>
+  <rect x="620.0" y="80.0" width="420.0" height="100.0" rx="12" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+  <text x="830.0" y="140.0" class="m" text-anchor="middle">この本に似た本がほしい</text>
+  <line x1="300.0" y1="180.0" x2="300.0" y2="216.0" stroke="#26323D" stroke-width="3" stroke-linecap="butt" marker-end="url(#arrow-ink)"/>
+  <rect x="40.0" y="220.0" width="520.0" height="100.0" rx="12" fill="#E6F2F1" stroke="#0F766E" stroke-width="2.5"/>
+  <text x="70.0" y="264.0" class="b" text-anchor="start">Knowledge Representation</text>
+  <text x="70.0" y="300.0" class="s" text-anchor="start">情報をどう表すのか</text>
+  <line x1="560.0" y1="270.0" x2="616.0" y2="270.0" stroke="#52606D" stroke-width="2" stroke-linecap="butt" stroke-dasharray="6 6"/>
+  <rect x="620.0" y="220.0" width="420.0" height="100.0" rx="12" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+  <text x="830.0" y="280.0" class="monob" text-anchor="middle">Embedding</text>
+  <line x1="300.0" y1="320.0" x2="300.0" y2="356.0" stroke="#26323D" stroke-width="3" stroke-linecap="butt" marker-end="url(#arrow-ink)"/>
+  <rect x="40.0" y="360.0" width="520.0" height="100.0" rx="12" fill="#E6F2F1" stroke="#0F766E" stroke-width="2.5"/>
+  <text x="70.0" y="404.0" class="b" text-anchor="start">Retrieval Model</text>
+  <text x="70.0" y="440.0" class="s" text-anchor="start">何を基準に探すのか</text>
+  <line x1="560.0" y1="410.0" x2="616.0" y2="410.0" stroke="#52606D" stroke-width="2" stroke-linecap="butt" stroke-dasharray="6 6"/>
+  <rect x="620.0" y="360.0" width="420.0" height="100.0" rx="12" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+  <text x="830.0" y="420.0" class="monob" text-anchor="middle">cosine / k-NN</text>
+  <line x1="300.0" y1="460.0" x2="300.0" y2="496.0" stroke="#26323D" stroke-width="3" stroke-linecap="butt" marker-end="url(#arrow-ink)"/>
+  <rect x="40.0" y="500.0" width="520.0" height="100.0" rx="12" fill="#FEF3C7" stroke="#B45309" stroke-width="2.5"/>
+  <text x="70.0" y="544.0" class="b" text-anchor="start">Access Method</text>
+  <text x="70.0" y="580.0" class="s" text-anchor="start">どう効率よく探すのか</text>
+  <line x1="560.0" y1="550.0" x2="616.0" y2="550.0" stroke="#52606D" stroke-width="2" stroke-linecap="butt" stroke-dasharray="6 6"/>
+  <rect x="620.0" y="500.0" width="420.0" height="100.0" rx="12" fill="#FFFFFF" stroke="#B45309" stroke-width="3"/>
+  <text x="830.0" y="560.0" class="monob" text-anchor="middle">HNSW</text>
+  <text x="40.0" y="650.0" class="s" text-anchor="start">この記事のための整理で、標準的な分類ではない</text>
+</svg>
