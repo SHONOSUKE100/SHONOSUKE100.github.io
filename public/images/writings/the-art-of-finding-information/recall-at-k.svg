@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 640" role="img" aria-labelledby="title desc">
+  <title id="title">Recall@k の定義と例</title>
+  <desc id="desc">Recall@k は、厳密な上位 k 件と近似検索の上位 k 件の両方に入った件数を k で割ったもの。例では k = 5 で、厳密な上位は d3、d7、d1、d9、d4、近似検索の上位は d3、d9、d7、d4、d2。共通する d3、d7、d9、d4 の4件なので、Recall@5 = 4 / 5 = 0.8。</desc>
+  <defs>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#26323D"/></marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#B45309"/></marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1D4E89"/></marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0F766E"/></marker>
+    <marker id="arrow-sub" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#52606D"/></marker>
+  </defs>
+  <style>
+    text { font-family: "Hiragino Sans", "Noto Sans CJK JP", "Noto Sans JP", "Helvetica Neue", Arial, sans-serif; fill: #26323D; }
+    .h { font-size: 34px; font-weight: 700; }
+    .b { font-size: 30px; font-weight: 700; }
+    .m { font-size: 28px; }
+    .s { font-size: 25px; fill: #52606D; }
+    .mono { font-family: Menlo, "SFMono-Regular", Consolas, monospace; font-size: 25px; }
+    .monob { font-family: Menlo, "SFMono-Regular", Consolas, monospace; font-size: 27px; font-weight: 700; }
+    .halo { paint-order: stroke; stroke: #F4F6F8; stroke-width: 9px; stroke-linejoin: round; }
+    .haloW { paint-order: stroke; stroke: #FFFFFF; stroke-width: 9px; stroke-linejoin: round; }
+  </style>
+  <rect width="1080" height="640" fill="#F4F6F8"/>
+  <text x="400.0" y="156.0" class="h" text-anchor="end">Recall@k  =</text>
+  <text x="700.0" y="118.0" class="m" text-anchor="middle">両方の上位 k 件に入った件数</text>
+  <line x1="450.0" y1="140.0" x2="950.0" y2="140.0" stroke="#26323D" stroke-width="3" stroke-linecap="butt"/>
+  <text x="700.0" y="192.0" class="h" text-anchor="middle">k</text>
+  <line x1="40.0" y1="240.0" x2="1040.0" y2="240.0" stroke="#94A3B8" stroke-width="2" stroke-linecap="butt" stroke-dasharray="8 8"/>
+  <text x="40.0" y="292.0" class="b" text-anchor="start">例：k = 5</text>
+  <text x="40.0" y="356.0" class="b" text-anchor="start">厳密な上位 5 件</text>
+  <text x="40.0" y="388.0" class="s" text-anchor="start">全件と距離を計算</text>
+  <text x="40.0" y="496.0" class="b" text-anchor="start">近似検索の上位 5 件</text>
+  <text x="40.0" y="528.0" class="s" text-anchor="start">インデックスで探索</text>
+  <line x1="419.0" y1="386.0" x2="419.0" y2="470.0" stroke="#B45309" stroke-width="3" stroke-linecap="butt"/>
+  <line x1="555.0" y1="386.0" x2="691.0" y2="470.0" stroke="#B45309" stroke-width="3" stroke-linecap="butt"/>
+  <line x1="827.0" y1="386.0" x2="555.0" y2="470.0" stroke="#B45309" stroke-width="3" stroke-linecap="butt"/>
+  <line x1="963.0" y1="386.0" x2="827.0" y2="470.0" stroke="#B45309" stroke-width="3" stroke-linecap="butt"/>
+  <rect x="364.0" y="330.0" width="110.0" height="56.0" rx="8" fill="#FEF3C7" stroke="#B45309" stroke-width="2.5"/>
+  <text x="419.0" y="367.0" class="mono" text-anchor="middle">d3</text>
+  <rect x="500.0" y="330.0" width="110.0" height="56.0" rx="8" fill="#FEF3C7" stroke="#B45309" stroke-width="2.5"/>
+  <text x="555.0" y="367.0" class="mono" text-anchor="middle">d7</text>
+  <rect x="636.0" y="330.0" width="110.0" height="56.0" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2.5" stroke-dasharray="8 6"/>
+  <text x="691.0" y="367.0" class="mono" text-anchor="middle" style="fill:#52606D">d1</text>
+  <rect x="772.0" y="330.0" width="110.0" height="56.0" rx="8" fill="#FEF3C7" stroke="#B45309" stroke-width="2.5"/>
+  <text x="827.0" y="367.0" class="mono" text-anchor="middle">d9</text>
+  <rect x="908.0" y="330.0" width="110.0" height="56.0" rx="8" fill="#FEF3C7" stroke="#B45309" stroke-width="2.5"/>
+  <text x="963.0" y="367.0" class="mono" text-anchor="middle">d4</text>
+  <rect x="364.0" y="470.0" width="110.0" height="56.0" rx="8" fill="#FEF3C7" stroke="#B45309" stroke-width="2.5"/>
+  <text x="419.0" y="507.0" class="mono" text-anchor="middle">d3</text>
+  <rect x="500.0" y="470.0" width="110.0" height="56.0" rx="8" fill="#FEF3C7" stroke="#B45309" stroke-width="2.5"/>
+  <text x="555.0" y="507.0" class="mono" text-anchor="middle">d9</text>
+  <rect x="636.0" y="470.0" width="110.0" height="56.0" rx="8" fill="#FEF3C7" stroke="#B45309" stroke-width="2.5"/>
+  <text x="691.0" y="507.0" class="mono" text-anchor="middle">d7</text>
+  <rect x="772.0" y="470.0" width="110.0" height="56.0" rx="8" fill="#FEF3C7" stroke="#B45309" stroke-width="2.5"/>
+  <text x="827.0" y="507.0" class="mono" text-anchor="middle">d4</text>
+  <rect x="908.0" y="470.0" width="110.0" height="56.0" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2.5" stroke-dasharray="8 6"/>
+  <text x="963.0" y="507.0" class="mono" text-anchor="middle" style="fill:#52606D">d2</text>
+  <text x="540.0" y="600.0" class="monob" text-anchor="middle" style="fill:#B45309">Recall@5 = 4 / 5 = 0.8</text>
+</svg>

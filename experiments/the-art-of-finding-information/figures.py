@@ -691,8 +691,56 @@ def btree_vs_brin(t, path):
     s.save(path)
 
 
+
+# --------------------------------------------------------------------------- recall@k
+
+def recall_at_k(t, path):
+    s = Svg(1080, 640, t["title"], t["desc"])
+    # The definition, written as a fraction instead of set notation.
+    s.text(400, 156, "Recall@k  =", "h", "end")
+    s.text(700, 118, t["numerator"], "m", "middle")
+    s.line(450, 140, 950, 140, INK, 3)
+    s.text(700, 192, "k", "h", "middle")
+
+    s.line(40, 240, 1040, 240, LINE, 2, dash="8 8")
+    s.text(40, 292, t["example"], "b")
+
+    exact = ["d3", "d7", "d1", "d9", "d4"]
+    approx = ["d3", "d9", "d7", "d4", "d2"]
+    k = len(exact)
+    both = set(exact) & set(approx)
+    assert len(both) == 4
+    X = lambda i: 364 + i * 136  # noqa: E731
+    rows = [(exact, 330, t["exact"], t["exact_sub"]), (approx, 470, t["approx"], t["approx_sub"])]
+    for items, y, label, sub in rows:
+        s.text(40, y + 26, label, "b")
+        s.text(40, y + 58, sub, "s")
+    for i, d in enumerate(exact):
+        if d in both:
+            j = approx.index(d)
+            s.line(X(i) + 55, 386, X(j) + 55, 470, AMBER, 3)
+    for items, y, _, _ in rows:
+        for i, d in enumerate(items):
+            if d in both:
+                s.rect(X(i), y, 110, 56, AMBER_BG, AMBER, rx=8, sw=2.5)
+                s.text(X(i) + 55, y + 37, d, "mono", "middle")
+            else:
+                s.rect(X(i), y, 110, 56, WHITE, LINE, rx=8, sw=2.5, dash="8 6")
+                s.text(X(i) + 55, y + 37, d, "mono", "middle", SUB)
+    s.text(540, 600, f"Recall@{k} = {len(both)} / {k} = {len(both) / k:.1f}", "monob", "middle", AMBER)
+    s.save(path)
+
+
 T = {
     "ja": {
+        "recall": {
+            "title": "Recall@k の定義と例",
+            "desc": "Recall@k は、厳密な上位 k 件と近似検索の上位 k 件の両方に入った件数を k で割ったもの。例では k = 5 で、厳密な上位は d3、d7、d1、d9、d4、近似検索の上位は d3、d9、d7、d4、d2。共通する d3、d7、d9、d4 の4件なので、Recall@5 = 4 / 5 = 0.8。",
+            "numerator": "両方の上位 k 件に入った件数",
+            "example": "例：k = 5",
+            "exact": "厳密な上位 5 件", "exact_sub": "全件と距離を計算",
+            "approx": "近似検索の上位 5 件", "approx_sub": "インデックスで探索",
+        },
         "select": {
             "title": "インデックス選択の2段階",
             "desc": "第一段階では、完全一致、範囲・順序、前方一致、全文・包含、近傍という検索要求から候補を絞る。第二段階では、Read・Update・Memory、近似の精度、データの件数・分布・物理配置、検索頻度・更新頻度・選択率をもとに、作らないことも含めて決める。",
@@ -785,6 +833,14 @@ T = {
         },
     },
     "en": {
+        "recall": {
+            "title": "Recall@k, defined and worked out",
+            "desc": "Recall@k is the number of items that appear in both the exact top k and the approximate top k, divided by k. In the example, k = 5: the exact top five are d3, d7, d1, d9, d4 and the approximate top five are d3, d9, d7, d4, d2. They share d3, d7, d9, and d4, so Recall@5 = 4 / 5 = 0.8.",
+            "numerator": "items in both top-k lists",
+            "example": "Example: k = 5",
+            "exact": "Exact top 5", "exact_sub": "distance to every item",
+            "approx": "Approx. top 5", "approx_sub": "searched via an index",
+        },
         "select": {
             "title": "Choosing an index in two stages",
             "desc": "Stage one narrows the candidates by query type: exact match, range or order, prefix, full text or containment, and nearest neighbors. Stage two decides, including the option of no index, by read, update, and memory costs, approximate-search accuracy, data size, distribution, and physical order, and search frequency, update frequency, and selectivity.",
@@ -893,6 +949,7 @@ def main() -> None:
         layers(t["layers"], out / "layers.svg")
         selection(t["select"], out / "index-selection.svg")
         btree_vs_brin(t["brin"], out / "btree-vs-brin.svg")
+        recall_at_k(t["recall"], out / "recall-at-k.svg")
     print("HNSW hops per layer:", hops)
     print("wrote", OUT)
 
