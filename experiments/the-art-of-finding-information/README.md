@@ -1,10 +1,10 @@
 # 図版の生成スクリプト
 
-記事「情報を探すということ ― 図書館からB+Tree、ベクトル検索まで」（`src/content/writings/ja/the-art-of-finding-information.md`、英語版は `src/content/writings/the-art-of-finding-information.md`）の図11枚を作るスクリプトです。実験やベンチマークは含みません。
+記事「情報を探すということ ― 図書館からB+Tree、ベクトル検索まで」（`src/content/writings/ja/the-art-of-finding-information.md`、英語版は `src/content/writings/the-art-of-finding-information.md`）の図12枚を作るスクリプトです。実験やベンチマークは含みません。
 
 | ファイル | 中身 |
 | --- | --- |
-| `figures.py` | 図11枚を SVG で出力する。日本語版は `public/images/writings/the-art-of-finding-information/`、英語版は同じ場所の `en/` |
+| `figures.py` | 図12枚を SVG で出力する。日本語版は `public/images/writings/the-art-of-finding-information/`、英語版は同じ場所の `en/` |
 
 | 図 | ファイル | 内容 |
 | --- | --- | --- |
@@ -16,9 +16,10 @@
 | 6 | `radix-tree.svg` | Trie と Radix Tree |
 | 7 | `inverted-index.svg` | 転置インデックスと Posting List の積集合 |
 | 8 | `vector-search.svg` | IVF と HNSW の模式図 |
-| 9 | `index-selection.svg` | インデックス選択の2段階 |
-| 10 | `btree-vs-brin.svg` | B-tree と BRIN が持つ情報の違い |
-| 11 | `layers.svg` | 情報へのアクセスの4つの層 |
+| 9 | `recall-at-k.svg` | Recall@k の定義と例 |
+| 10 | `index-selection.svg` | インデックス選択の2段階 |
+| 11 | `btree-vs-brin.svg` | B-tree と BRIN が持つ情報の違い |
+| 12 | `layers.svg` | 情報へのアクセスの4つの層 |
 
 ## 実行
 

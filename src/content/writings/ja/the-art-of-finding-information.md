@@ -122,9 +122,9 @@ B+Tree はページを前提にした構造だ。1ノードを1ページに合�
 
 近似近傍探索には、さらに **Accuracy**（精度）の軸がある。これは原論文にはなく、この記事で加えたものだ。同順位などの扱いを省くと、Recall@k は次のように書ける。
 
-```text
-Recall@k = |厳密な上位 k 件 ∩ 近似検索の上位 k 件| / k
-```
+![Recall@k は、厳密な上位 k 件と近似検索の上位 k 件の両方に入った件数を k で割ったもの。k = 5 の例では共通する4件で、Recall@5 = 4 / 5 = 0.8](/images/writings/the-art-of-finding-information/recall-at-k.svg)
+
+*図9：Recall@k の定義と例。順位の入れ替わりは数えない*
 
 これは情報検索の Recall とは別物だ。ANN の Recall@k は厳密な距離計算の結果にどれだけ近いかを測り、情報検索の Recall は本当に関連する資料をどれだけ取り出せたかを測る。インデックスが厳密な近傍を完璧に返しても、それが人にとって役立つとは限らない。Embedding の質と、インデックスの探索性能は、別の層の問題である。
 
@@ -134,7 +134,7 @@ Recall@k = |厳密な上位 k 件 ∩ 近似検索の上位 k 件| / k
 
 ![第一段階で検索要求から候補を絞り、第二段階で RUM、精度、データ、ワークロードをもとに、作らないことも含めて決める](/images/writings/the-art-of-finding-information/index-selection.svg)
 
-*図9：インデックス選択の2段階。この記事のための整理*
+*図10：インデックス選択の2段階。この記事のための整理*
 
 **第一段階では、検索要求から候補を絞る。** PostgreSQL なら、完全一致は B-tree か Hash、範囲や順序は B-tree か BRIN、前方一致は演算子クラスを指定した B-tree、全文検索や JSONB の包含は GIN、近傍検索は HNSW・IVFFlat・厳密な探索になる。範囲検索が要るのに Hash は選べない。必要な検索ができることが前提で、コストの比較はそのあとだ。なお、Skip List や ART は、RocksDB の MemTable のような DBMS 内部の部品だ。
 
@@ -154,7 +154,7 @@ MySQL の InnoDB では前提が違う。テーブル自体が主キーの B-tre
 
 ![12ページの貸出履歴で 3/6〜3/7 を探す。B-tree は行ごとのエントリから2ページだけを指し、BRIN は4ページごとの最小値と最大値から4ページを読んで再検査する。並びと値の相関がないと、すべてのページを読む](/images/writings/the-art-of-finding-information/btree-vs-brin.svg)
 
-*図10：B-tree と BRIN が持つ情報の違い。ページ数と範囲は説明用の値*
+*図11：B-tree と BRIN が持つ情報の違い。ページ数と範囲は説明用の値*
 
 B-tree は1行ごとに「キー → 行の位置」を持ち、条件に合う行を直接指せる。BRIN は、連続するページの範囲ごとに最小値と最大値のような要約しか持たない。範囲の大きさは `pages_per_range` で決まり（既定は128ページ）、小さくするほど要約は細かく、インデックスは大きくなる。
 
@@ -216,7 +216,7 @@ CREATE INDEX ON loans (due_date) WHERE returned_at IS NULL;  -- 未返却の貸�
 
 ![上から Information Need、Knowledge Representation、Retrieval Model、Access Method の4層と、似た本を探す例](/images/writings/the-art-of-finding-information/layers.svg)
 
-*図11：情報へのアクセスの4つの層。この記事のための整理で、標準的な分類ではない*
+*図12：情報へのアクセスの4つの層。この記事のための整理で、標準的な分類ではない*
 
 似た本がほしいという **Information Need** があり、本を Embedding で表し（**Knowledge Representation**）、コサイン類似度での k-NN を基準にし（**Retrieval Model**）、それを HNSW で実行する（**Access Method**）。インデックスは出発点ではなく、この順で決まる選択肢の最後にある。
 

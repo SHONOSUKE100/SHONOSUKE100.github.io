@@ -122,9 +122,9 @@ The last column of that table is what Athanassoulis and colleagues generalized i
 
 Approximate search adds a fourth axis, **Accuracy**, which is not part of the original paper; I'm adding it here. Ignoring ties, Recall@k can be written as:
 
-```text
-Recall@k = |exact top k ∩ approximate top k| / k
-```
+![Recall@k is the number of items in both the exact top k and the approximate top k, divided by k. With k = 5 the lists share four items, so Recall@5 = 4 / 5 = 0.8](/images/writings/the-art-of-finding-information/en/recall-at-k.svg)
+
+*Figure 9: Recall@k, defined and worked out. Differences in rank order don't count*
 
 This is not the recall of information retrieval. ANN recall measures how close you got to the exact distance ranking. IR recall measures how many of the truly relevant documents you found. An index can return the exact nearest neighbors and still give results that don't help a person. The quality of the embedding and the search performance of the index are problems at different layers.
 
@@ -134,7 +134,7 @@ Let me turn all this into a way of choosing an index. I think it works best in t
 
 ![Stage one narrows candidates by query type; stage two decides by RUM, accuracy, data, and workload, including the option of no index](/images/writings/the-art-of-finding-information/en/index-selection.svg)
 
-*Figure 9: Choosing an index in two stages. A framing for this article*
+*Figure 10: Choosing an index in two stages. A framing for this article*
 
 **Stage one narrows the candidates by what the query needs.** In PostgreSQL, exact match points to B-tree or hash; ranges and ordering to B-tree or BRIN; prefixes to a B-tree with the right operator class; full text and JSONB containment to GIN; nearest neighbors to HNSW, IVFFlat, or exact search. If you need ranges, hash is out, however cheap it looks. Skip lists and ART are internal components of engines, like RocksDB's memtable, rather than something you choose.
 
@@ -154,7 +154,7 @@ Consider a large table that keeps growing in time order, like loan history or ac
 
 ![Searching 12 pages of loan records for 3/6 to 3/7. The B-tree points from per-row entries to just two pages; BRIN uses a min and max per four pages, reads four pages, and rechecks them. Without correlation, every page is read](/images/writings/the-art-of-finding-information/en/btree-vs-brin.svg)
 
-*Figure 10: What B-tree and BRIN keep. Page counts and ranges are illustrative*
+*Figure 11: What B-tree and BRIN keep. Page counts and ranges are illustrative*
 
 A B-tree keeps a key and a row location for every row, so it points straight at matching rows. BRIN keeps only a summary, such as the minimum and maximum, for each range of consecutive pages. `pages_per_range` sets the size of that range (128 pages by default); smaller ranges give finer summaries and a bigger index.
 
@@ -216,7 +216,7 @@ Back to the library. The same collection needed different organization depending
 
 ![Four layers from top to bottom, information need, knowledge representation, retrieval model, and access method, with the example of finding similar books](/images/writings/the-art-of-finding-information/en/layers.svg)
 
-*Figure 11: Four layers of information access. A framing for this article, not a standard taxonomy*
+*Figure 12: Four layers of information access. A framing for this article, not a standard taxonomy*
 
 You have an **information need**, books like this one. You choose a **knowledge representation**, embeddings. You choose a **retrieval model**, k-NN by cosine similarity. Only then do you choose an **access method**, HNSW. The index isn't the starting point; it's the last choice in that chain.
 
