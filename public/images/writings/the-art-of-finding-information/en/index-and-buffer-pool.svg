@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 720" role="img" aria-labelledby="title desc">
+  <title id="title">How an index and the buffer pool relate</title>
+  <desc id="desc">A query walks the index to get page ID 42, the page holding the row it wants. The buffer pool holds both index pages and data pages, so walking the index also goes through the buffer pool. If page 42 is not in memory, it is read from storage.</desc>
+  <defs>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#26323D"/></marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#B45309"/></marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1D4E89"/></marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0F766E"/></marker>
+    <marker id="arrow-sub" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#52606D"/></marker>
+  </defs>
+  <style>
+    text { font-family: "Hiragino Sans", "Noto Sans CJK JP", "Noto Sans JP", "Helvetica Neue", Arial, sans-serif; fill: #26323D; }
+    .h { font-size: 34px; font-weight: 700; }
+    .b { font-size: 30px; font-weight: 700; }
+    .m { font-size: 28px; }
+    .s { font-size: 25px; fill: #52606D; }
+    .mono { font-family: Menlo, "SFMono-Regular", Consolas, monospace; font-size: 25px; }
+    .monob { font-family: Menlo, "SFMono-Regular", Consolas, monospace; font-size: 27px; font-weight: 700; }
+    .halo { paint-order: stroke; stroke: #F4F6F8; stroke-width: 9px; stroke-linejoin: round; }
+    .haloW { paint-order: stroke; stroke: #FFFFFF; stroke-width: 9px; stroke-linejoin: round; }
+  </style>
+  <rect width="1080" height="720" fill="#F4F6F8"/>
+  <rect x="40.0" y="60.0" width="180.0" height="100.0" rx="12" fill="#FFFFFF" stroke="#26323D" stroke-width="2.5"/>
+  <text x="130.0" y="120.0" class="b" text-anchor="middle">Query</text>
+  <line x1="220.0" y1="110.0" x2="296.0" y2="110.0" stroke="#26323D" stroke-width="3" stroke-linecap="butt" marker-end="url(#arrow-ink)"/>
+  <rect x="300.0" y="60.0" width="320.0" height="100.0" rx="12" fill="#E6F2F1" stroke="#0F766E" stroke-width="2.5"/>
+  <text x="460.0" y="102.0" class="b" text-anchor="middle">Index</text>
+  <text x="460.0" y="138.0" class="s" text-anchor="middle">which pages to read</text>
+  <line x1="620.0" y1="110.0" x2="696.0" y2="110.0" stroke="#26323D" stroke-width="3" stroke-linecap="butt" marker-end="url(#arrow-ink)"/>
+  <rect x="700.0" y="60.0" width="340.0" height="100.0" rx="12" fill="#E3ECF6" stroke="#1D4E89" stroke-width="2.5" stroke-dasharray="10 6"/>
+  <text x="870.0" y="102.0" class="b" text-anchor="middle">Page ID 42</text>
+  <text x="870.0" y="138.0" class="s" text-anchor="middle">page holding the row</text>
+  <rect x="40.0" y="280.0" width="1000.0" height="200.0" rx="16" fill="#FFFFFF" stroke="#26323D" stroke-width="2.5"/>
+  <text x="70.0" y="334.0" class="b" text-anchor="start">Buffer Pool</text>
+  <text x="70.0" y="372.0" class="s" text-anchor="start">pages in memory</text>
+  <rect x="330.0" y="330.0" width="100.0" height="100.0" rx="8" fill="#E6F2F1" stroke="#0F766E" stroke-width="2.5"/>
+  <text x="380.0" y="370.0" class="s" text-anchor="middle">Index</text>
+  <text x="380.0" y="408.0" class="mono" text-anchor="middle">p.3</text>
+  <rect x="446.0" y="330.0" width="100.0" height="100.0" rx="8" fill="#E6F2F1" stroke="#0F766E" stroke-width="2.5"/>
+  <text x="496.0" y="370.0" class="s" text-anchor="middle">Index</text>
+  <text x="496.0" y="408.0" class="mono" text-anchor="middle">p.8</text>
+  <rect x="562.0" y="330.0" width="100.0" height="100.0" rx="8" fill="#E3ECF6" stroke="#1D4E89" stroke-width="2.5" stroke-dasharray="10 6"/>
+  <text x="612.0" y="370.0" class="s" text-anchor="middle">Data</text>
+  <text x="612.0" y="408.0" class="mono" text-anchor="middle">p.42</text>
+  <rect x="556.0" y="324.0" width="112.0" height="112.0" rx="10" fill="none" stroke="#B45309" stroke-width="4"/>
+  <rect x="678.0" y="330.0" width="100.0" height="100.0" rx="8" fill="#E3ECF6" stroke="#1D4E89" stroke-width="2.5" stroke-dasharray="10 6"/>
+  <text x="728.0" y="370.0" class="s" text-anchor="middle">Data</text>
+  <text x="728.0" y="408.0" class="mono" text-anchor="middle">p.17</text>
+  <rect x="794.0" y="330.0" width="100.0" height="100.0" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2.5"/>
+  <text x="844.0" y="370.0" class="s" text-anchor="middle">free</text>
+  <rect x="910.0" y="330.0" width="100.0" height="100.0" rx="8" fill="#E3ECF6" stroke="#1D4E89" stroke-width="2.5" stroke-dasharray="10 6"/>
+  <text x="960.0" y="370.0" class="s" text-anchor="middle">Data</text>
+  <text x="960.0" y="408.0" class="mono" text-anchor="middle">p.5</text>
+  <line x1="460.0" y1="160.0" x2="460.0" y2="276.0" stroke="#0F766E" stroke-width="3" stroke-linecap="butt" stroke-dasharray="9 7" marker-end="url(#arrow-teal)"/>
+  <text x="440.0" y="208.0" class="s" text-anchor="end">Index pages are read</text>
+  <text x="440.0" y="242.0" class="s" text-anchor="end">through the buffer pool too</text>
+  <line x1="870.0" y1="160.0" x2="870.0" y2="276.0" stroke="#26323D" stroke-width="3" stroke-linecap="butt" marker-end="url(#arrow-ink)"/>
+  <text x="850.0" y="208.0" class="s" text-anchor="end">Is page 42</text>
+  <text x="850.0" y="242.0" class="s" text-anchor="end">in memory?</text>
+  <line x1="540.0" y1="480.0" x2="540.0" y2="576.0" stroke="#B45309" stroke-width="3" stroke-linecap="butt" stroke-dasharray="9 7" marker-end="url(#arrow-amber)"/>
+  <text x="560.0" y="536.0" class="s" text-anchor="start">read only on a miss</text>
+  <rect x="330.0" y="580.0" width="420.0" height="100.0" rx="14" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+  <text x="540.0" y="624.0" class="b" text-anchor="middle">Storage</text>
+  <text x="540.0" y="660.0" class="s" text-anchor="middle">SSD / HDD</text>
+</svg>

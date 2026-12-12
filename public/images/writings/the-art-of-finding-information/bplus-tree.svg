@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 690" role="img" aria-labelledby="title desc">
+  <title id="title">B+Tree：区切りキーで範囲を狭め、葉を順にたどる</title>
+  <desc id="desc">根に区切りキー 31、内部ノードに 12 と 20、40 と 52 があり、6つの葉にキーが昇順に並ぶ。key = 20 の探索は、根で 31 より小さいので左、内部ノードで 20 以上なので3番目の子に進み、葉に着く。範囲検索 20 ≤ key &lt; 40 は、そこから葉のリンクを右へたどり、40 で止まる。</desc>
+  <defs>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#26323D"/></marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#B45309"/></marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1D4E89"/></marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0F766E"/></marker>
+    <marker id="arrow-sub" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#52606D"/></marker>
+  </defs>
+  <style>
+    text { font-family: "Hiragino Sans", "Noto Sans CJK JP", "Noto Sans JP", "Helvetica Neue", Arial, sans-serif; fill: #26323D; }
+    .h { font-size: 34px; font-weight: 700; }
+    .b { font-size: 30px; font-weight: 700; }
+    .m { font-size: 28px; }
+    .s { font-size: 25px; fill: #52606D; }
+    .mono { font-family: Menlo, "SFMono-Regular", Consolas, monospace; font-size: 25px; }
+    .monob { font-family: Menlo, "SFMono-Regular", Consolas, monospace; font-size: 27px; font-weight: 700; }
+    .halo { paint-order: stroke; stroke: #F4F6F8; stroke-width: 9px; stroke-linejoin: round; }
+    .haloW { paint-order: stroke; stroke: #FFFFFF; stroke-width: 9px; stroke-linejoin: round; }
+  </style>
+  <rect width="1080" height="690" fill="#F4F6F8"/>
+  <rect x="460.0" y="110.0" width="80.0" height="56.0" rx="0" fill="#FFFFFF" stroke="#26323D" stroke-width="2"/>
+  <text x="500.0" y="147.0" class="mono" text-anchor="middle">31</text>
+  <rect x="540.0" y="110.0" width="80.0" height="56.0" rx="0" fill="#FFFFFF" stroke="#26323D" stroke-width="2"/>
+  <line x1="460.0" y1="166.0" x2="276.0" y2="290.0" stroke="#52606D" stroke-width="2" stroke-linecap="butt"/>
+  <line x1="540.0" y1="166.0" x2="804.0" y2="290.0" stroke="#52606D" stroke-width="2" stroke-linecap="butt"/>
+  <rect x="196.0" y="290.0" width="80.0" height="56.0" rx="0" fill="#E3ECF6" stroke="#1D4E89" stroke-width="2"/>
+  <text x="236.0" y="327.0" class="mono" text-anchor="middle">12</text>
+  <rect x="276.0" y="290.0" width="80.0" height="56.0" rx="0" fill="#E3ECF6" stroke="#1D4E89" stroke-width="2"/>
+  <text x="316.0" y="327.0" class="mono" text-anchor="middle">20</text>
+  <line x1="196.0" y1="346.0" x2="100.0" y2="470.0" stroke="#52606D" stroke-width="2" stroke-linecap="butt"/>
+  <line x1="276.0" y1="346.0" x2="276.0" y2="470.0" stroke="#52606D" stroke-width="2" stroke-linecap="butt"/>
+  <line x1="356.0" y1="346.0" x2="452.0" y2="470.0" stroke="#52606D" stroke-width="2" stroke-linecap="butt"/>
+  <rect x="724.0" y="290.0" width="80.0" height="56.0" rx="0" fill="#E3ECF6" stroke="#1D4E89" stroke-width="2"/>
+  <text x="764.0" y="327.0" class="mono" text-anchor="middle">40</text>
+  <rect x="804.0" y="290.0" width="80.0" height="56.0" rx="0" fill="#E3ECF6" stroke="#1D4E89" stroke-width="2"/>
+  <text x="844.0" y="327.0" class="mono" text-anchor="middle">52</text>
+  <line x1="724.0" y1="346.0" x2="628.0" y2="470.0" stroke="#52606D" stroke-width="2" stroke-linecap="butt"/>
+  <line x1="804.0" y1="346.0" x2="804.0" y2="470.0" stroke="#52606D" stroke-width="2" stroke-linecap="butt"/>
+  <line x1="884.0" y1="346.0" x2="980.0" y2="470.0" stroke="#52606D" stroke-width="2" stroke-linecap="butt"/>
+  <rect x="25.0" y="470.0" width="50.0" height="56.0" rx="0" fill="#FFFFFF" stroke="#26323D" stroke-width="2"/>
+  <text x="50.0" y="507.0" class="mono" text-anchor="middle">3</text>
+  <rect x="75.0" y="470.0" width="50.0" height="56.0" rx="0" fill="#FFFFFF" stroke="#26323D" stroke-width="2"/>
+  <text x="100.0" y="507.0" class="mono" text-anchor="middle">5</text>
+  <rect x="125.0" y="470.0" width="50.0" height="56.0" rx="0" fill="#FFFFFF" stroke="#26323D" stroke-width="2"/>
+  <text x="150.0" y="507.0" class="mono" text-anchor="middle">8</text>
+  <rect x="201.0" y="470.0" width="50.0" height="56.0" rx="0" fill="#FFFFFF" stroke="#26323D" stroke-width="2"/>
+  <text x="226.0" y="507.0" class="mono" text-anchor="middle">12</text>
+  <rect x="251.0" y="470.0" width="50.0" height="56.0" rx="0" fill="#FFFFFF" stroke="#26323D" stroke-width="2"/>
+  <text x="276.0" y="507.0" class="mono" text-anchor="middle">15</text>
+  <rect x="301.0" y="470.0" width="50.0" height="56.0" rx="0" fill="#FFFFFF" stroke="#26323D" stroke-width="2"/>
+  <rect x="377.0" y="470.0" width="50.0" height="56.0" rx="0" fill="#FFFFFF" stroke="#26323D" stroke-width="2"/>
+  <text x="402.0" y="507.0" class="mono" text-anchor="middle">20</text>
+  <rect x="427.0" y="470.0" width="50.0" height="56.0" rx="0" fill="#FFFFFF" stroke="#26323D" stroke-width="2"/>
+  <text x="452.0" y="507.0" class="mono" text-anchor="middle">24</text>
+  <rect x="477.0" y="470.0" width="50.0" height="56.0" rx="0" fill="#FFFFFF" stroke="#26323D" stroke-width="2"/>
+  <rect x="553.0" y="470.0" width="50.0" height="56.0" rx="0" fill="#FFFFFF" stroke="#26323D" stroke-width="2"/>
+  <text x="578.0" y="507.0" class="mono" text-anchor="middle">31</text>
+  <rect x="603.0" y="470.0" width="50.0" height="56.0" rx="0" fill="#FFFFFF" stroke="#26323D" stroke-width="2"/>
+  <text x="628.0" y="507.0" class="mono" text-anchor="middle">36</text>
+  <rect x="653.0" y="470.0" width="50.0" height="56.0" rx="0" fill="#FFFFFF" stroke="#26323D" stroke-width="2"/>
+  <text x="678.0" y="507.0" class="mono" text-anchor="middle">38</text>
+  <rect x="729.0" y="470.0" width="50.0" height="56.0" rx="0" fill="#FFFFFF" stroke="#26323D" stroke-width="2"/>
+  <text x="754.0" y="507.0" class="mono" text-anchor="middle">40</text>
+  <rect x="779.0" y="470.0" width="50.0" height="56.0" rx="0" fill="#FFFFFF" stroke="#26323D" stroke-width="2"/>
+  <text x="804.0" y="507.0" class="mono" text-anchor="middle">45</text>
+  <rect x="829.0" y="470.0" width="50.0" height="56.0" rx="0" fill="#FFFFFF" stroke="#26323D" stroke-width="2"/>
+  <rect x="905.0" y="470.0" width="50.0" height="56.0" rx="0" fill="#FFFFFF" stroke="#26323D" stroke-width="2"/>
+  <text x="930.0" y="507.0" class="mono" text-anchor="middle">52</text>
+  <rect x="955.0" y="470.0" width="50.0" height="56.0" rx="0" fill="#FFFFFF" stroke="#26323D" stroke-width="2"/>
+  <text x="980.0" y="507.0" class="mono" text-anchor="middle">60</text>
+  <rect x="1005.0" y="470.0" width="50.0" height="56.0" rx="0" fill="#FFFFFF" stroke="#26323D" stroke-width="2"/>
+  <line x1="177.0" y1="498.0" x2="199.0" y2="498.0" stroke="#52606D" stroke-width="2" stroke-linecap="butt" marker-end="url(#arrow-sub)" marker-start="url(#arrow-sub)"/>
+  <line x1="353.0" y1="498.0" x2="375.0" y2="498.0" stroke="#52606D" stroke-width="2" stroke-linecap="butt" marker-end="url(#arrow-sub)" marker-start="url(#arrow-sub)"/>
+  <line x1="529.0" y1="498.0" x2="551.0" y2="498.0" stroke="#52606D" stroke-width="2" stroke-linecap="butt" marker-end="url(#arrow-sub)" marker-start="url(#arrow-sub)"/>
+  <line x1="705.0" y1="498.0" x2="727.0" y2="498.0" stroke="#52606D" stroke-width="2" stroke-linecap="butt" marker-end="url(#arrow-sub)" marker-start="url(#arrow-sub)"/>
+  <line x1="881.0" y1="498.0" x2="903.0" y2="498.0" stroke="#52606D" stroke-width="2" stroke-linecap="butt" marker-end="url(#arrow-sub)" marker-start="url(#arrow-sub)"/>
+  <line x1="460.0" y1="166.0" x2="276.0" y2="290.0" stroke="#B45309" stroke-width="6" stroke-linecap="round"/>
+  <line x1="356.0" y1="346.0" x2="452.0" y2="470.0" stroke="#B45309" stroke-width="6" stroke-linecap="round"/>
+  <rect x="377.0" y="470.0" width="50.0" height="56.0" rx="0" fill="none" stroke="#B45309" stroke-width="5"/>
+  <path d="M402 530 L402 556 L754 556 L754 532" fill="none" stroke="#1D4E89" stroke-width="4" stroke-linejoin="round" stroke-dasharray="12 8" marker-end="url(#arrow-blue)"/>
+  <text x="578.0" y="596.0" class="s" text-anchor="middle" style="fill:#1D4E89">20 ≤ key &lt; 40：葉のリンクを右へたどる</text>
+  <text x="25.0" y="146.0" class="b" text-anchor="start">Root</text>
+  <text x="25.0" y="326.0" class="b" text-anchor="start">Internal</text>
+  <text x="25.0" y="456.0" class="b" text-anchor="start">Leaf</text>
+  <text x="898.0" y="326.0" class="s" text-anchor="start">← 区切りキー</text>
+  <line x1="700.0" y1="52.0" x2="760.0" y2="52.0" stroke="#B45309" stroke-width="6" stroke-linecap="round"/>
+  <text x="775.0" y="61.0" class="s" text-anchor="start">key = 20 を探す</text>
+  <line x1="700.0" y1="96.0" x2="760.0" y2="96.0" stroke="#1D4E89" stroke-width="4" stroke-linecap="butt" stroke-dasharray="12 8"/>
+  <text x="775.0" y="105.0" class="s" text-anchor="start">範囲検索</text>
+  <text x="25.0" y="660.0" class="s" text-anchor="start">図では1ノード最大3キー。実際は1ノードが1ページで、子は数百になる</text>
+</svg>

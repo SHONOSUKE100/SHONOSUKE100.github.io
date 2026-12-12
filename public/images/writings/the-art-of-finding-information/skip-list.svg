@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 480" role="img" aria-labelledby="title desc">
+  <title id="title">Skip List：上の層で飛ばし、下の層で絞る</title>
+  <desc id="desc">最下層 L0 には 3 から 36 までの全キーが並び、L1 には 8・20・31、L2 には 20 だけがある。24 を探すときは、L2 で 20 まで進み、次が ∞ なので L1 へ、次の 31 は 24 より大きいので L0 へ下り、隣の 24 に着く。</desc>
+  <defs>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#26323D"/></marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#B45309"/></marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1D4E89"/></marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0F766E"/></marker>
+    <marker id="arrow-sub" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#52606D"/></marker>
+  </defs>
+  <style>
+    text { font-family: "Hiragino Sans", "Noto Sans CJK JP", "Noto Sans JP", "Helvetica Neue", Arial, sans-serif; fill: #26323D; }
+    .h { font-size: 34px; font-weight: 700; }
+    .b { font-size: 30px; font-weight: 700; }
+    .m { font-size: 28px; }
+    .s { font-size: 25px; fill: #52606D; }
+    .mono { font-family: Menlo, "SFMono-Regular", Consolas, monospace; font-size: 25px; }
+    .monob { font-family: Menlo, "SFMono-Regular", Consolas, monospace; font-size: 27px; font-weight: 700; }
+    .halo { paint-order: stroke; stroke: #F4F6F8; stroke-width: 9px; stroke-linejoin: round; }
+    .haloW { paint-order: stroke; stroke: #FFFFFF; stroke-width: 9px; stroke-linejoin: round; }
+  </style>
+  <rect width="1080" height="480" fill="#F4F6F8"/>
+  <rect x="40.0" y="80.0" width="80.0" height="56.0" rx="6" fill="#26323D" stroke="#26323D" stroke-width="2.5"/>
+  <text x="80.0" y="117.0" class="mono" text-anchor="middle" style="fill:#FFFFFF">L2</text>
+  <rect x="980.0" y="80.0" width="80.0" height="56.0" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+  <text x="1020.0" y="118.0" class="b" text-anchor="middle" style="fill:#52606D">∞</text>
+  <line x1="120.0" y1="108.0" x2="511.0" y2="108.0" stroke="#26323D" stroke-width="2" stroke-linecap="butt" marker-end="url(#arrow-ink)"/>
+  <line x1="595.0" y1="108.0" x2="976.0" y2="108.0" stroke="#26323D" stroke-width="2" stroke-linecap="butt" marker-end="url(#arrow-ink)"/>
+  <rect x="40.0" y="180.0" width="80.0" height="56.0" rx="6" fill="#26323D" stroke="#26323D" stroke-width="2.5"/>
+  <text x="80.0" y="217.0" class="mono" text-anchor="middle" style="fill:#FFFFFF">L1</text>
+  <rect x="980.0" y="180.0" width="80.0" height="56.0" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+  <text x="1020.0" y="218.0" class="b" text-anchor="middle" style="fill:#52606D">∞</text>
+  <line x1="120.0" y1="208.0" x2="281.0" y2="208.0" stroke="#26323D" stroke-width="2" stroke-linecap="butt" marker-end="url(#arrow-ink)"/>
+  <line x1="365.0" y1="208.0" x2="511.0" y2="208.0" stroke="#26323D" stroke-width="2" stroke-linecap="butt" marker-end="url(#arrow-ink)"/>
+  <line x1="595.0" y1="208.0" x2="741.0" y2="208.0" stroke="#26323D" stroke-width="2" stroke-linecap="butt" marker-end="url(#arrow-ink)"/>
+  <line x1="825.0" y1="208.0" x2="976.0" y2="208.0" stroke="#26323D" stroke-width="2" stroke-linecap="butt" marker-end="url(#arrow-ink)"/>
+  <rect x="40.0" y="280.0" width="80.0" height="56.0" rx="6" fill="#26323D" stroke="#26323D" stroke-width="2.5"/>
+  <text x="80.0" y="317.0" class="mono" text-anchor="middle" style="fill:#FFFFFF">L0</text>
+  <rect x="980.0" y="280.0" width="80.0" height="56.0" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+  <text x="1020.0" y="318.0" class="b" text-anchor="middle" style="fill:#52606D">∞</text>
+  <line x1="120.0" y1="308.0" x2="166.0" y2="308.0" stroke="#26323D" stroke-width="2" stroke-linecap="butt" marker-end="url(#arrow-ink)"/>
+  <line x1="250.0" y1="308.0" x2="281.0" y2="308.0" stroke="#26323D" stroke-width="2" stroke-linecap="butt" marker-end="url(#arrow-ink)"/>
+  <line x1="365.0" y1="308.0" x2="396.0" y2="308.0" stroke="#26323D" stroke-width="2" stroke-linecap="butt" marker-end="url(#arrow-ink)"/>
+  <line x1="480.0" y1="308.0" x2="511.0" y2="308.0" stroke="#26323D" stroke-width="2" stroke-linecap="butt" marker-end="url(#arrow-ink)"/>
+  <line x1="595.0" y1="308.0" x2="626.0" y2="308.0" stroke="#26323D" stroke-width="2" stroke-linecap="butt" marker-end="url(#arrow-ink)"/>
+  <line x1="710.0" y1="308.0" x2="741.0" y2="308.0" stroke="#26323D" stroke-width="2" stroke-linecap="butt" marker-end="url(#arrow-ink)"/>
+  <line x1="825.0" y1="308.0" x2="856.0" y2="308.0" stroke="#26323D" stroke-width="2" stroke-linecap="butt" marker-end="url(#arrow-ink)"/>
+  <line x1="940.0" y1="308.0" x2="976.0" y2="308.0" stroke="#26323D" stroke-width="2" stroke-linecap="butt" marker-end="url(#arrow-ink)"/>
+  <rect x="170.0" y="280.0" width="80.0" height="56.0" rx="6" fill="#FFFFFF" stroke="#26323D" stroke-width="2"/>
+  <text x="210.0" y="317.0" class="mono" text-anchor="middle">3</text>
+  <rect x="285.0" y="280.0" width="80.0" height="56.0" rx="6" fill="#FFFFFF" stroke="#26323D" stroke-width="2"/>
+  <text x="325.0" y="317.0" class="mono" text-anchor="middle">8</text>
+  <rect x="285.0" y="180.0" width="80.0" height="56.0" rx="6" fill="#FFFFFF" stroke="#26323D" stroke-width="2"/>
+  <text x="325.0" y="217.0" class="mono" text-anchor="middle">8</text>
+  <line x1="325.0" y1="236.0" x2="325.0" y2="280.0" stroke="#94A3B8" stroke-width="2" stroke-linecap="butt"/>
+  <rect x="400.0" y="280.0" width="80.0" height="56.0" rx="6" fill="#FFFFFF" stroke="#26323D" stroke-width="2"/>
+  <text x="440.0" y="317.0" class="mono" text-anchor="middle">12</text>
+  <rect x="515.0" y="280.0" width="80.0" height="56.0" rx="6" fill="#FFFFFF" stroke="#26323D" stroke-width="2"/>
+  <text x="555.0" y="317.0" class="mono" text-anchor="middle">20</text>
+  <rect x="515.0" y="180.0" width="80.0" height="56.0" rx="6" fill="#FFFFFF" stroke="#26323D" stroke-width="2"/>
+  <text x="555.0" y="217.0" class="mono" text-anchor="middle">20</text>
+  <rect x="515.0" y="80.0" width="80.0" height="56.0" rx="6" fill="#FFFFFF" stroke="#26323D" stroke-width="2"/>
+  <text x="555.0" y="117.0" class="mono" text-anchor="middle">20</text>
+  <line x1="555.0" y1="236.0" x2="555.0" y2="280.0" stroke="#94A3B8" stroke-width="2" stroke-linecap="butt"/>
+  <line x1="555.0" y1="136.0" x2="555.0" y2="180.0" stroke="#94A3B8" stroke-width="2" stroke-linecap="butt"/>
+  <rect x="630.0" y="280.0" width="80.0" height="56.0" rx="6" fill="#FEF3C7" stroke="#26323D" stroke-width="2"/>
+  <text x="670.0" y="317.0" class="mono" text-anchor="middle">24</text>
+  <rect x="745.0" y="280.0" width="80.0" height="56.0" rx="6" fill="#FFFFFF" stroke="#26323D" stroke-width="2"/>
+  <text x="785.0" y="317.0" class="mono" text-anchor="middle">31</text>
+  <rect x="745.0" y="180.0" width="80.0" height="56.0" rx="6" fill="#FFFFFF" stroke="#26323D" stroke-width="2"/>
+  <text x="785.0" y="217.0" class="mono" text-anchor="middle">31</text>
+  <line x1="785.0" y1="236.0" x2="785.0" y2="280.0" stroke="#94A3B8" stroke-width="2" stroke-linecap="butt"/>
+  <rect x="860.0" y="280.0" width="80.0" height="56.0" rx="6" fill="#FFFFFF" stroke="#26323D" stroke-width="2"/>
+  <text x="900.0" y="317.0" class="mono" text-anchor="middle">36</text>
+  <line x1="120.0" y1="108.0" x2="509.0" y2="108.0" stroke="#B45309" stroke-width="5" stroke-linecap="butt" marker-end="url(#arrow-amber)"/>
+  <line x1="555.0" y1="136.0" x2="555.0" y2="174.0" stroke="#B45309" stroke-width="5" stroke-linecap="butt" marker-end="url(#arrow-amber)"/>
+  <line x1="555.0" y1="236.0" x2="555.0" y2="274.0" stroke="#B45309" stroke-width="5" stroke-linecap="butt" marker-end="url(#arrow-amber)"/>
+  <line x1="595.0" y1="308.0" x2="624.0" y2="308.0" stroke="#B45309" stroke-width="5" stroke-linecap="butt" marker-end="url(#arrow-amber)"/>
+  <rect x="630.0" y="280.0" width="80.0" height="56.0" rx="6" fill="none" stroke="#B45309" stroke-width="4"/>
+  <text x="40.0" y="400.0" class="s" text-anchor="start">key = 24 を探す：上の層で大きく進み、行き過ぎる手前で下の層へ下りる</text>
+  <text x="40.0" y="440.0" class="s" text-anchor="start">各キーがどの層まで載るかは、挿入時にランダムに決まる</text>
+</svg>
