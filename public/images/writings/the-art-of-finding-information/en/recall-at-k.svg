@@ -13,6 +13,8 @@
     .h { font-size: 34px; font-weight: 700; }
     .b { font-size: 30px; font-weight: 700; }
     .m { font-size: 28px; }
+    .c { font-size: 26px; }
+    .bm { font-size: 28px; font-weight: 700; }
     .s { font-size: 25px; fill: #52606D; }
     .mono { font-family: Menlo, "SFMono-Regular", Consolas, monospace; font-size: 25px; }
     .monob { font-family: Menlo, "SFMono-Regular", Consolas, monospace; font-size: 27px; font-weight: 700; }

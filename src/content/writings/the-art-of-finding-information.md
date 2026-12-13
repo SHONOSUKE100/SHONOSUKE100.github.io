@@ -74,7 +74,7 @@ Suggesting titles from their first few letters uses the structure inside the key
 
 *Figure 6: A trie and a radix tree. Common prefixes are shared, and non-branching paths are merged*
 
-The cost of a lookup depends on the key length k, not on how many keys there are: O(k). Memory use depends on the key distribution and how nodes are represented; the Adaptive Radix Tree (ART) switches node layouts by the number of children (Leis et al., 2013). B+Trees can handle prefixes too. PostgreSQL can use a B-tree for `LIKE 'data%'`, but outside the C locale you need an operator class such as `text_pattern_ops`.
+The cost of a lookup depends on the key length k, not on how many keys there are: O(k). Memory use depends on the key distribution and how nodes are represented; the Adaptive Radix Tree (ART) switches node layouts by the number of children (Leis et al., 2013). B+Trees can handle prefixes too, because keys starting with "data" form one contiguous range in sorted order.
 
 ### Membership: Inverted Index
 
@@ -116,120 +116,162 @@ Exact nearest-neighbor search computes the distance to every vector. It's correc
 
 The same lectures also cover filters such as Bloom filters. They cheaply answer "definitely not here" to rule out candidates, which is a different job from telling you where the data is.
 
+
 ## The Cost of Searching
 
-The last column of that table is what Athanassoulis and colleagues generalized in "Designing Access Methods: The RUM Conjecture" (2016). They describe an access method's overheads along three axes: **Read** (extra data read to get what you need), **Update** (data physically rewritten per logical update), and **Memory** (auxiliary data stored on top of the base data). Their conjecture is that bounding two of these sets a lower bound on the third. As the name says, it's a conjecture, not a proven law. I find it most useful as a frame for thinking about design trade-offs.
+Every method in that table had a "main cost." Why can't we make search fast for free? Let's go back to the library.
 
-Approximate search adds a fourth axis, **Accuracy**, which is not part of the original paper; I'm adding it here. Ignoring ties, Recall@k can be written as:
+A library with no catalog has to check every shelf each time someone looks for a book. In return, a new book just goes on a shelf, and there's no catalog to store. At the other extreme, a card for every book lets you pull a card and go straight to the one you want. But each new book means writing a card and filing it in the right place, and you need room for as many cards as there are books.
+
+There's a middle way, too. Label each shelf with just a range, say "books from 2019 to 2021." A search then has to look through every shelf whose range overlaps the request, end to end. But a new book at most widens a range a little, and you only write one label per shelf.
+
+![A table comparing three approaches, no catalog, a card per book, and a range label per shelf, by how much a search checks, the work per new book, and the space the catalog takes](/images/writings/the-art-of-finding-information/en/library-tradeoff.svg)
+
+*Figure 9: Three ways to run a library, and what each costs. Bar lengths are rough comparisons*
+
+Databases face the same choice. The three approaches correspond to a full scan, a per-row index such as a B+Tree, and a summary per range of pages, usually called a zone map. Let's give the three costs names.
+
+- **Read**: how much you read beyond the data you actually want
+- **Update**: how much you rewrite to keep things organized when one item changes
+- **Memory**: how much organizing information you keep on top of the data itself
+
+In Figure 9, every approach pays somewhere. Athanassoulis and colleagues generalized this in "Designing Access Methods: The RUM Conjecture" (2016). Their conjecture is that bounding two of the three sets a lower bound on the third. As the name says, it's a conjecture, not a proven law, but it's a useful frame for thinking about design trade-offs.
+
+The methods from the previous section read naturally in these terms. Hash gives up order to make exact-match reads small. A B+Tree pays Update, in splits and merges, to keep its order. An inverted index rewrites many posting lists whenever one document changes. HNSW spends Memory on the edges of its graph.
+
+### A Fourth Axis: Accuracy
+
+Searching for similar things adds one more axis. To find books like the one in your hand, you could look only at the shelf for its subject class. That's fast, but it misses books with close content that were classified elsewhere, just as IVF missed the point in a neighboring cell in Figure 8. Approximate nearest-neighbor search accepts a few misses like these in exchange for less Read.
+
+So I'll treat how little you miss as a fourth axis, **Accuracy**. It isn't part of the original paper; I'm adding it here. A common measure is Recall@k, which, ignoring ties, can be written as:
 
 ![Recall@k is the number of items in both the exact top k and the approximate top k, divided by k. With k = 5 the lists share four items, so Recall@5 = 4 / 5 = 0.8](/images/writings/the-art-of-finding-information/en/recall-at-k.svg)
 
-*Figure 9: Recall@k, defined and worked out. Differences in rank order don't count*
+*Figure 10: Recall@k, defined and worked out. Differences in rank order don't count*
 
 This is not the recall of information retrieval. ANN recall measures how close you got to the exact distance ranking. IR recall measures how many of the truly relevant documents you found. An index can return the exact nearest neighbors and still give results that don't help a person. The quality of the embedding and the search performance of the index are problems at different layers.
 
-## Indexes in Practice
+## Choosing an Index
 
 Let me turn all this into a way of choosing an index. I think it works best in two stages.
 
 ![Stage one narrows candidates by query type; stage two decides by RUM, accuracy, data, and workload, including the option of no index](/images/writings/the-art-of-finding-information/en/index-selection.svg)
 
-*Figure 10: Choosing an index in two stages. A framing for this article*
+*Figure 11: Choosing an index in two stages. A framing for this article*
 
-**Stage one narrows the candidates by what the query needs.** In PostgreSQL, exact match points to B-tree or hash; ranges and ordering to B-tree or BRIN; prefixes to a B-tree with the right operator class; full text and JSONB containment to GIN; nearest neighbors to HNSW, IVFFlat, or exact search. If you need ranges, hash is out, however cheap it looks. Skip lists and ART are internal components of engines, like RocksDB's memtable, rather than something you choose.
+**Stage one narrows the candidates by what the query needs.** Exact match points to hash or a B+Tree; ranges and ordering to a B+Tree or a range summary; prefixes to a B+Tree or a radix tree; keywords and containment to an inverted index; similarity to HNSW, IVF, or exact search. If you need ranges, hash is out, however cheap it looks. A method has to answer the query before its costs are worth comparing.
 
-**Stage two compares what's left on Read, Update, Memory, and, for approximate search, Accuracy.** How much each axis matters depends on the data (size, distribution, physical order) and the workload (how often you read and write, and how selective the queries are). RUM gives you the axes; the workload gives you the answer. Here are four comparisons.
+**Stage two compares what's left on Read, Update, Memory, and, for approximate search, Accuracy.** How much each axis matters depends on the data (size, distribution, physical order) and the workload (how often you read and write, and how selective the queries are, meaning what fraction of rows match). RUM gives you the axes; the workload gives you the answer. Here are four common situations.
 
-### Case A: B-tree or Hash
+### Case A: Hash for Exact Matches Only?
 
-For an exact match on an ISBN or member ID, PostgreSQL's first choice is a B-tree. It also handles ranges and sorting, and it's the only type that can enforce uniqueness. Hash becomes worth comparing when you know you'll only ever need equality. A hash index stores only a 4-byte hash value instead of the key, so the documentation notes it can be much smaller than a B-tree for long keys like URLs or UUIDs. On the other hand, it covers a single column and can't check uniqueness.
+Consider looking up one member by ID. Hash's average O(1) looks better than a B+Tree's O(log n), but in practice the gap is smaller than the complexity suggests. A B+Tree reaches a leaf in a few levels, and the nodes near the root are used so often that they tend to stay in memory. The real difference comes from index size, how much of it fits in memory, and the cost of handling collisions, and you only know it by measuring on your own data.
 
-Expected O(1) alone doesn't make hash faster. A B-tree's upper pages tend to stay in the buffer pool, and a lookup reaches a leaf in a few pages. The real difference comes from index size, how much of it fits in memory, and the cost of collisions and bucket splits, and you only know it by measuring on your own data.
+A B+Tree also handles ranges and sorting, so it copes when requirements grow. Hash is worth comparing when you know you'll only ever need equality. An implementation that stores a fixed-size hash value instead of the key can keep the index small for long keys like URLs or UUIDs.
 
-InnoDB starts from a different place. Each table is a B-tree on the primary key, the clustered index, and secondary indexes carry the primary key. In the `USING` clause of an ordinary index, HASH is available to engines like MEMORY, while InnoDB supports BTREE (FULLTEXT and SPATIAL are created as separate kinds of index). The adaptive hash index is something InnoDB builds internally on its own, and it is off by default in 8.4.
+**Rule of thumb:** start with a B+Tree. Compare hash when you're sure you only need equality, the keys are long, and memory is tight.
 
-### Case B: B-tree or BRIN
+### Case B: A Per-Row Index or a Range Summary?
 
 Consider a large table that keeps growing in time order, like loan history or access logs, queried by date range.
 
-![Searching 12 pages of loan records for 3/6 to 3/7. The B-tree points from per-row entries to just two pages; BRIN uses a min and max per four pages, reads four pages, and rechecks them. Without correlation, every page is read](/images/writings/the-art-of-finding-information/en/btree-vs-brin.svg)
+![Searching 12 pages of loan records for 3/6 to 3/7. A per-row index points to just two pages; a range summary uses a min and max per four pages, reads four pages, and rechecks them. Without correlation, every page is read](/images/writings/the-art-of-finding-information/en/row-index-vs-summary.svg)
 
-*Figure 11: What B-tree and BRIN keep. Page counts and ranges are illustrative*
+*Figure 12: What a per-row index and a range summary keep. Page counts and ranges are illustrative*
 
-A B-tree keeps a key and a row location for every row, so it points straight at matching rows. BRIN keeps only a summary, such as the minimum and maximum, for each range of consecutive pages. `pages_per_range` sets the size of that range (128 pages by default); smaller ranges give finer summaries and a bigger index.
+A B+Tree keeps a key and a row location for every row, so it points straight at matching rows. A range summary keeps only the minimum and maximum for each range of consecutive pages. That makes it tiny, and appends barely touch it. In exchange, it reads every page in each range that overlaps the query and rechecks the rows one by one. Like the shelf labels in Figure 9, it gives up a little Read to save a lot of Memory.
 
-```sql
-CREATE INDEX ON loans USING brin (loaned_at);  -- optionally WITH (pages_per_range = 32)
-```
+The deal only works when values line up with physical order. If a library's books weren't shelved by year, every shelf's range would be wide, like "1990 to 2025," and you'd end up checking every shelf.
 
-BRIN is tiny and appends barely touch it. In exchange, it reads every page in each range that overlaps the query and rechecks the rows. It gives up a little Read to save a lot of Memory, which makes it a clear RUM example. The deal only works when values correlate with physical order. Once the order breaks down, every range becomes wide and most pages get read.
+**Rule of thumb:** for a large, append-ordered history read in broad date ranges, use a range summary. For pinpoint lookups of a few rows, or when order and values are unrelated, use a B+Tree.
 
-### Case C: GIN or No Index
+### Case C: An Inverted Index or No Index?
 
-Think of full-text search over book descriptions, or containment queries on JSONB attributes. If you search often, GIN cuts reads dramatically compared with a sequential scan that checks every row. You pay on updates instead; the PostgreSQL documentation says updating a GIN index tends to be slow because of the nature of inverted indexes.
+Consider searching for words in book descriptions, or for attribute containment. If you search often, an inverted index reads far less than checking every row. You pay on updates instead: adding one document means rewriting the posting list of every term in it.
 
-That's what `fastupdate` is for. New entries go into an unsorted pending list and are moved into the main structure on VACUUM or autoanalyze, or when the list exceeds `gin_pending_list_limit`. Updates get faster, but searches also scan the pending list, so they slow down as it grows. If consistent response time matters more, turn fastupdate off. Either way you pay the update cost; the choice is when.
+So many implementations first collect new entries somewhere else and merge them into the main structure later in batches. Updates get faster, but every search also has to look at what's been collected, so searches slow down as it grows. The update cost is the same either way; the choice is whether to pay it now or later in bulk.
 
-```sql
-CREATE INDEX ON books USING gin (to_tsvector('english', description)) WITH (fastupdate = off);
-```
+**Rule of thumb:** search often, use an inverted index. If you want consistent response times, hold back on batched merging. If you rarely search and update constantly, not creating an index at all is a legitimate choice.
 
-If you rarely search and update constantly, not creating an index at all is a legitimate choice.
-
-### Case D: HNSW, IVFFlat, or Exact Search
+### Case D: HNSW, IVF, or Exact Search?
 
 Consider searching a large document collection for RAG. RAG itself isn't an index; it's a way of having an LLM answer using external information that was retrieved. What we're choosing here is the retrieval part.
 
-pgvector's README describes HNSW as having a better speed-recall trade-off but slower builds and more memory, and IVFFlat as building faster with less memory but with a worse trade-off. HNSW adds edges to its graph on every insert, and raising `ef_construction` improves recall at the cost of build time and insert speed. These are general tendencies; which one is better for you is something to measure on your own data.
+By walking a graph, HNSW tends to reach high recall with few distance computations. In exchange, its edges take memory, and it adds edges on every insert, so builds are slow. IVF only keeps a list per cell, so it builds faster and uses less memory. But its recall depends on how many cells you scan, and the cells reflect the data distribution at the time they were built. These are general tendencies; which one is better for you is something to measure, recall and speed, on your own data.
 
-With a small collection, exact search without an index may be enough. The same goes when attributes cut the candidates sharply. If a language filter leaves a few thousand documents, narrowing with a B-tree on that column and computing exact distances avoids approximation misses entirely. The pgvector README suggests starting with an index on the filter column.
+With a small collection, exact search without an index may be enough. The same goes when attributes cut the candidates sharply. If a language filter leaves a few thousand documents, narrowing with a B+Tree on that column and computing exact distances avoids approximation misses entirely.
 
-```sql
-CREATE EXTENSION IF NOT EXISTS vector;                                 -- pgvector
-CREATE INDEX ON documents USING hnsw (embedding vector_cosine_ops);    -- for approximate search
-CREATE INDEX ON documents (lang);                                      -- for filtering
-SELECT id FROM documents WHERE lang = 'ja' ORDER BY embedding <=> $1 LIMIT 10;
-```
-
-The optimizer decides which index to use. `EXPLAIN (ANALYZE, BUFFERS)` shows what it chose and how many pages came from the buffer pool.
+**Rule of thumb:** for large data where you want both speed and recall, HNSW; if build time or memory comes first, IVF; if the data is small or attributes narrow it enough, exact search.
 
 ### Same Type, Different Design
 
 Choosing a type doesn't end the decisions.
 
-- **Composite index**: built on several columns, such as (member_id, loaned_at). A B-tree works best when the leading column has a condition.
-- **Covering index**: adds columns with `INCLUDE` so a query can be answered without touching the table (an index-only scan). The index grows, and the benefit fades on frequently updated tables.
-- **Partial index**: built only on rows that match a condition.
-- **No index**: for small tables or queries that read most rows, the optimizer picks a sequential scan anyway.
+- **Composite index**: built on several columns, such as (member ID, loan date). A B+Tree works best when the leading column has a condition. It's like an author catalog sorted by title within each author: you can't look up by title alone.
+- **Covering index**: also stores the columns a query returns, so it can answer without touching the table. It's like writing the call number on each catalog card so the catalog alone is enough. The index grows, and so do updates.
+- **Partial index**: built only on rows that match a condition. If a library only ever checks loans that haven't been returned, only those rows need to be indexed. However many millions of returned loans pile up, the index holds only the open ones, keeping Update and Memory down. The catch is that it's only usable when the query's condition includes "not returned."
+- **No index**: for small tables or queries that read most rows, reading everything beats walking an index.
 
-A partial index limits what gets organized, keeping Update and Memory down. A library may only ever check loans that haven't been returned yet.
+## In Real Databases
+
+So far I've used the general names of these methods. Real DBMSs differ a little in names and constraints. Here's how the ones in this article map, within what I've covered.
+
+**PostgreSQL 17**
+
+- `btree`: the default, and the only type that can enforce uniqueness. To use it for `LIKE 'data%'` outside the C locale, you need an operator class such as `text_pattern_ops`.
+- `hash`: stores only a 4-byte hash value instead of the key, so the documentation notes it can be much smaller than a B-tree for long keys. It covers a single column and can't check uniqueness.
+- `brin`: a range summary. `pages_per_range` sets the range size, 128 pages by default.
+- `gin`: an inverted index, used for full-text search and JSONB containment. Collecting new entries is `fastupdate`; the pending list moves into the main structure on VACUUM or autoanalyze, or when it exceeds `gin_pending_list_limit`.
+- Composite indexes, covering indexes with `INCLUDE` (index-only scans), and partial indexes with `WHERE` are all available. `EXPLAIN (ANALYZE, BUFFERS)` shows which index was chosen and how many pages were read.
+
+**pgvector**: an extension that adds `hnsw` and `ivfflat` to PostgreSQL. Its README describes HNSW as having a better speed-recall trade-off but slower builds and more memory, and IVFFlat as building faster with less memory but with a worse trade-off. HNSW's `ef_construction` (at build time) and `hnsw.ef_search` (at query time) set the size of the candidate list; larger values raise recall and cost speed. For IVFFlat, `ivfflat.probes` sets how many cells to scan. The README also suggests starting with an index on the filter column.
+
+**MySQL 8.4 (InnoDB)**: each table is a B-tree on the primary key, the clustered index, much like a library shelving the books themselves in call-number order. Secondary indexes carry the primary key. In the `USING` clause of an ordinary index, HASH is available to engines like MEMORY, while InnoDB supports BTREE (FULLTEXT and SPATIAL are created as separate kinds of index). The adaptive hash index is something InnoDB builds internally on its own, and it is off by default in 8.4.
+
+**Others**: a skip list is the default memtable in RocksDB. Radix trees such as ART are used mainly inside in-memory DBMSs. Among dedicated vector databases, Qdrant uses HNSW.
 
 ```sql
-CREATE INDEX ON loans (due_date) WHERE returned_at IS NULL;  -- only open loans
+CREATE INDEX ON loans USING brin (loaned_at);                    -- range summary
+CREATE INDEX ON loans (due_date) WHERE returned_at IS NULL;      -- only open loans
+CREATE INDEX ON books USING gin (to_tsvector('english', description)) WITH (fastupdate = off);
+CREATE INDEX ON documents USING hnsw (embedding vector_cosine_ops);  -- pgvector
 ```
-
-However many millions of returned loans pile up, only the open ones go into the index. The catch is that it's only used when the query's condition includes `returned_at IS NULL`.
 
 ## Designing Access to Knowledge
 
-Back to the library. The same collection needed different organization depending on whether you wanted one ISBN, a range of years, a keyword, or books with similar content. I find it useful to split this into four layers.
+Back to the library. Many of the indexes in this article have a library tool that plays the same role.
 
-![Four layers from top to bottom, information need, knowledge representation, retrieval model, and access method, with the example of finding similar books](/images/writings/the-art-of-finding-information/en/layers.svg)
+| Library and information science | What is prepared in advance | In a database |
+| --- | --- | --- |
+| Cataloging | Descriptions that identify an item: title, author, ISBN | Which columns exist and what the keys are |
+| Authority control | Access points with variant forms and namesakes reconciled | Key normalization (collation, term normalization) |
+| Author and title catalogs | Access points in sorted order | B+Tree |
+| Shelf arrangement | The order of the books themselves | The table's physical order, range summaries |
+| Subject and back-of-book indexes | Mappings from terms to items | Inverted index |
+| Classification | Divisions by subject | IVF cells (not a human-defined scheme) |
+| References and related works | Links between items | HNSW graph (edges mean closeness) |
 
-*Figure 12: Four layers of information access. A framing for this article, not a standard taxonomy*
+Laid side by side, the library turns out to live with the same trade-offs. More kinds of catalog mean more ways to search, and more cards to write for each new book, just as more indexes make writes heavier. A library can shelve its books in only one order, so if the shelves go by year, finding by author needs a catalog. A table likewise has only one physical order, and range summaries depend on it.
 
-You have an **information need**, books like this one. You choose a **knowledge representation**, embeddings. You choose a **retrieval model**, k-NN by cosine similarity. Only then do you choose an **access method**, HNSW. The index isn't the starting point; it's the last choice in that chain.
+Authority control works before any index does. If "村上春樹" and "Murakami, Haruki" are recorded as different keys, even the fastest index finds only one of them. An index can only find what has become the same key. In databases, collations and term normalization in full-text search play this role.
 
-The representation layer has its own options. Controlled vocabularies and thesauri in libraries link variant terms and related subjects. Ontologies describe concepts, relations, and constraints formally. Embeddings map information into a vector space by learning and handle similarity as distance. These can complement each other, but they are not the same thing, and none of them is a database index by itself. Hybrid search and RAG, which combine keyword search, structured filters, vector search, and knowledge graphs, are partly a question of how to combine these layers. That's something I'd like to think about next.
+Seen this way, several decisions come before choosing an index. I find it useful to split them into four layers.
 
-Storing information and making it findable are different problems. Designing an index means asking what you want to find, then keeping the information that search needs, in a structure that fits it, ahead of time. Just as there's no single right way to organize information, there's no index that is best in every situation.
+![For four kinds of search, a table of the four layers, information need, representation, retrieval model, and access method, plus the library tool with the same role](/images/writings/the-art-of-finding-information/en/layers.svg)
+
+*Figure 13: Four layers of information access, with library counterparts. A framing for this article, not a standard taxonomy*
+
+Take the **information need** "books from 2020 to 2025." First, books are represented by a publication year attribute (**representation**); in a library, that's cataloging recording the year. Next, a book matches if its year falls in the range (**retrieval model**). Last, a B+Tree runs that quickly (**access method**). If the year was never recorded, no index can help. Finding similar books follows the same order: represent with embeddings, match by cosine k-NN, run with HNSW. The index isn't the starting point; it's the last choice in that chain.
+
+In IFLA LRM terms, the three left columns of Figure 13 are close to Find, gathering resources by criteria, and the rightmost column is close to Explore, following relationships between resources. Hybrid search and RAG, which combine terms, attributes, and similarity, combine several columns of this table. That's something I'd like to think about next.
+
+Storing information and making it findable are different problems. Designing an index means asking what you want to find, then keeping the information that search needs, in a structure that fits it, ahead of time. Libraries have spent centuries refining catalogs and indexes, and there is still no organization that is best in every situation.
 
 ### References
 
 - CMU, [15-445/645 Intro to Database Systems, Fall 2025](https://15445.courses.cs.cmu.edu/fall2025/schedule.html). Lecture #07 [Hash Tables](https://15445.courses.cs.cmu.edu/fall2025/slides/07-hashtables.pdf), #08 [Indexes & Filters I](https://15445.courses.cs.cmu.edu/fall2025/slides/08-indexes1.pdf), #09 [Indexes & Filters II](https://15445.courses.cs.cmu.edu/fall2025/slides/09-indexes2.pdf).
 - Pat Riva, Patrick Le Bœuf, Maja Žumer. [IFLA Library Reference Model: A Conceptual Model for Bibliographic Information](https://repository.ifla.org/handle/20.500.14598/40). IFLA, 2017 (as amended through December 2017).
 - National Diet Library, Japan. [Web NDL Authorities](https://id.ndl.go.jp/auth/ndla/).
-- W3C, [SKOS Simple Knowledge Organization System Primer](https://www.w3.org/TR/skos-primer/), 2009. [OWL 2 Web Ontology Language Document Overview](https://www.w3.org/TR/owl-overview/).
 - Christopher D. Manning, Prabhakar Raghavan, Hinrich Schütze. [Introduction to Information Retrieval](https://nlp.stanford.edu/IR-book/). Cambridge University Press, 2008.
 - Manos Athanassoulis, Michael S. Kester, Lukas M. Maas, Radu Stoica, Stratos Idreos, Anastasia Ailamaki, Mark Callaghan. "[Designing Access Methods: The RUM Conjecture](https://openproceedings.org/2016/conf/edbt/paper-12.pdf)." EDBT, 2016.
 - William Pugh. "Skip Lists: A Probabilistic Alternative to Balanced Trees." Communications of the ACM, 33(6), 1990.

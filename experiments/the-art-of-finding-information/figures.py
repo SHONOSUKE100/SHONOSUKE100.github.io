@@ -48,6 +48,8 @@ class Svg:
     .h {{ font-size: 34px; font-weight: 700; }}
     .b {{ font-size: 30px; font-weight: 700; }}
     .m {{ font-size: 28px; }}
+    .c {{ font-size: 26px; }}
+    .bm {{ font-size: 28px; font-weight: 700; }}
     .s {{ font-size: 25px; fill: {SUB}; }}
     .mono {{ font-family: Menlo, "SFMono-Regular", Consolas, monospace; font-size: 25px; }}
     .monob {{ font-family: Menlo, "SFMono-Regular", Consolas, monospace; font-size: 27px; font-weight: 700; }}
@@ -590,24 +592,69 @@ def vector_search(t, path):
 
 # --------------------------------------------------------------------------- figure 9
 
+def fit(lines, size, width):
+    for line in lines:
+        assert text_width(line, size) <= width, (line, text_width(line, size), width)
+
+
 def layers(t, path):
-    s = Svg(1080, 680, t["title"], t["desc"])
-    s.text(40, 52, t["col_layer"], "s")
-    s.text(620, 52, t["col_example"], "s")
-    for i, ((name, sub), example) in enumerate(zip(t["layers"], t["examples"])):
-        y = 80 + i * 140
-        last = i == 3
-        s.rect(40, y, 520, 100, AMBER_BG if last else TEAL_BG, AMBER if last else TEAL)
-        s.text(70, y + 44, name, "b")
-        s.text(70, y + 80, sub, "s")
-        s.line(560, y + 50, 616, y + 50, SUB, 2, dash="6 6")
-        s.rect(620, y, 420, 100, WHITE, AMBER if last else LINE, sw=3 if last else 2)
-        s.text(830, y + 60, example, "monob" if i else "m", "middle")
-        if i < 3:
-            s.line(300, y + 100, 300, y + 136, INK, 3, end="ink")
-    s.text(40, 650, t["note"], "s")
+    W, CW, STEP, X0 = 1300, 218, 226, 372
+    rows = t["rows"]
+    s = Svg(W, 84 + len(rows) * 128 + 56, t["title"], t["desc"])
+    for c, head in enumerate(t["cols"]):
+        s.text(X0 + c * STEP + CW / 2, 60, head, "s", "middle")
+    for r, ((name, sub), cells) in enumerate(rows):
+        y = 84 + r * 128
+        lib = r == len(rows) - 1
+        access = r == len(rows) - 2
+        if lib:
+            s.line(40, y - 14, W - 40, y - 14, LINE, 2, dash="8 8")
+        fill, stroke = (BLUE_BG, BLUE) if lib else (AMBER_BG, AMBER) if access else (TEAL_BG, TEAL)
+        s.rect(40, y, 314, 100, fill, stroke)
+        fit([name], 28, 270)
+        fit([sub], 25, 270)
+        s.text(60, y + 44, name, "bm")
+        s.text(60, y + 80, sub, "s")
+        for c, lines in enumerate(cells):
+            x = X0 + c * STEP
+            s.rect(x, y, CW, 100, WHITE, stroke if (lib or access) else LINE, sw=2.5 if (lib or access) else 2, dash="8 6" if lib else None)
+            fit(lines, 26, CW - 14)
+            y0 = y + 50 + 9 - (len(lines) - 1) * 16
+            for j, line in enumerate(lines):
+                s.text(x + CW / 2, y0 + j * 32, line, "c", "middle")
+        if r < len(rows) - 2:
+            s.line(192, y + 100, 192, y + 124, INK, 2.5, end="ink")
+    s.text(40, s.height - 24, t["note"], "s")
     s.save(path)
 
+
+def library_tradeoff(t, path):
+    CW, STEP, X0 = 226, 246, 320
+    s = Svg(1080, 700, t["title"], t["desc"])
+    for c, (name, lib, db) in enumerate(t["cols"]):
+        x = X0 + c * STEP
+        s.rect(x, 30, CW, 150, BLUE_BG, BLUE)
+        fit([name], 28, CW - 12)
+        fit([lib, db], 25, CW - 12)
+        s.text(x + CW / 2, 76, name, "bm", "middle")
+        s.text(x + CW / 2, 116, lib, "s", "middle")
+        s.text(x + CW / 2, 156, db, "s", "middle", BLUE)
+    for r, ((axis, sub), cells) in enumerate(zip(t["axes"], t["cells"])):
+        y = 210 + r * 130
+        s.text(40, y + 50, axis, "h")
+        fit([sub], 25, 270)
+        s.text(40, y + 88, sub, "s")
+        for c, (level, word) in enumerate(cells):
+            x = X0 + c * STEP
+            s.rect(x, y, CW, 110, WHITE, LINE, sw=2)
+            for k in range(3):
+                on = k < level
+                s.rect(x + 24 + k * 62, y + 22, 54, 22, AMBER if on else WHITE, AMBER if on else FADED, rx=4, sw=2)
+            fit([word], 25, CW - 12)
+            s.text(x + CW / 2, y + 86, word, "s", "middle", INK)
+    s.text(40, 640, t["note1"], "s")
+    s.text(40, 676, t["note2"], "s")
+    s.save(path)
 
 
 # --------------------------------------------------------------------------- figure 10
@@ -642,13 +689,13 @@ def selection(t, path):
 
 # --------------------------------------------------------------------------- figure 11
 
-def btree_vs_brin(t, path):
+def row_index_vs_summary(t, path):
     s = Svg(1080, 850, t["title"], t["desc"])
     PX = lambda i: 40 + i * 84  # noqa: E731
     hit_pages = {5, 6}          # days 3/6 and 3/7
     s.text(1040, 62, t["query"], "monob", "end", AMBER)
 
-    s.text(40, 62, "B-tree", "h")
+    s.text(40, 62, t["btree"], "h")
     s.text(40, 100, t["btree_sub"], "s")
     for k in range(48):
         x = 40 + k * (1000 / 48)
@@ -664,7 +711,7 @@ def btree_vs_brin(t, path):
         s.rect(PX(i), 300, 76, 80, AMBER_BG if hit else WHITE, AMBER if hit else INK, rx=6, sw=2.5 if hit else 2)
         s.text(PX(i) + 38, 348, f"3/{i + 1}", "mono", "middle")
 
-    # BRIN, minmax with pages_per_range = 4: a range is read when [min, max] overlaps the query.
+    # Range summary (min/max per 4 pages): a range is read when [min, max] overlaps the query.
     q_lo, q_hi = 6, 7
     ranges = [(1 + 4 * j, 4 + 4 * j) for j in range(3)]
     matched = [j for j, (lo, hi) in enumerate(ranges) if lo <= q_hi and q_lo <= hi]
@@ -673,7 +720,7 @@ def btree_vs_brin(t, path):
     s.rect(gx0, 292, gx1 - gx0, 96, "none", BLUE, rx=10, sw=3.5, dash="12 8")
     s.text((gx0 + gx1) / 2, 424, t["brin_reads"], "s", "middle", BLUE)
 
-    s.text(40, 490, "BRIN", "h")
+    s.text(40, 490, t["summary"], "h")
     s.text(40, 528, t["brin_sub"], "s")
     for j, (lo, hi) in enumerate(ranges):
         x = PX(4 * j)
@@ -733,6 +780,19 @@ def recall_at_k(t, path):
 
 T = {
     "ja": {
+        "tradeoff": {
+            "title": "図書館の3つのやり方と、探す・更新する・置いておくコスト",
+            "desc": "整理しない図書館では、探すたびにすべての棚を見るが、本が増えても手間はなく、目録の置き場所もいらない。1冊ずつ目録カードを作ると、探すときは目当ての本だけを見ればよいが、本が増えるたびにカードを書き、本の数だけカードを置く。棚ごとに出版年の範囲だけを書く要約では、条件に重なる棚を全部見るが、本が増えても範囲を広げる程度で、書くのは棚の数だけで済む。",
+            "cols": [("整理しない", "全部の棚を見る", "DB：全件走査"), ("1冊ずつ目録", "1冊に1枚のカード", "DB：行ごとの索引"), ("棚ごとの要約", "棚に年の範囲だけ", "DB：範囲の要約")],
+            "axes": [("Read", "探すときに見る量"), ("Update", "本が増えたときの手間"), ("Memory", "目録の置き場所")],
+            "cells": [
+                [(3, "すべての棚"), (1, "目当ての本だけ"), (2, "重なる棚を全部")],
+                [(0, "なし"), (2, "1冊ごとにカード"), (1, "範囲を広げる程度")],
+                [(0, "なし"), (3, "本の数だけ"), (1, "棚の数だけ")],
+            ],
+            "note1": "棒の長さは大小の目安で、測定した値ではない。",
+            "note2": "どれか1つを減らそうとすると、ほかのどれかが増える。",
+        },
         "recall": {
             "title": "Recall@k の定義と例",
             "desc": "Recall@k は、厳密な上位 k 件と近似検索の上位 k 件の両方に入った件数を k で割ったもの。例では k = 5 で、厳密な上位は d3、d7、d1、d9、d4、近似検索の上位は d3、d9、d7、d4、d2。共通する d3、d7、d9、d4 の4件なので、Recall@5 = 4 / 5 = 0.8。",
@@ -743,24 +803,26 @@ T = {
         },
         "select": {
             "title": "インデックス選択の2段階",
-            "desc": "第一段階では、完全一致、範囲・順序、前方一致、全文・包含、近傍という検索要求から候補を絞る。第二段階では、Read・Update・Memory、近似の精度、データの件数・分布・物理配置、検索頻度・更新頻度・選択率をもとに、作らないことも含めて決める。",
+            "desc": "第一段階では、完全一致、範囲・順序、前方一致、語・包含、類似という検索要求から候補を絞る。完全一致は Hash か B+Tree、範囲・順序は B+Tree か範囲の要約、前方一致は B+Tree か Radix Tree、語・包含は転置インデックス、類似は HNSW、IVF、厳密な探索。第二段階では、Read・Update・Memory、近似の精度、データの件数・分布・物理的な並び、検索頻度・更新頻度・選択率をもとに、作らないことも含めて決める。",
             "stage1": "① 検索要求で候補を絞る", "stage2": "② 制約で選ぶ",
-            "rows": [("完全一致", "B-tree / Hash"), ("範囲・順序", "B-tree / BRIN"), ("前方一致", "B-tree（演算子クラス）"),
-                     ("全文・包含", "GIN"), ("近傍", "HNSW / IVFFlat / Exact")],
+            "rows": [("完全一致", "Hash / B+Tree"), ("範囲・順序", "B+Tree / 範囲の要約"), ("前方一致", "B+Tree / Radix Tree"),
+                     ("語・包含", "転置インデックス"), ("類似", "HNSW / IVF / 厳密")],
             "criteria": [("RUM", ["Read / Update /", "Memory"]), ("精度", ["近似検索の Recall"]),
-                         ("データ", ["件数・分布・物理配置"]), ("ワークロード", ["検索頻度・更新頻度", "選択率"])],
+                         ("データ", ["件数・分布・並び"]), ("ワークロード", ["検索頻度・更新頻度", "選択率"])],
             "out": "決める", "out_sub": "作らないことも含めて",
             "note1": "① を満たさない方式は、② で比べる対象にならない。",
             "note2": "② に RUM だけで答えが出るわけでもない。",
         },
         "brin": {
-            "title": "B-tree と BRIN が持つ情報の違い",
-            "desc": "12ページのテーブルに、3月1日から12日の貸出記録が日付順に入っている。3/6〜3/7 を探すと、B-tree は行ごとのエントリから該当する2ページだけを指す。BRIN は4ページごとの最小値と最大値だけを持ち、3/5〜3/8 の範囲が条件に重なるので4ページを読んで行を再検査する。並びと日付の相関がないと、どの範囲も 3/1〜3/12 になり、すべてのページを読むことになる。",
+            "title": "行ごとの索引と、範囲の要約が持つ情報の違い",
+            "desc": "12ページのテーブルに、3月1日から12日の貸出記録が日付順に入っている。3/6〜3/7 を探すと、行ごとの索引（B+Tree）は該当する2ページだけを指す。範囲の要約は4ページごとの最小値と最大値だけを持ち、3/5〜3/8 の範囲が条件に重なるので4ページを読んで行を再検査する。並びと日付の相関がないと、どの範囲も 3/1〜3/12 になり、すべてのページを読むことになる。",
             "query": "検索：3/6 〜 3/7",
+            "btree": "行ごとの索引（B+Tree）",
             "btree_sub": "1行ごとに「キー → 行の位置」を持つ",
             "pages": "テーブルのページ（追記順。各ページにその日の記録）",
-            "brin_reads": "BRIN はこの4ページを読み、行を再検査する",
-            "brin_sub": "4ページごとに最小値〜最大値だけを持つ（pages_per_range = 4）",
+            "brin_reads": "要約ではこの4ページを読み、行を再検査する",
+            "summary": "範囲の要約",
+            "brin_sub": "4ページごとに、最小値〜最大値だけを持つ",
             "nocorr": "並びと値の相関がないと",
             "nocorr_sub": "どの範囲も条件に重なり、結局すべてのページを読む",
         },
@@ -817,22 +879,39 @@ T = {
             "desc": "模式図であり、実際の埋め込みではない。上の IVF では、空間を5つのセントロイドのセルに分け、クエリに近い2つのセルの点だけを調べる。最も近い点が調べないセルにあると見落とす。下の HNSW では、疎な Layer 2 の入口から貪欲に近づき、Layer 1、Layer 0 と下りながらクエリの最近傍に着く。",
             "ivf_sub": "空間をセルに分け、クエリに近いセルだけを調べる",
             "centroid": "セントロイド", "query": "クエリ",
-            "scanned": "調べるセルの点（probes = {probes}）", "skipped": "調べない点",
+            "scanned": "調べる{probes}つのセルの点", "skipped": "調べない点",
             "missed": "最も近いが、調べないセルにある",
             "hnsw_sub": "疎な上の層で大まかに近づき、密な下の層で絞り込む",
             "layer_sub": {2: "疎", 1: "", 0: "全ノード"}, "entry": "入口",
         },
         "layers": {
-            "title": "情報へのアクセスの4つの層",
-            "desc": "上から Information Need、Knowledge Representation、Retrieval Model、Access Method の4層が並ぶ。例として、この本に似た本を探したい、Embedding、コサイン類似度による k-NN、HNSW が対応する。",
-            "col_layer": "層", "col_example": "例：似た本を探す",
-            "layers": [("Information Need", "何を知りたいのか"), ("Knowledge Representation", "情報をどう表すのか"),
-                       ("Retrieval Model", "何を基準に探すのか"), ("Access Method", "どう効率よく探すのか")],
-            "examples": ["この本に似た本がほしい", "Embedding", "cosine / k-NN", "HNSW"],
-            "note": "この記事のための整理で、標準的な分類ではない",
+            "title": "情報へのアクセスの4つの層と、図書館での対応",
+            "desc": "列は4つの探し方。ISBN で1冊を特定するなら、表現は ISBN、基準は完全一致、方式は Hash か B+Tree で、図書館では目録で1冊を引く。2020〜2025年の本なら、出版年、範囲条件、B+Tree で、図書館では年順の目録や書架。database を含む本なら、本文の語、語の積集合、転置インデックスで、図書館では件名索引や巻末索引。この本に似た本なら、Embedding、cosine による k-NN、HNSW か IVF で、図書館では分類の棚や参考文献をたどることに近い。",
+            "cols": ["1冊を特定", "範囲で絞る", "語で探す", "似たものを探す"],
+            "rows": [
+                (("Information Need", "何を探したいか"), [["この ISBN", "の本"], ["2020〜2025年", "の本"], ["database を", "含む本"], ["この本に", "似た本"]]),
+                (("Representation", "何で表すか"), [["ISBN"], ["出版年"], ["本文の語"], ["Embedding"]]),
+                (("Retrieval Model", "何を一致とみなすか"), [["完全一致"], ["範囲条件"], ["語の積集合"], ["k-NN", "（cosine）"]]),
+                (("Access Method", "どう速く探すか"), [["Hash /", "B+Tree"], ["B+Tree"], ["転置", "インデックス"], ["HNSW / IVF"]]),
+                (("図書館では", "同じ役割の道具"), [["目録で", "1冊を引く"], ["年順の", "目録・書架"], ["件名索引・", "巻末索引"], ["分類の棚・", "参考文献"]]),
+            ],
+            "note": "この記事のための整理で、標準的な分類ではない。図書館の行は、役割が近いものを並べた",
         },
     },
     "en": {
+        "tradeoff": {
+            "title": "Three ways to run a library, and what each costs to search, update, and store",
+            "desc": "A library with no catalog checks every shelf on each search, but adding a book costs nothing and the catalog takes no space. A card per book means a search only looks at the target, but every new book needs a card and there are as many cards as books. A summary per shelf that records only the range of years means a search checks every overlapping shelf in full, but a new book at most widens a range, and there is one note per shelf.",
+            "cols": [("No catalog", "every shelf", "DB: full scan"), ("Card catalog", "card per book", "DB: row index"), ("Summaries", "range of years", "DB: summary")],
+            "axes": [("Read", "what you check"), ("Update", "work per new book"), ("Memory", "catalog space")],
+            "cells": [
+                [(3, "every shelf"), (1, "the one book"), (2, "whole shelves")],
+                [(0, "none"), (2, "a new card"), (1, "widen a range")],
+                [(0, "none"), (3, "one per book"), (1, "one per shelf")],
+            ],
+            "note1": "Bar lengths are rough comparisons, not measurements.",
+            "note2": "Push one cost down and another goes up.",
+        },
         "recall": {
             "title": "Recall@k, defined and worked out",
             "desc": "Recall@k is the number of items that appear in both the exact top k and the approximate top k, divided by k. In the example, k = 5: the exact top five are d3, d7, d1, d9, d4 and the approximate top five are d3, d9, d7, d4, d2. They share d3, d7, d9, and d4, so Recall@5 = 4 / 5 = 0.8.",
@@ -843,10 +922,10 @@ T = {
         },
         "select": {
             "title": "Choosing an index in two stages",
-            "desc": "Stage one narrows the candidates by query type: exact match, range or order, prefix, full text or containment, and nearest neighbors. Stage two decides, including the option of no index, by read, update, and memory costs, approximate-search accuracy, data size, distribution, and physical order, and search frequency, update frequency, and selectivity.",
+            "desc": "Stage one narrows the candidates by query type: exact match points to hash or B+Tree, range or order to B+Tree or a range summary, prefix to B+Tree or radix tree, keywords and containment to an inverted index, and similarity to HNSW, IVF, or exact search. Stage two decides, including the option of no index, by read, update, and memory costs, approximate-search accuracy, data size, distribution, and physical order, and search frequency, update frequency, and selectivity.",
             "stage1": "① Narrow by query type", "stage2": "② Choose by workload",
-            "rows": [("Exact match", "B-tree / Hash"), ("Range / order", "B-tree / BRIN"), ("Prefix", "B-tree (opclass)"),
-                     ("Full text / JSON", "GIN"), ("Similarity", "HNSW / IVFFlat / exact")],
+            "rows": [("Exact match", "Hash / B+Tree"), ("Range / order", "B+Tree / summary"), ("Prefix", "B+Tree / radix tree"),
+                     ("Keywords", "inverted index"), ("Similarity", "HNSW / IVF / exact")],
             "criteria": [("RUM", ["Read / Update /", "Memory"]), ("Accuracy", ["recall of ANN search"]),
                          ("Data", ["size, distribution,", "physical order"]), ("Workload", ["read & write rates,", "selectivity"])],
             "out": "Decide", "out_sub": "including no index",
@@ -854,13 +933,15 @@ T = {
             "note2": "And RUM alone doesn't settle ②.",
         },
         "brin": {
-            "title": "What B-tree and BRIN keep",
-            "desc": "A 12-page table holds loan records for March 1 to 12 in date order. Searching for 3/6 to 3/7, the B-tree points from per-row entries to just the two matching pages. BRIN keeps only the minimum and maximum for every four pages; the 3/5 to 3/8 range overlaps the query, so it reads four pages and rechecks the rows. Without correlation between order and date, every range spans 3/1 to 3/12 and every page is read.",
+            "title": "What a per-row index and a range summary keep",
+            "desc": "A 12-page table holds loan records for March 1 to 12 in date order. Searching for 3/6 to 3/7, a per-row index (B+Tree) points to just the two matching pages. A range summary keeps only the minimum and maximum for every four pages; the 3/5 to 3/8 range overlaps the query, so it reads four pages and rechecks the rows. Without correlation between order and date, every range spans 3/1 to 3/12 and every page is read.",
             "query": "Query: 3/6 – 3/7",
+            "btree": "Per-row index (B+Tree)",
             "btree_sub": "One entry per row: key → row location",
             "pages": "Table pages (append order, one day per page)",
-            "brin_reads": "BRIN reads these four pages and rechecks rows",
-            "brin_sub": "Only min–max per 4 pages (pages_per_range = 4)",
+            "brin_reads": "The summary reads these four pages and rechecks rows",
+            "summary": "Range summary",
+            "brin_sub": "Only the min and max for every four pages",
             "nocorr": "Without correlation",
             "nocorr_sub": "Every range overlaps the query, so every page is read",
         },
@@ -917,19 +998,23 @@ T = {
             "desc": "A schematic, not real embeddings. In IVF at the top, space is split into the cells of five centroids, and only the points in the two cells closest to the query are scanned; if the closest point lies in another cell, it is missed. In HNSW below, the search starts at an entry point on the sparse Layer 2, moves greedily toward the query, and drops through Layer 1 to Layer 0, where it reaches the nearest neighbor.",
             "ivf_sub": "Split space into cells; scan only cells near the query",
             "centroid": "centroid", "query": "query",
-            "scanned": "points in scanned cells (probes = {probes})", "skipped": "skipped points",
+            "scanned": "points in the {probes} scanned cells", "skipped": "skipped points",
             "missed": "closest, but in a skipped cell",
             "hnsw_sub": "Get close on sparse upper layers, refine on the dense bottom",
             "layer_sub": {2: "sparse", 1: "", 0: "all nodes"}, "entry": "entry",
         },
         "layers": {
-            "title": "Four layers of information access",
-            "desc": "From top to bottom: information need, knowledge representation, retrieval model, and access method. The example is wanting books similar to this one, an embedding, k-NN by cosine similarity, and HNSW.",
-            "col_layer": "Layer", "col_example": "Example: similar books",
-            "layers": [("Information Need", "what do I want to know?"), ("Knowledge Representation", "how is information represented?"),
-                       ("Retrieval Model", "what counts as a match?"), ("Access Method", "how is the search run efficiently?")],
-            "examples": ["books like this one", "Embedding", "cosine / k-NN", "HNSW"],
-            "note": "A framing for this article, not a standard taxonomy",
+            "title": "Four layers of information access, and their library counterparts",
+            "desc": "The columns are four kinds of search. To identify one book by ISBN, the representation is the ISBN, the retrieval model is exact match, and the access method is hash or B+Tree; in a library, you look it up in the catalog. For books from 2020 to 2025, it is the publication year, a range condition, and a B+Tree; in a library, shelves in year order. For books containing database, it is the terms in the text, an intersection of terms, and an inverted index; in a library, a subject index or a back-of-book index. For books like this one, it is an embedding, k-NN by cosine, and HNSW or IVF; in a library, it is close to browsing a subject shelf.",
+            "cols": ["Identify one", "Narrow by range", "Search by term", "Find similar"],
+            "rows": [
+                (("Information Need", "what am I after?"), [["the book with", "this ISBN"], ["books from", "2020–2025"], ["books with", "“database”"], ["books like", "this one"]]),
+                (("Representation", "how is it written?"), [["ISBN"], ["pub. year"], ["terms in text"], ["embedding"]]),
+                (("Retrieval Model", "what is a match?"), [["exact match"], ["range"], ["intersect", "terms"], ["k-NN", "(cosine)"]]),
+                (("Access Method", "how to go fast?"), [["hash /", "B+Tree"], ["B+Tree"], ["inverted", "index"], ["HNSW / IVF"]]),
+                (("In a library", "same role"), [["look it up in", "the catalog"], ["year-ordered", "shelves"], ["subject or", "book index"], ["browse a", "subject shelf"]]),
+            ],
+            "note": "A framing for this article, not a standard taxonomy. The library row pairs tools with similar roles",
         },
     },
 }
@@ -948,7 +1033,8 @@ def main() -> None:
         hops = vector_search(t["vec"], out / "vector-search.svg")
         layers(t["layers"], out / "layers.svg")
         selection(t["select"], out / "index-selection.svg")
-        btree_vs_brin(t["brin"], out / "btree-vs-brin.svg")
+        row_index_vs_summary(t["brin"], out / "row-index-vs-summary.svg")
+        library_tradeoff(t["tradeoff"], out / "library-tradeoff.svg")
         recall_at_k(t["recall"], out / "recall-at-k.svg")
     print("HNSW hops per layer:", hops)
     print("wrote", OUT)
