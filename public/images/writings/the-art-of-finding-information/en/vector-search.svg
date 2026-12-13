@@ -13,6 +13,8 @@
     .h { font-size: 34px; font-weight: 700; }
     .b { font-size: 30px; font-weight: 700; }
     .m { font-size: 28px; }
+    .c { font-size: 26px; }
+    .bm { font-size: 28px; font-weight: 700; }
     .s { font-size: 25px; fill: #52606D; }
     .mono { font-family: Menlo, "SFMono-Regular", Consolas, monospace; font-size: 25px; }
     .monob { font-family: Menlo, "SFMono-Regular", Consolas, monospace; font-size: 27px; font-weight: 700; }
@@ -73,7 +75,7 @@
   <polygon points="330.0,524.0 334.2,534.2 345.2,535.1 336.8,542.2 339.4,552.9 330.0,547.2 320.6,552.9 323.2,542.2 314.8,535.1 325.8,534.2" fill="#B45309" stroke="#26323D" stroke-width="1.5" stroke-linejoin="round"/>
   <text x="356.0" y="549.0" class="s" text-anchor="start">query</text>
   <circle cx="50.0" cy="584.0" r="8" fill="#1D4E89" stroke="#1D4E89" stroke-width="1.5"/>
-  <text x="72.0" y="593.0" class="s" text-anchor="start">points in scanned cells (probes = 2)</text>
+  <text x="72.0" y="593.0" class="s" text-anchor="start">points in the 2 scanned cells</text>
   <circle cx="620.0" cy="584.0" r="8" fill="#FFFFFF" stroke="#52606D" stroke-width="2.5"/>
   <text x="642.0" y="593.0" class="s" text-anchor="start">skipped points</text>
   <line x1="40.0" y1="640.0" x2="1040.0" y2="640.0" stroke="#94A3B8" stroke-width="2" stroke-linecap="butt" stroke-dasharray="8 8"/>

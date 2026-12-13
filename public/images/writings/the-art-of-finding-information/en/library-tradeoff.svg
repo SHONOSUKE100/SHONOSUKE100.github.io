@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 700" role="img" aria-labelledby="title desc">
+  <title id="title">Three ways to run a library, and what each costs to search, update, and store</title>
+  <desc id="desc">A library with no catalog checks every shelf on each search, but adding a book costs nothing and the catalog takes no space. A card per book means a search only looks at the target, but every new book needs a card and there are as many cards as books. A summary per shelf that records only the range of years means a search checks every overlapping shelf in full, but a new book at most widens a range, and there is one note per shelf.</desc>
+  <defs>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#26323D"/></marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#B45309"/></marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1D4E89"/></marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0F766E"/></marker>
+    <marker id="arrow-sub" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#52606D"/></marker>
+  </defs>
+  <style>
+    text { font-family: "Hiragino Sans", "Noto Sans CJK JP", "Noto Sans JP", "Helvetica Neue", Arial, sans-serif; fill: #26323D; }
+    .h { font-size: 34px; font-weight: 700; }
+    .b { font-size: 30px; font-weight: 700; }
+    .m { font-size: 28px; }
+    .c { font-size: 26px; }
+    .bm { font-size: 28px; font-weight: 700; }
+    .s { font-size: 25px; fill: #52606D; }
+    .mono { font-family: Menlo, "SFMono-Regular", Consolas, monospace; font-size: 25px; }
+    .monob { font-family: Menlo, "SFMono-Regular", Consolas, monospace; font-size: 27px; font-weight: 700; }
+    .halo { paint-order: stroke; stroke: #F4F6F8; stroke-width: 9px; stroke-linejoin: round; }
+    .haloW { paint-order: stroke; stroke: #FFFFFF; stroke-width: 9px; stroke-linejoin: round; }
+  </style>
+  <rect width="1080" height="700" fill="#F4F6F8"/>
+  <rect x="320.0" y="30.0" width="226.0" height="150.0" rx="12" fill="#E3ECF6" stroke="#1D4E89" stroke-width="2.5"/>
+  <text x="433.0" y="76.0" class="bm" text-anchor="middle">No catalog</text>
+  <text x="433.0" y="116.0" class="s" text-anchor="middle">every shelf</text>
+  <text x="433.0" y="156.0" class="s" text-anchor="middle" style="fill:#1D4E89">DB: full scan</text>
+  <rect x="566.0" y="30.0" width="226.0" height="150.0" rx="12" fill="#E3ECF6" stroke="#1D4E89" stroke-width="2.5"/>
+  <text x="679.0" y="76.0" class="bm" text-anchor="middle">Card catalog</text>
+  <text x="679.0" y="116.0" class="s" text-anchor="middle">card per book</text>
+  <text x="679.0" y="156.0" class="s" text-anchor="middle" style="fill:#1D4E89">DB: row index</text>
+  <rect x="812.0" y="30.0" width="226.0" height="150.0" rx="12" fill="#E3ECF6" stroke="#1D4E89" stroke-width="2.5"/>
+  <text x="925.0" y="76.0" class="bm" text-anchor="middle">Summaries</text>
+  <text x="925.0" y="116.0" class="s" text-anchor="middle">range of years</text>
+  <text x="925.0" y="156.0" class="s" text-anchor="middle" style="fill:#1D4E89">DB: summary</text>
+  <text x="40.0" y="260.0" class="h" text-anchor="start">Read</text>
+  <text x="40.0" y="298.0" class="s" text-anchor="start">what you check</text>
+  <rect x="320.0" y="210.0" width="226.0" height="110.0" rx="12" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+  <rect x="344.0" y="232.0" width="54.0" height="22.0" rx="4" fill="#B45309" stroke="#B45309" stroke-width="2"/>
+  <rect x="406.0" y="232.0" width="54.0" height="22.0" rx="4" fill="#B45309" stroke="#B45309" stroke-width="2"/>
+  <rect x="468.0" y="232.0" width="54.0" height="22.0" rx="4" fill="#B45309" stroke="#B45309" stroke-width="2"/>
+  <text x="433.0" y="296.0" class="s" text-anchor="middle" style="fill:#26323D">every shelf</text>
+  <rect x="566.0" y="210.0" width="226.0" height="110.0" rx="12" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+  <rect x="590.0" y="232.0" width="54.0" height="22.0" rx="4" fill="#B45309" stroke="#B45309" stroke-width="2"/>
+  <rect x="652.0" y="232.0" width="54.0" height="22.0" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="714.0" y="232.0" width="54.0" height="22.0" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="679.0" y="296.0" class="s" text-anchor="middle" style="fill:#26323D">the one book</text>
+  <rect x="812.0" y="210.0" width="226.0" height="110.0" rx="12" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+  <rect x="836.0" y="232.0" width="54.0" height="22.0" rx="4" fill="#B45309" stroke="#B45309" stroke-width="2"/>
+  <rect x="898.0" y="232.0" width="54.0" height="22.0" rx="4" fill="#B45309" stroke="#B45309" stroke-width="2"/>
+  <rect x="960.0" y="232.0" width="54.0" height="22.0" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="925.0" y="296.0" class="s" text-anchor="middle" style="fill:#26323D">whole shelves</text>
+  <text x="40.0" y="390.0" class="h" text-anchor="start">Update</text>
+  <text x="40.0" y="428.0" class="s" text-anchor="start">work per new book</text>
+  <rect x="320.0" y="340.0" width="226.0" height="110.0" rx="12" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+  <rect x="344.0" y="362.0" width="54.0" height="22.0" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="406.0" y="362.0" width="54.0" height="22.0" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="468.0" y="362.0" width="54.0" height="22.0" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="433.0" y="426.0" class="s" text-anchor="middle" style="fill:#26323D">none</text>
+  <rect x="566.0" y="340.0" width="226.0" height="110.0" rx="12" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+  <rect x="590.0" y="362.0" width="54.0" height="22.0" rx="4" fill="#B45309" stroke="#B45309" stroke-width="2"/>
+  <rect x="652.0" y="362.0" width="54.0" height="22.0" rx="4" fill="#B45309" stroke="#B45309" stroke-width="2"/>
+  <rect x="714.0" y="362.0" width="54.0" height="22.0" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="679.0" y="426.0" class="s" text-anchor="middle" style="fill:#26323D">a new card</text>
+  <rect x="812.0" y="340.0" width="226.0" height="110.0" rx="12" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+  <rect x="836.0" y="362.0" width="54.0" height="22.0" rx="4" fill="#B45309" stroke="#B45309" stroke-width="2"/>
+  <rect x="898.0" y="362.0" width="54.0" height="22.0" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="960.0" y="362.0" width="54.0" height="22.0" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="925.0" y="426.0" class="s" text-anchor="middle" style="fill:#26323D">widen a range</text>
+  <text x="40.0" y="520.0" class="h" text-anchor="start">Memory</text>
+  <text x="40.0" y="558.0" class="s" text-anchor="start">catalog space</text>
+  <rect x="320.0" y="470.0" width="226.0" height="110.0" rx="12" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+  <rect x="344.0" y="492.0" width="54.0" height="22.0" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="406.0" y="492.0" width="54.0" height="22.0" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="468.0" y="492.0" width="54.0" height="22.0" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="433.0" y="556.0" class="s" text-anchor="middle" style="fill:#26323D">none</text>
+  <rect x="566.0" y="470.0" width="226.0" height="110.0" rx="12" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+  <rect x="590.0" y="492.0" width="54.0" height="22.0" rx="4" fill="#B45309" stroke="#B45309" stroke-width="2"/>
+  <rect x="652.0" y="492.0" width="54.0" height="22.0" rx="4" fill="#B45309" stroke="#B45309" stroke-width="2"/>
+  <rect x="714.0" y="492.0" width="54.0" height="22.0" rx="4" fill="#B45309" stroke="#B45309" stroke-width="2"/>
+  <text x="679.0" y="556.0" class="s" text-anchor="middle" style="fill:#26323D">one per book</text>
+  <rect x="812.0" y="470.0" width="226.0" height="110.0" rx="12" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+  <rect x="836.0" y="492.0" width="54.0" height="22.0" rx="4" fill="#B45309" stroke="#B45309" stroke-width="2"/>
+  <rect x="898.0" y="492.0" width="54.0" height="22.0" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="960.0" y="492.0" width="54.0" height="22.0" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="925.0" y="556.0" class="s" text-anchor="middle" style="fill:#26323D">one per shelf</text>
+  <text x="40.0" y="640.0" class="s" text-anchor="start">Bar lengths are rough comparisons, not measurements.</text>
+  <text x="40.0" y="676.0" class="s" text-anchor="start">Push one cost down and another goes up.</text>
+</svg>

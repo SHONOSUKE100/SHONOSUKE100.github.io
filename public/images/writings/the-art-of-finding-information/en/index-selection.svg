@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 760" role="img" aria-labelledby="title desc">
   <title id="title">Choosing an index in two stages</title>
-  <desc id="desc">Stage one narrows the candidates by query type: exact match, range or order, prefix, full text or containment, and nearest neighbors. Stage two decides, including the option of no index, by read, update, and memory costs, approximate-search accuracy, data size, distribution, and physical order, and search frequency, update frequency, and selectivity.</desc>
+  <desc id="desc">Stage one narrows the candidates by query type: exact match points to hash or B+Tree, range or order to B+Tree or a range summary, prefix to B+Tree or radix tree, keywords and containment to an inverted index, and similarity to HNSW, IVF, or exact search. Stage two decides, including the option of no index, by read, update, and memory costs, approximate-search accuracy, data size, distribution, and physical order, and search frequency, update frequency, and selectivity.</desc>
   <defs>
     <marker id="arrow-ink" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#26323D"/></marker>
     <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#B45309"/></marker>
@@ -13,6 +13,8 @@
     .h { font-size: 34px; font-weight: 700; }
     .b { font-size: 30px; font-weight: 700; }
     .m { font-size: 28px; }
+    .c { font-size: 26px; }
+    .bm { font-size: 28px; font-weight: 700; }
     .s { font-size: 25px; fill: #52606D; }
     .mono { font-family: Menlo, "SFMono-Regular", Consolas, monospace; font-size: 25px; }
     .monob { font-family: Menlo, "SFMono-Regular", Consolas, monospace; font-size: 27px; font-weight: 700; }
@@ -26,31 +28,31 @@
   <text x="175.0" y="145.0" class="m" text-anchor="middle">Exact match</text>
   <line x1="310.0" y1="136.0" x2="352.0" y2="136.0" stroke="#26323D" stroke-width="2.5" stroke-linecap="butt" marker-end="url(#arrow-ink)"/>
   <rect x="356.0" y="100.0" width="334.0" height="72.0" rx="10" fill="#FFFFFF" stroke="#26323D" stroke-width="2"/>
-  <text x="523.0" y="145.0" class="s" text-anchor="middle" style="fill:#26323D">B-tree / Hash</text>
+  <text x="523.0" y="145.0" class="s" text-anchor="middle" style="fill:#26323D">Hash / B+Tree</text>
   <line x1="690.0" y1="136.0" x2="726.0" y2="136.0" stroke="#52606D" stroke-width="2" stroke-linecap="butt" marker-end="url(#arrow-sub)"/>
   <rect x="40.0" y="196.0" width="270.0" height="72.0" rx="10" fill="#E3ECF6" stroke="#1D4E89" stroke-width="2.5"/>
   <text x="175.0" y="241.0" class="m" text-anchor="middle">Range / order</text>
   <line x1="310.0" y1="232.0" x2="352.0" y2="232.0" stroke="#26323D" stroke-width="2.5" stroke-linecap="butt" marker-end="url(#arrow-ink)"/>
   <rect x="356.0" y="196.0" width="334.0" height="72.0" rx="10" fill="#FFFFFF" stroke="#26323D" stroke-width="2"/>
-  <text x="523.0" y="241.0" class="s" text-anchor="middle" style="fill:#26323D">B-tree / BRIN</text>
+  <text x="523.0" y="241.0" class="s" text-anchor="middle" style="fill:#26323D">B+Tree / summary</text>
   <line x1="690.0" y1="232.0" x2="726.0" y2="232.0" stroke="#52606D" stroke-width="2" stroke-linecap="butt" marker-end="url(#arrow-sub)"/>
   <rect x="40.0" y="292.0" width="270.0" height="72.0" rx="10" fill="#E3ECF6" stroke="#1D4E89" stroke-width="2.5"/>
   <text x="175.0" y="337.0" class="m" text-anchor="middle">Prefix</text>
   <line x1="310.0" y1="328.0" x2="352.0" y2="328.0" stroke="#26323D" stroke-width="2.5" stroke-linecap="butt" marker-end="url(#arrow-ink)"/>
   <rect x="356.0" y="292.0" width="334.0" height="72.0" rx="10" fill="#FFFFFF" stroke="#26323D" stroke-width="2"/>
-  <text x="523.0" y="337.0" class="s" text-anchor="middle" style="fill:#26323D">B-tree (opclass)</text>
+  <text x="523.0" y="337.0" class="s" text-anchor="middle" style="fill:#26323D">B+Tree / radix tree</text>
   <line x1="690.0" y1="328.0" x2="726.0" y2="328.0" stroke="#52606D" stroke-width="2" stroke-linecap="butt" marker-end="url(#arrow-sub)"/>
   <rect x="40.0" y="388.0" width="270.0" height="72.0" rx="10" fill="#E3ECF6" stroke="#1D4E89" stroke-width="2.5"/>
-  <text x="175.0" y="433.0" class="m" text-anchor="middle">Full text / JSON</text>
+  <text x="175.0" y="433.0" class="m" text-anchor="middle">Keywords</text>
   <line x1="310.0" y1="424.0" x2="352.0" y2="424.0" stroke="#26323D" stroke-width="2.5" stroke-linecap="butt" marker-end="url(#arrow-ink)"/>
   <rect x="356.0" y="388.0" width="334.0" height="72.0" rx="10" fill="#FFFFFF" stroke="#26323D" stroke-width="2"/>
-  <text x="523.0" y="433.0" class="s" text-anchor="middle" style="fill:#26323D">GIN</text>
+  <text x="523.0" y="433.0" class="s" text-anchor="middle" style="fill:#26323D">inverted index</text>
   <line x1="690.0" y1="424.0" x2="726.0" y2="424.0" stroke="#52606D" stroke-width="2" stroke-linecap="butt" marker-end="url(#arrow-sub)"/>
   <rect x="40.0" y="484.0" width="270.0" height="72.0" rx="10" fill="#E3ECF6" stroke="#1D4E89" stroke-width="2.5"/>
   <text x="175.0" y="529.0" class="m" text-anchor="middle">Similarity</text>
   <line x1="310.0" y1="520.0" x2="352.0" y2="520.0" stroke="#26323D" stroke-width="2.5" stroke-linecap="butt" marker-end="url(#arrow-ink)"/>
   <rect x="356.0" y="484.0" width="334.0" height="72.0" rx="10" fill="#FFFFFF" stroke="#26323D" stroke-width="2"/>
-  <text x="523.0" y="529.0" class="s" text-anchor="middle" style="fill:#26323D">HNSW / IVFFlat / exact</text>
+  <text x="523.0" y="529.0" class="s" text-anchor="middle" style="fill:#26323D">HNSW / IVF / exact</text>
   <line x1="690.0" y1="520.0" x2="726.0" y2="520.0" stroke="#52606D" stroke-width="2" stroke-linecap="butt" marker-end="url(#arrow-sub)"/>
   <rect x="730.0" y="100.0" width="310.0" height="470.0" rx="12" fill="#E6F2F1" stroke="#0F766E" stroke-width="2.5"/>
   <text x="756.0" y="144.0" class="b" text-anchor="start">RUM</text>

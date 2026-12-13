@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 760" role="img" aria-labelledby="title desc">
   <title id="title">インデックス選択の2段階</title>
-  <desc id="desc">第一段階では、完全一致、範囲・順序、前方一致、全文・包含、近傍という検索要求から候補を絞る。第二段階では、Read・Update・Memory、近似の精度、データの件数・分布・物理配置、検索頻度・更新頻度・選択率をもとに、作らないことも含めて決める。</desc>
+  <desc id="desc">第一段階では、完全一致、範囲・順序、前方一致、語・包含、類似という検索要求から候補を絞る。完全一致は Hash か B+Tree、範囲・順序は B+Tree か範囲の要約、前方一致は B+Tree か Radix Tree、語・包含は転置インデックス、類似は HNSW、IVF、厳密な探索。第二段階では、Read・Update・Memory、近似の精度、データの件数・分布・物理的な並び、検索頻度・更新頻度・選択率をもとに、作らないことも含めて決める。</desc>
   <defs>
     <marker id="arrow-ink" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#26323D"/></marker>
     <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#B45309"/></marker>
@@ -13,6 +13,8 @@
     .h { font-size: 34px; font-weight: 700; }
     .b { font-size: 30px; font-weight: 700; }
     .m { font-size: 28px; }
+    .c { font-size: 26px; }
+    .bm { font-size: 28px; font-weight: 700; }
     .s { font-size: 25px; fill: #52606D; }
     .mono { font-family: Menlo, "SFMono-Regular", Consolas, monospace; font-size: 25px; }
     .monob { font-family: Menlo, "SFMono-Regular", Consolas, monospace; font-size: 27px; font-weight: 700; }
@@ -26,31 +28,31 @@
   <text x="175.0" y="145.0" class="m" text-anchor="middle">完全一致</text>
   <line x1="310.0" y1="136.0" x2="352.0" y2="136.0" stroke="#26323D" stroke-width="2.5" stroke-linecap="butt" marker-end="url(#arrow-ink)"/>
   <rect x="356.0" y="100.0" width="334.0" height="72.0" rx="10" fill="#FFFFFF" stroke="#26323D" stroke-width="2"/>
-  <text x="523.0" y="145.0" class="s" text-anchor="middle" style="fill:#26323D">B-tree / Hash</text>
+  <text x="523.0" y="145.0" class="s" text-anchor="middle" style="fill:#26323D">Hash / B+Tree</text>
   <line x1="690.0" y1="136.0" x2="726.0" y2="136.0" stroke="#52606D" stroke-width="2" stroke-linecap="butt" marker-end="url(#arrow-sub)"/>
   <rect x="40.0" y="196.0" width="270.0" height="72.0" rx="10" fill="#E3ECF6" stroke="#1D4E89" stroke-width="2.5"/>
   <text x="175.0" y="241.0" class="m" text-anchor="middle">範囲・順序</text>
   <line x1="310.0" y1="232.0" x2="352.0" y2="232.0" stroke="#26323D" stroke-width="2.5" stroke-linecap="butt" marker-end="url(#arrow-ink)"/>
   <rect x="356.0" y="196.0" width="334.0" height="72.0" rx="10" fill="#FFFFFF" stroke="#26323D" stroke-width="2"/>
-  <text x="523.0" y="241.0" class="s" text-anchor="middle" style="fill:#26323D">B-tree / BRIN</text>
+  <text x="523.0" y="241.0" class="s" text-anchor="middle" style="fill:#26323D">B+Tree / 範囲の要約</text>
   <line x1="690.0" y1="232.0" x2="726.0" y2="232.0" stroke="#52606D" stroke-width="2" stroke-linecap="butt" marker-end="url(#arrow-sub)"/>
   <rect x="40.0" y="292.0" width="270.0" height="72.0" rx="10" fill="#E3ECF6" stroke="#1D4E89" stroke-width="2.5"/>
   <text x="175.0" y="337.0" class="m" text-anchor="middle">前方一致</text>
   <line x1="310.0" y1="328.0" x2="352.0" y2="328.0" stroke="#26323D" stroke-width="2.5" stroke-linecap="butt" marker-end="url(#arrow-ink)"/>
   <rect x="356.0" y="292.0" width="334.0" height="72.0" rx="10" fill="#FFFFFF" stroke="#26323D" stroke-width="2"/>
-  <text x="523.0" y="337.0" class="s" text-anchor="middle" style="fill:#26323D">B-tree（演算子クラス）</text>
+  <text x="523.0" y="337.0" class="s" text-anchor="middle" style="fill:#26323D">B+Tree / Radix Tree</text>
   <line x1="690.0" y1="328.0" x2="726.0" y2="328.0" stroke="#52606D" stroke-width="2" stroke-linecap="butt" marker-end="url(#arrow-sub)"/>
   <rect x="40.0" y="388.0" width="270.0" height="72.0" rx="10" fill="#E3ECF6" stroke="#1D4E89" stroke-width="2.5"/>
-  <text x="175.0" y="433.0" class="m" text-anchor="middle">全文・包含</text>
+  <text x="175.0" y="433.0" class="m" text-anchor="middle">語・包含</text>
   <line x1="310.0" y1="424.0" x2="352.0" y2="424.0" stroke="#26323D" stroke-width="2.5" stroke-linecap="butt" marker-end="url(#arrow-ink)"/>
   <rect x="356.0" y="388.0" width="334.0" height="72.0" rx="10" fill="#FFFFFF" stroke="#26323D" stroke-width="2"/>
-  <text x="523.0" y="433.0" class="s" text-anchor="middle" style="fill:#26323D">GIN</text>
+  <text x="523.0" y="433.0" class="s" text-anchor="middle" style="fill:#26323D">転置インデックス</text>
   <line x1="690.0" y1="424.0" x2="726.0" y2="424.0" stroke="#52606D" stroke-width="2" stroke-linecap="butt" marker-end="url(#arrow-sub)"/>
   <rect x="40.0" y="484.0" width="270.0" height="72.0" rx="10" fill="#E3ECF6" stroke="#1D4E89" stroke-width="2.5"/>
-  <text x="175.0" y="529.0" class="m" text-anchor="middle">近傍</text>
+  <text x="175.0" y="529.0" class="m" text-anchor="middle">類似</text>
   <line x1="310.0" y1="520.0" x2="352.0" y2="520.0" stroke="#26323D" stroke-width="2.5" stroke-linecap="butt" marker-end="url(#arrow-ink)"/>
   <rect x="356.0" y="484.0" width="334.0" height="72.0" rx="10" fill="#FFFFFF" stroke="#26323D" stroke-width="2"/>
-  <text x="523.0" y="529.0" class="s" text-anchor="middle" style="fill:#26323D">HNSW / IVFFlat / Exact</text>
+  <text x="523.0" y="529.0" class="s" text-anchor="middle" style="fill:#26323D">HNSW / IVF / 厳密</text>
   <line x1="690.0" y1="520.0" x2="726.0" y2="520.0" stroke="#52606D" stroke-width="2" stroke-linecap="butt" marker-end="url(#arrow-sub)"/>
   <rect x="730.0" y="100.0" width="310.0" height="470.0" rx="12" fill="#E6F2F1" stroke="#0F766E" stroke-width="2.5"/>
   <text x="756.0" y="144.0" class="b" text-anchor="start">RUM</text>
@@ -59,7 +61,7 @@
   <text x="756.0" y="260.0" class="b" text-anchor="start">精度</text>
   <text x="756.0" y="294.0" class="s" text-anchor="start">近似検索の Recall</text>
   <text x="756.0" y="346.0" class="b" text-anchor="start">データ</text>
-  <text x="756.0" y="380.0" class="s" text-anchor="start">件数・分布・物理配置</text>
+  <text x="756.0" y="380.0" class="s" text-anchor="start">件数・分布・並び</text>
   <text x="756.0" y="432.0" class="b" text-anchor="start">ワークロード</text>
   <text x="756.0" y="466.0" class="s" text-anchor="start">検索頻度・更新頻度</text>
   <text x="756.0" y="496.0" class="s" text-anchor="start">選択率</text>
