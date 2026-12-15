@@ -1,0 +1,634 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 980" role="img" aria-labelledby="title desc">
+  <title id="title">Shannon’s twin: rebuilding the text from the numbers alone</title>
+  <desc id="desc">Animation. At the top, the subject guesses the text THERE IS NO REVERSE ON A MOTORCYCLE A one symbol at a time, and the number of the guess that was right appears under each symbol. Only this row of numbers is sent. At the bottom, a twin who guesses the same way receives the numbers, writes down the guess at that try, and rebuilds the same text one symbol at a time. 24 of the 37 symbols were right on the first guess. The numbers are the first line of example (9) in Shannon (1951).</desc>
+  <defs>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#26323D"/></marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#B45309"/></marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1D4E89"/></marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0F766E"/></marker>
+    <marker id="arrow-sub" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#52606D"/></marker>
+  </defs>
+  <style>
+    text { font-family: "Hiragino Sans", "Noto Sans CJK JP", "Noto Sans JP", "Helvetica Neue", Arial, sans-serif; fill: #26323D; }
+    .h { font-size: 34px; font-weight: 700; }
+    .b { font-size: 30px; font-weight: 700; }
+    .m { font-size: 28px; }
+    .s { font-size: 25px; fill: #52606D; }
+    .t { font-size: 23px; fill: #52606D; }
+    .mono { font-family: Menlo, "SFMono-Regular", Consolas, monospace; font-size: 26px; }
+    .monob { font-family: Menlo, "SFMono-Regular", Consolas, monospace; font-size: 28px; font-weight: 700; }
+    .static { display: none; }
+    .anim * { transform-box: view-box; transform-origin: 0 0; }
+    @keyframes c0 { 0.00% { opacity: 0 } 3.00% { opacity: 0 } 4.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .c0 { animation: c0 18s linear infinite normal; }
+    @keyframes c1 { 0.00% { opacity: 0 } 4.00% { opacity: 0 } 5.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .c1 { animation: c1 18s linear infinite normal; }
+    @keyframes c2 { 0.00% { opacity: 0 } 5.00% { opacity: 0 } 6.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .c2 { animation: c2 18s linear infinite normal; }
+    @keyframes c3 { 0.00% { opacity: 0 } 6.00% { opacity: 0 } 7.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .c3 { animation: c3 18s linear infinite normal; }
+    @keyframes c4 { 0.00% { opacity: 0 } 7.00% { opacity: 0 } 8.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .c4 { animation: c4 18s linear infinite normal; }
+    @keyframes c5 { 0.00% { opacity: 0 } 8.00% { opacity: 0 } 9.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .c5 { animation: c5 18s linear infinite normal; }
+    @keyframes c6 { 0.00% { opacity: 0 } 9.00% { opacity: 0 } 10.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .c6 { animation: c6 18s linear infinite normal; }
+    @keyframes c7 { 0.00% { opacity: 0 } 10.00% { opacity: 0 } 11.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .c7 { animation: c7 18s linear infinite normal; }
+    @keyframes c8 { 0.00% { opacity: 0 } 11.00% { opacity: 0 } 12.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .c8 { animation: c8 18s linear infinite normal; }
+    @keyframes c9 { 0.00% { opacity: 0 } 12.00% { opacity: 0 } 13.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .c9 { animation: c9 18s linear infinite normal; }
+    @keyframes c10 { 0.00% { opacity: 0 } 13.00% { opacity: 0 } 14.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .c10 { animation: c10 18s linear infinite normal; }
+    @keyframes c11 { 0.00% { opacity: 0 } 14.00% { opacity: 0 } 15.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .c11 { animation: c11 18s linear infinite normal; }
+    @keyframes c12 { 0.00% { opacity: 0 } 15.00% { opacity: 0 } 16.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .c12 { animation: c12 18s linear infinite normal; }
+    @keyframes c13 { 0.00% { opacity: 0 } 16.00% { opacity: 0 } 17.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .c13 { animation: c13 18s linear infinite normal; }
+    @keyframes c14 { 0.00% { opacity: 0 } 17.00% { opacity: 0 } 18.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .c14 { animation: c14 18s linear infinite normal; }
+    @keyframes c15 { 0.00% { opacity: 0 } 18.00% { opacity: 0 } 19.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .c15 { animation: c15 18s linear infinite normal; }
+    @keyframes c16 { 0.00% { opacity: 0 } 19.00% { opacity: 0 } 20.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .c16 { animation: c16 18s linear infinite normal; }
+    @keyframes c17 { 0.00% { opacity: 0 } 20.00% { opacity: 0 } 21.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .c17 { animation: c17 18s linear infinite normal; }
+    @keyframes c18 { 0.00% { opacity: 0 } 21.00% { opacity: 0 } 22.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .c18 { animation: c18 18s linear infinite normal; }
+    @keyframes c19 { 0.00% { opacity: 0 } 22.00% { opacity: 0 } 23.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .c19 { animation: c19 18s linear infinite normal; }
+    @keyframes c20 { 0.00% { opacity: 0 } 23.00% { opacity: 0 } 24.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .c20 { animation: c20 18s linear infinite normal; }
+    @keyframes c21 { 0.00% { opacity: 0 } 24.00% { opacity: 0 } 25.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .c21 { animation: c21 18s linear infinite normal; }
+    @keyframes c22 { 0.00% { opacity: 0 } 25.00% { opacity: 0 } 26.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .c22 { animation: c22 18s linear infinite normal; }
+    @keyframes c23 { 0.00% { opacity: 0 } 26.00% { opacity: 0 } 27.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .c23 { animation: c23 18s linear infinite normal; }
+    @keyframes c24 { 0.00% { opacity: 0 } 27.00% { opacity: 0 } 28.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .c24 { animation: c24 18s linear infinite normal; }
+    @keyframes c25 { 0.00% { opacity: 0 } 28.00% { opacity: 0 } 29.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .c25 { animation: c25 18s linear infinite normal; }
+    @keyframes c26 { 0.00% { opacity: 0 } 29.00% { opacity: 0 } 30.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .c26 { animation: c26 18s linear infinite normal; }
+    @keyframes c27 { 0.00% { opacity: 0 } 30.00% { opacity: 0 } 31.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .c27 { animation: c27 18s linear infinite normal; }
+    @keyframes c28 { 0.00% { opacity: 0 } 31.00% { opacity: 0 } 32.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .c28 { animation: c28 18s linear infinite normal; }
+    @keyframes c29 { 0.00% { opacity: 0 } 32.00% { opacity: 0 } 33.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .c29 { animation: c29 18s linear infinite normal; }
+    @keyframes c30 { 0.00% { opacity: 0 } 33.00% { opacity: 0 } 34.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .c30 { animation: c30 18s linear infinite normal; }
+    @keyframes c31 { 0.00% { opacity: 0 } 34.00% { opacity: 0 } 35.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .c31 { animation: c31 18s linear infinite normal; }
+    @keyframes c32 { 0.00% { opacity: 0 } 35.00% { opacity: 0 } 36.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .c32 { animation: c32 18s linear infinite normal; }
+    @keyframes c33 { 0.00% { opacity: 0 } 36.00% { opacity: 0 } 37.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .c33 { animation: c33 18s linear infinite normal; }
+    @keyframes c34 { 0.00% { opacity: 0 } 37.00% { opacity: 0 } 38.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .c34 { animation: c34 18s linear infinite normal; }
+    @keyframes c35 { 0.00% { opacity: 0 } 38.00% { opacity: 0 } 39.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .c35 { animation: c35 18s linear infinite normal; }
+    @keyframes c36 { 0.00% { opacity: 0 } 39.00% { opacity: 0 } 40.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .c36 { animation: c36 18s linear infinite normal; }
+    @keyframes mid { 0.00% { opacity: 0 } 41.00% { opacity: 0 } 42.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .mid { animation: mid 18s linear infinite normal; }
+    @keyframes t0 { 0.00% { opacity: 0 } 50.00% { opacity: 0 } 51.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .t0 { animation: t0 18s linear infinite normal; }
+    @keyframes t1 { 0.00% { opacity: 0 } 51.00% { opacity: 0 } 52.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .t1 { animation: t1 18s linear infinite normal; }
+    @keyframes t2 { 0.00% { opacity: 0 } 52.00% { opacity: 0 } 53.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .t2 { animation: t2 18s linear infinite normal; }
+    @keyframes t3 { 0.00% { opacity: 0 } 53.00% { opacity: 0 } 54.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .t3 { animation: t3 18s linear infinite normal; }
+    @keyframes t4 { 0.00% { opacity: 0 } 54.00% { opacity: 0 } 55.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .t4 { animation: t4 18s linear infinite normal; }
+    @keyframes t5 { 0.00% { opacity: 0 } 55.00% { opacity: 0 } 56.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .t5 { animation: t5 18s linear infinite normal; }
+    @keyframes t6 { 0.00% { opacity: 0 } 56.00% { opacity: 0 } 57.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .t6 { animation: t6 18s linear infinite normal; }
+    @keyframes t7 { 0.00% { opacity: 0 } 57.00% { opacity: 0 } 58.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .t7 { animation: t7 18s linear infinite normal; }
+    @keyframes t8 { 0.00% { opacity: 0 } 58.00% { opacity: 0 } 59.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .t8 { animation: t8 18s linear infinite normal; }
+    @keyframes t9 { 0.00% { opacity: 0 } 59.00% { opacity: 0 } 60.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .t9 { animation: t9 18s linear infinite normal; }
+    @keyframes t10 { 0.00% { opacity: 0 } 60.00% { opacity: 0 } 61.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .t10 { animation: t10 18s linear infinite normal; }
+    @keyframes t11 { 0.00% { opacity: 0 } 61.00% { opacity: 0 } 62.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .t11 { animation: t11 18s linear infinite normal; }
+    @keyframes t12 { 0.00% { opacity: 0 } 62.00% { opacity: 0 } 63.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .t12 { animation: t12 18s linear infinite normal; }
+    @keyframes t13 { 0.00% { opacity: 0 } 63.00% { opacity: 0 } 64.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .t13 { animation: t13 18s linear infinite normal; }
+    @keyframes t14 { 0.00% { opacity: 0 } 64.00% { opacity: 0 } 65.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .t14 { animation: t14 18s linear infinite normal; }
+    @keyframes t15 { 0.00% { opacity: 0 } 65.00% { opacity: 0 } 66.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .t15 { animation: t15 18s linear infinite normal; }
+    @keyframes t16 { 0.00% { opacity: 0 } 66.00% { opacity: 0 } 67.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .t16 { animation: t16 18s linear infinite normal; }
+    @keyframes t17 { 0.00% { opacity: 0 } 67.00% { opacity: 0 } 68.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .t17 { animation: t17 18s linear infinite normal; }
+    @keyframes t18 { 0.00% { opacity: 0 } 68.00% { opacity: 0 } 69.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .t18 { animation: t18 18s linear infinite normal; }
+    @keyframes t19 { 0.00% { opacity: 0 } 69.00% { opacity: 0 } 70.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .t19 { animation: t19 18s linear infinite normal; }
+    @keyframes t20 { 0.00% { opacity: 0 } 70.00% { opacity: 0 } 71.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .t20 { animation: t20 18s linear infinite normal; }
+    @keyframes t21 { 0.00% { opacity: 0 } 71.00% { opacity: 0 } 72.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .t21 { animation: t21 18s linear infinite normal; }
+    @keyframes t22 { 0.00% { opacity: 0 } 72.00% { opacity: 0 } 73.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .t22 { animation: t22 18s linear infinite normal; }
+    @keyframes t23 { 0.00% { opacity: 0 } 73.00% { opacity: 0 } 74.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .t23 { animation: t23 18s linear infinite normal; }
+    @keyframes t24 { 0.00% { opacity: 0 } 74.00% { opacity: 0 } 75.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .t24 { animation: t24 18s linear infinite normal; }
+    @keyframes t25 { 0.00% { opacity: 0 } 75.00% { opacity: 0 } 76.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .t25 { animation: t25 18s linear infinite normal; }
+    @keyframes t26 { 0.00% { opacity: 0 } 76.00% { opacity: 0 } 77.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .t26 { animation: t26 18s linear infinite normal; }
+    @keyframes t27 { 0.00% { opacity: 0 } 77.00% { opacity: 0 } 78.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .t27 { animation: t27 18s linear infinite normal; }
+    @keyframes t28 { 0.00% { opacity: 0 } 78.00% { opacity: 0 } 79.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .t28 { animation: t28 18s linear infinite normal; }
+    @keyframes t29 { 0.00% { opacity: 0 } 79.00% { opacity: 0 } 80.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .t29 { animation: t29 18s linear infinite normal; }
+    @keyframes t30 { 0.00% { opacity: 0 } 80.00% { opacity: 0 } 81.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .t30 { animation: t30 18s linear infinite normal; }
+    @keyframes t31 { 0.00% { opacity: 0 } 81.00% { opacity: 0 } 82.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .t31 { animation: t31 18s linear infinite normal; }
+    @keyframes t32 { 0.00% { opacity: 0 } 82.00% { opacity: 0 } 83.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .t32 { animation: t32 18s linear infinite normal; }
+    @keyframes t33 { 0.00% { opacity: 0 } 83.00% { opacity: 0 } 84.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .t33 { animation: t33 18s linear infinite normal; }
+    @keyframes t34 { 0.00% { opacity: 0 } 84.00% { opacity: 0 } 85.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .t34 { animation: t34 18s linear infinite normal; }
+    @keyframes t35 { 0.00% { opacity: 0 } 85.00% { opacity: 0 } 86.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .t35 { animation: t35 18s linear infinite normal; }
+    @keyframes t36 { 0.00% { opacity: 0 } 86.00% { opacity: 0 } 87.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .t36 { animation: t36 18s linear infinite normal; }
+    @keyframes rx { 0.00% { opacity: 0 } 44.00% { opacity: 0 } 45.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .rx { animation: rx 18s linear infinite normal; }
+    @media (prefers-reduced-motion: reduce) {
+      .anim { display: none; }
+      .static { display: inline; }
+      * { animation: none !important; }
+    }
+  </style>
+  <rect width="1080" height="980" fill="#F4F6F8"/>
+  <text x="40.0" y="64.0" class="m" text-anchor="start">1. Subject: guess each symbol, write how many tries it took</text>
+  <rect x="63.0" y="102.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="84.0" y="140.0" class="monob" text-anchor="middle" style="fill:#26323D">T</text>
+  <g class="c0">
+  <text x="84.0" y="190.0" class="mono" text-anchor="middle" style="fill:#52606D">1</text>
+  </g>
+  <rect x="111.0" y="102.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="132.0" y="140.0" class="monob" text-anchor="middle" style="fill:#26323D">H</text>
+  <g class="c1">
+  <text x="132.0" y="190.0" class="mono" text-anchor="middle" style="fill:#52606D">1</text>
+  </g>
+  <rect x="159.0" y="102.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="180.0" y="140.0" class="monob" text-anchor="middle" style="fill:#26323D">E</text>
+  <g class="c2">
+  <text x="180.0" y="190.0" class="mono" text-anchor="middle" style="fill:#52606D">1</text>
+  </g>
+  <rect x="207.0" y="102.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="228.0" y="140.0" class="monob" text-anchor="middle" style="fill:#26323D">R</text>
+  <g class="c3">
+  <text x="228.0" y="190.0" class="monob" text-anchor="middle" style="fill:#B45309">5</text>
+  </g>
+  <rect x="255.0" y="102.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="276.0" y="140.0" class="monob" text-anchor="middle" style="fill:#26323D">E</text>
+  <g class="c4">
+  <text x="276.0" y="190.0" class="mono" text-anchor="middle" style="fill:#52606D">1</text>
+  </g>
+  <rect x="303.0" y="102.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="324.0" y="140.0" class="monob" text-anchor="middle" style="fill:#94A3B8">·</text>
+  <g class="c5">
+  <text x="324.0" y="190.0" class="mono" text-anchor="middle" style="fill:#52606D">1</text>
+  </g>
+  <rect x="351.0" y="102.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="372.0" y="140.0" class="monob" text-anchor="middle" style="fill:#26323D">I</text>
+  <g class="c6">
+  <text x="372.0" y="190.0" class="monob" text-anchor="middle" style="fill:#B45309">2</text>
+  </g>
+  <rect x="399.0" y="102.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="420.0" y="140.0" class="monob" text-anchor="middle" style="fill:#26323D">S</text>
+  <g class="c7">
+  <text x="420.0" y="190.0" class="mono" text-anchor="middle" style="fill:#52606D">1</text>
+  </g>
+  <rect x="447.0" y="102.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="468.0" y="140.0" class="monob" text-anchor="middle" style="fill:#94A3B8">·</text>
+  <g class="c8">
+  <text x="468.0" y="190.0" class="mono" text-anchor="middle" style="fill:#52606D">1</text>
+  </g>
+  <rect x="495.0" y="102.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="516.0" y="140.0" class="monob" text-anchor="middle" style="fill:#26323D">N</text>
+  <g class="c9">
+  <text x="516.0" y="190.0" class="monob" text-anchor="middle" style="fill:#B45309">2</text>
+  </g>
+  <rect x="543.0" y="102.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="564.0" y="140.0" class="monob" text-anchor="middle" style="fill:#26323D">O</text>
+  <g class="c10">
+  <text x="564.0" y="190.0" class="mono" text-anchor="middle" style="fill:#52606D">1</text>
+  </g>
+  <rect x="591.0" y="102.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="612.0" y="140.0" class="monob" text-anchor="middle" style="fill:#94A3B8">·</text>
+  <g class="c11">
+  <text x="612.0" y="190.0" class="mono" text-anchor="middle" style="fill:#52606D">1</text>
+  </g>
+  <rect x="639.0" y="102.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="660.0" y="140.0" class="monob" text-anchor="middle" style="fill:#26323D">R</text>
+  <g class="c12">
+  <text x="660.0" y="190.0" class="monob" text-anchor="middle" style="fill:#B45309">15</text>
+  </g>
+  <rect x="687.0" y="102.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="708.0" y="140.0" class="monob" text-anchor="middle" style="fill:#26323D">E</text>
+  <g class="c13">
+  <text x="708.0" y="190.0" class="mono" text-anchor="middle" style="fill:#52606D">1</text>
+  </g>
+  <rect x="735.0" y="102.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="756.0" y="140.0" class="monob" text-anchor="middle" style="fill:#26323D">V</text>
+  <g class="c14">
+  <text x="756.0" y="190.0" class="monob" text-anchor="middle" style="fill:#B45309">17</text>
+  </g>
+  <rect x="783.0" y="102.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="804.0" y="140.0" class="monob" text-anchor="middle" style="fill:#26323D">E</text>
+  <g class="c15">
+  <text x="804.0" y="190.0" class="mono" text-anchor="middle" style="fill:#52606D">1</text>
+  </g>
+  <rect x="831.0" y="102.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="852.0" y="140.0" class="monob" text-anchor="middle" style="fill:#26323D">R</text>
+  <g class="c16">
+  <text x="852.0" y="190.0" class="mono" text-anchor="middle" style="fill:#52606D">1</text>
+  </g>
+  <rect x="879.0" y="102.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="900.0" y="140.0" class="monob" text-anchor="middle" style="fill:#26323D">S</text>
+  <g class="c17">
+  <text x="900.0" y="190.0" class="mono" text-anchor="middle" style="fill:#52606D">1</text>
+  </g>
+  <rect x="927.0" y="102.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="948.0" y="140.0" class="monob" text-anchor="middle" style="fill:#26323D">E</text>
+  <g class="c18">
+  <text x="948.0" y="190.0" class="monob" text-anchor="middle" style="fill:#B45309">2</text>
+  </g>
+  <rect x="975.0" y="102.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="996.0" y="140.0" class="monob" text-anchor="middle" style="fill:#94A3B8">·</text>
+  <g class="c19">
+  <text x="996.0" y="190.0" class="mono" text-anchor="middle" style="fill:#52606D">1</text>
+  </g>
+  <rect x="63.0" y="232.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="84.0" y="270.0" class="monob" text-anchor="middle" style="fill:#26323D">O</text>
+  <g class="c20">
+  <text x="84.0" y="320.0" class="monob" text-anchor="middle" style="fill:#B45309">3</text>
+  </g>
+  <rect x="111.0" y="232.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="132.0" y="270.0" class="monob" text-anchor="middle" style="fill:#26323D">N</text>
+  <g class="c21">
+  <text x="132.0" y="320.0" class="monob" text-anchor="middle" style="fill:#B45309">2</text>
+  </g>
+  <rect x="159.0" y="232.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="180.0" y="270.0" class="monob" text-anchor="middle" style="fill:#94A3B8">·</text>
+  <g class="c22">
+  <text x="180.0" y="320.0" class="mono" text-anchor="middle" style="fill:#52606D">1</text>
+  </g>
+  <rect x="207.0" y="232.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="228.0" y="270.0" class="monob" text-anchor="middle" style="fill:#26323D">A</text>
+  <g class="c23">
+  <text x="228.0" y="320.0" class="monob" text-anchor="middle" style="fill:#B45309">2</text>
+  </g>
+  <rect x="255.0" y="232.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="276.0" y="270.0" class="monob" text-anchor="middle" style="fill:#94A3B8">·</text>
+  <g class="c24">
+  <text x="276.0" y="320.0" class="monob" text-anchor="middle" style="fill:#B45309">2</text>
+  </g>
+  <rect x="303.0" y="232.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="324.0" y="270.0" class="monob" text-anchor="middle" style="fill:#26323D">M</text>
+  <g class="c25">
+  <text x="324.0" y="320.0" class="monob" text-anchor="middle" style="fill:#B45309">7</text>
+  </g>
+  <rect x="351.0" y="232.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="372.0" y="270.0" class="monob" text-anchor="middle" style="fill:#26323D">O</text>
+  <g class="c26">
+  <text x="372.0" y="320.0" class="mono" text-anchor="middle" style="fill:#52606D">1</text>
+  </g>
+  <rect x="399.0" y="232.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="420.0" y="270.0" class="monob" text-anchor="middle" style="fill:#26323D">T</text>
+  <g class="c27">
+  <text x="420.0" y="320.0" class="mono" text-anchor="middle" style="fill:#52606D">1</text>
+  </g>
+  <rect x="447.0" y="232.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="468.0" y="270.0" class="monob" text-anchor="middle" style="fill:#26323D">O</text>
+  <g class="c28">
+  <text x="468.0" y="320.0" class="mono" text-anchor="middle" style="fill:#52606D">1</text>
+  </g>
+  <rect x="495.0" y="232.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="516.0" y="270.0" class="monob" text-anchor="middle" style="fill:#26323D">R</text>
+  <g class="c29">
+  <text x="516.0" y="320.0" class="mono" text-anchor="middle" style="fill:#52606D">1</text>
+  </g>
+  <rect x="543.0" y="232.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="564.0" y="270.0" class="monob" text-anchor="middle" style="fill:#26323D">C</text>
+  <g class="c30">
+  <text x="564.0" y="320.0" class="monob" text-anchor="middle" style="fill:#B45309">4</text>
+  </g>
+  <rect x="591.0" y="232.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="612.0" y="270.0" class="monob" text-anchor="middle" style="fill:#26323D">Y</text>
+  <g class="c31">
+  <text x="612.0" y="320.0" class="mono" text-anchor="middle" style="fill:#52606D">1</text>
+  </g>
+  <rect x="639.0" y="232.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="660.0" y="270.0" class="monob" text-anchor="middle" style="fill:#26323D">C</text>
+  <g class="c32">
+  <text x="660.0" y="320.0" class="mono" text-anchor="middle" style="fill:#52606D">1</text>
+  </g>
+  <rect x="687.0" y="232.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="708.0" y="270.0" class="monob" text-anchor="middle" style="fill:#26323D">L</text>
+  <g class="c33">
+  <text x="708.0" y="320.0" class="mono" text-anchor="middle" style="fill:#52606D">1</text>
+  </g>
+  <rect x="735.0" y="232.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="756.0" y="270.0" class="monob" text-anchor="middle" style="fill:#26323D">E</text>
+  <g class="c34">
+  <text x="756.0" y="320.0" class="mono" text-anchor="middle" style="fill:#52606D">1</text>
+  </g>
+  <rect x="783.0" y="232.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="804.0" y="270.0" class="monob" text-anchor="middle" style="fill:#94A3B8">·</text>
+  <g class="c35">
+  <text x="804.0" y="320.0" class="monob" text-anchor="middle" style="fill:#B45309">3</text>
+  </g>
+  <rect x="831.0" y="232.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="852.0" y="270.0" class="monob" text-anchor="middle" style="fill:#26323D">A</text>
+  <g class="c36">
+  <text x="852.0" y="320.0" class="mono" text-anchor="middle" style="fill:#52606D">1</text>
+  </g>
+  <g class="mid">
+  <line x1="540.0" y1="395.0" x2="540.0" y2="455.0" stroke="#B45309" stroke-width="3" marker-end="url(#arrow-amber)"/>
+  <text x="564.0" y="434.0" class="b" text-anchor="start" style="fill:#B45309">Only the numbers are sent</text>
+  </g>
+  <text x="40.0" y="510.0" class="m" text-anchor="start">2. Twin: guess the same way, stop at that try</text>
+  <g class="rx">
+  <text x="84.0" y="578.0" class="mono" text-anchor="middle" style="fill:#52606D">1</text>
+  </g>
+  <rect x="63.0" y="602.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <g class="t0">
+  <text x="84.0" y="640.0" class="monob" text-anchor="middle" style="fill:#0F766E">T</text>
+  </g>
+  <g class="rx">
+  <text x="132.0" y="578.0" class="mono" text-anchor="middle" style="fill:#52606D">1</text>
+  </g>
+  <rect x="111.0" y="602.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <g class="t1">
+  <text x="132.0" y="640.0" class="monob" text-anchor="middle" style="fill:#0F766E">H</text>
+  </g>
+  <g class="rx">
+  <text x="180.0" y="578.0" class="mono" text-anchor="middle" style="fill:#52606D">1</text>
+  </g>
+  <rect x="159.0" y="602.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <g class="t2">
+  <text x="180.0" y="640.0" class="monob" text-anchor="middle" style="fill:#0F766E">E</text>
+  </g>
+  <g class="rx">
+  <text x="228.0" y="578.0" class="monob" text-anchor="middle" style="fill:#B45309">5</text>
+  </g>
+  <rect x="207.0" y="602.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <g class="t3">
+  <text x="228.0" y="640.0" class="monob" text-anchor="middle" style="fill:#0F766E">R</text>
+  </g>
+  <g class="rx">
+  <text x="276.0" y="578.0" class="mono" text-anchor="middle" style="fill:#52606D">1</text>
+  </g>
+  <rect x="255.0" y="602.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <g class="t4">
+  <text x="276.0" y="640.0" class="monob" text-anchor="middle" style="fill:#0F766E">E</text>
+  </g>
+  <g class="rx">
+  <text x="324.0" y="578.0" class="mono" text-anchor="middle" style="fill:#52606D">1</text>
+  </g>
+  <rect x="303.0" y="602.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <g class="t5">
+  <text x="324.0" y="640.0" class="monob" text-anchor="middle" style="fill:#94A3B8">·</text>
+  </g>
+  <g class="rx">
+  <text x="372.0" y="578.0" class="monob" text-anchor="middle" style="fill:#B45309">2</text>
+  </g>
+  <rect x="351.0" y="602.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <g class="t6">
+  <text x="372.0" y="640.0" class="monob" text-anchor="middle" style="fill:#0F766E">I</text>
+  </g>
+  <g class="rx">
+  <text x="420.0" y="578.0" class="mono" text-anchor="middle" style="fill:#52606D">1</text>
+  </g>
+  <rect x="399.0" y="602.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <g class="t7">
+  <text x="420.0" y="640.0" class="monob" text-anchor="middle" style="fill:#0F766E">S</text>
+  </g>
+  <g class="rx">
+  <text x="468.0" y="578.0" class="mono" text-anchor="middle" style="fill:#52606D">1</text>
+  </g>
+  <rect x="447.0" y="602.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <g class="t8">
+  <text x="468.0" y="640.0" class="monob" text-anchor="middle" style="fill:#94A3B8">·</text>
+  </g>
+  <g class="rx">
+  <text x="516.0" y="578.0" class="monob" text-anchor="middle" style="fill:#B45309">2</text>
+  </g>
+  <rect x="495.0" y="602.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <g class="t9">
+  <text x="516.0" y="640.0" class="monob" text-anchor="middle" style="fill:#0F766E">N</text>
+  </g>
+  <g class="rx">
+  <text x="564.0" y="578.0" class="mono" text-anchor="middle" style="fill:#52606D">1</text>
+  </g>
+  <rect x="543.0" y="602.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <g class="t10">
+  <text x="564.0" y="640.0" class="monob" text-anchor="middle" style="fill:#0F766E">O</text>
+  </g>
+  <g class="rx">
+  <text x="612.0" y="578.0" class="mono" text-anchor="middle" style="fill:#52606D">1</text>
+  </g>
+  <rect x="591.0" y="602.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <g class="t11">
+  <text x="612.0" y="640.0" class="monob" text-anchor="middle" style="fill:#94A3B8">·</text>
+  </g>
+  <g class="rx">
+  <text x="660.0" y="578.0" class="monob" text-anchor="middle" style="fill:#B45309">15</text>
+  </g>
+  <rect x="639.0" y="602.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <g class="t12">
+  <text x="660.0" y="640.0" class="monob" text-anchor="middle" style="fill:#0F766E">R</text>
+  </g>
+  <g class="rx">
+  <text x="708.0" y="578.0" class="mono" text-anchor="middle" style="fill:#52606D">1</text>
+  </g>
+  <rect x="687.0" y="602.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <g class="t13">
+  <text x="708.0" y="640.0" class="monob" text-anchor="middle" style="fill:#0F766E">E</text>
+  </g>
+  <g class="rx">
+  <text x="756.0" y="578.0" class="monob" text-anchor="middle" style="fill:#B45309">17</text>
+  </g>
+  <rect x="735.0" y="602.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <g class="t14">
+  <text x="756.0" y="640.0" class="monob" text-anchor="middle" style="fill:#0F766E">V</text>
+  </g>
+  <g class="rx">
+  <text x="804.0" y="578.0" class="mono" text-anchor="middle" style="fill:#52606D">1</text>
+  </g>
+  <rect x="783.0" y="602.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <g class="t15">
+  <text x="804.0" y="640.0" class="monob" text-anchor="middle" style="fill:#0F766E">E</text>
+  </g>
+  <g class="rx">
+  <text x="852.0" y="578.0" class="mono" text-anchor="middle" style="fill:#52606D">1</text>
+  </g>
+  <rect x="831.0" y="602.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <g class="t16">
+  <text x="852.0" y="640.0" class="monob" text-anchor="middle" style="fill:#0F766E">R</text>
+  </g>
+  <g class="rx">
+  <text x="900.0" y="578.0" class="mono" text-anchor="middle" style="fill:#52606D">1</text>
+  </g>
+  <rect x="879.0" y="602.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <g class="t17">
+  <text x="900.0" y="640.0" class="monob" text-anchor="middle" style="fill:#0F766E">S</text>
+  </g>
+  <g class="rx">
+  <text x="948.0" y="578.0" class="monob" text-anchor="middle" style="fill:#B45309">2</text>
+  </g>
+  <rect x="927.0" y="602.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <g class="t18">
+  <text x="948.0" y="640.0" class="monob" text-anchor="middle" style="fill:#0F766E">E</text>
+  </g>
+  <g class="rx">
+  <text x="996.0" y="578.0" class="mono" text-anchor="middle" style="fill:#52606D">1</text>
+  </g>
+  <rect x="975.0" y="602.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <g class="t19">
+  <text x="996.0" y="640.0" class="monob" text-anchor="middle" style="fill:#94A3B8">·</text>
+  </g>
+  <g class="rx">
+  <text x="84.0" y="708.0" class="monob" text-anchor="middle" style="fill:#B45309">3</text>
+  </g>
+  <rect x="63.0" y="732.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <g class="t20">
+  <text x="84.0" y="770.0" class="monob" text-anchor="middle" style="fill:#0F766E">O</text>
+  </g>
+  <g class="rx">
+  <text x="132.0" y="708.0" class="monob" text-anchor="middle" style="fill:#B45309">2</text>
+  </g>
+  <rect x="111.0" y="732.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <g class="t21">
+  <text x="132.0" y="770.0" class="monob" text-anchor="middle" style="fill:#0F766E">N</text>
+  </g>
+  <g class="rx">
+  <text x="180.0" y="708.0" class="mono" text-anchor="middle" style="fill:#52606D">1</text>
+  </g>
+  <rect x="159.0" y="732.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <g class="t22">
+  <text x="180.0" y="770.0" class="monob" text-anchor="middle" style="fill:#94A3B8">·</text>
+  </g>
+  <g class="rx">
+  <text x="228.0" y="708.0" class="monob" text-anchor="middle" style="fill:#B45309">2</text>
+  </g>
+  <rect x="207.0" y="732.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <g class="t23">
+  <text x="228.0" y="770.0" class="monob" text-anchor="middle" style="fill:#0F766E">A</text>
+  </g>
+  <g class="rx">
+  <text x="276.0" y="708.0" class="monob" text-anchor="middle" style="fill:#B45309">2</text>
+  </g>
+  <rect x="255.0" y="732.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <g class="t24">
+  <text x="276.0" y="770.0" class="monob" text-anchor="middle" style="fill:#94A3B8">·</text>
+  </g>
+  <g class="rx">
+  <text x="324.0" y="708.0" class="monob" text-anchor="middle" style="fill:#B45309">7</text>
+  </g>
+  <rect x="303.0" y="732.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <g class="t25">
+  <text x="324.0" y="770.0" class="monob" text-anchor="middle" style="fill:#0F766E">M</text>
+  </g>
+  <g class="rx">
+  <text x="372.0" y="708.0" class="mono" text-anchor="middle" style="fill:#52606D">1</text>
+  </g>
+  <rect x="351.0" y="732.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <g class="t26">
+  <text x="372.0" y="770.0" class="monob" text-anchor="middle" style="fill:#0F766E">O</text>
+  </g>
+  <g class="rx">
+  <text x="420.0" y="708.0" class="mono" text-anchor="middle" style="fill:#52606D">1</text>
+  </g>
+  <rect x="399.0" y="732.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <g class="t27">
+  <text x="420.0" y="770.0" class="monob" text-anchor="middle" style="fill:#0F766E">T</text>
+  </g>
+  <g class="rx">
+  <text x="468.0" y="708.0" class="mono" text-anchor="middle" style="fill:#52606D">1</text>
+  </g>
+  <rect x="447.0" y="732.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <g class="t28">
+  <text x="468.0" y="770.0" class="monob" text-anchor="middle" style="fill:#0F766E">O</text>
+  </g>
+  <g class="rx">
+  <text x="516.0" y="708.0" class="mono" text-anchor="middle" style="fill:#52606D">1</text>
+  </g>
+  <rect x="495.0" y="732.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <g class="t29">
+  <text x="516.0" y="770.0" class="monob" text-anchor="middle" style="fill:#0F766E">R</text>
+  </g>
+  <g class="rx">
+  <text x="564.0" y="708.0" class="monob" text-anchor="middle" style="fill:#B45309">4</text>
+  </g>
+  <rect x="543.0" y="732.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <g class="t30">
+  <text x="564.0" y="770.0" class="monob" text-anchor="middle" style="fill:#0F766E">C</text>
+  </g>
+  <g class="rx">
+  <text x="612.0" y="708.0" class="mono" text-anchor="middle" style="fill:#52606D">1</text>
+  </g>
+  <rect x="591.0" y="732.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <g class="t31">
+  <text x="612.0" y="770.0" class="monob" text-anchor="middle" style="fill:#0F766E">Y</text>
+  </g>
+  <g class="rx">
+  <text x="660.0" y="708.0" class="mono" text-anchor="middle" style="fill:#52606D">1</text>
+  </g>
+  <rect x="639.0" y="732.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <g class="t32">
+  <text x="660.0" y="770.0" class="monob" text-anchor="middle" style="fill:#0F766E">C</text>
+  </g>
+  <g class="rx">
+  <text x="708.0" y="708.0" class="mono" text-anchor="middle" style="fill:#52606D">1</text>
+  </g>
+  <rect x="687.0" y="732.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <g class="t33">
+  <text x="708.0" y="770.0" class="monob" text-anchor="middle" style="fill:#0F766E">L</text>
+  </g>
+  <g class="rx">
+  <text x="756.0" y="708.0" class="mono" text-anchor="middle" style="fill:#52606D">1</text>
+  </g>
+  <rect x="735.0" y="732.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <g class="t34">
+  <text x="756.0" y="770.0" class="monob" text-anchor="middle" style="fill:#0F766E">E</text>
+  </g>
+  <g class="rx">
+  <text x="804.0" y="708.0" class="monob" text-anchor="middle" style="fill:#B45309">3</text>
+  </g>
+  <rect x="783.0" y="732.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <g class="t35">
+  <text x="804.0" y="770.0" class="monob" text-anchor="middle" style="fill:#94A3B8">·</text>
+  </g>
+  <g class="rx">
+  <text x="852.0" y="708.0" class="mono" text-anchor="middle" style="fill:#52606D">1</text>
+  </g>
+  <rect x="831.0" y="732.0" width="42.0" height="54.0" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <g class="t36">
+  <text x="852.0" y="770.0" class="monob" text-anchor="middle" style="fill:#0F766E">A</text>
+  </g>
+  <text x="40.0" y="852.0" class="s" text-anchor="start">24 of the 37 symbols were right on the first try</text>
+  <text x="40.0" y="892.0" class="s" text-anchor="start">The big numbers are at R and V in REVERSE, M in MOTORCYCLE, and so on</text>
+  <text x="40.0" y="944.0" class="t" text-anchor="start">Source: Shannon (1951), example (9), line 1. Spaces (·) were guessed too</text>
+</svg>

@@ -1,0 +1,41 @@
+# Shannon, C. E. (1951). Prediction and Entropy of Printed English. Bell System Technical Journal, 30(1), 50-64.
+# Example (9), first line: the text, and the guess on which the subject got each symbol right (27 symbols incl. space).
+# Transcribed from the paper (scanned PDF); not measured.
+position,symbol,guess
+1,T,1
+2,H,1
+3,E,1
+4,R,5
+5,E,1
+6,SPACE,1
+7,I,2
+8,S,1
+9,SPACE,1
+10,N,2
+11,O,1
+12,SPACE,1
+13,R,15
+14,E,1
+15,V,17
+16,E,1
+17,R,1
+18,S,1
+19,E,2
+20,SPACE,1
+21,O,3
+22,N,2
+23,SPACE,1
+24,A,2
+25,SPACE,2
+26,M,7
+27,O,1
+28,T,1
+29,O,1
+30,R,1
+31,C,4
+32,Y,1
+33,C,1
+34,L,1
+35,E,1
+36,SPACE,3
+37,A,1

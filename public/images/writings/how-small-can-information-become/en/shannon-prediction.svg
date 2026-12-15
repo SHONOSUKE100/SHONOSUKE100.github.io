@@ -17,6 +17,14 @@
     .t { font-size: 23px; fill: #52606D; }
     .mono { font-family: Menlo, "SFMono-Regular", Consolas, monospace; font-size: 26px; }
     .monob { font-family: Menlo, "SFMono-Regular", Consolas, monospace; font-size: 28px; font-weight: 700; }
+    .static { display: none; }
+    .anim * { transform-box: view-box; transform-origin: 0 0; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .anim { display: none; }
+      .static { display: inline; }
+      * { animation: none !important; }
+    }
   </style>
   <rect width="1080" height="1060" fill="#F4F6F8"/>
   <rect x="40.0" y="60.0" width="235.0" height="120.0" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2.5"/>

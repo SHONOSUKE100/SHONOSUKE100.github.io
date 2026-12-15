@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 860" role="img" aria-labelledby="title desc">
+  <title id="title">What it takes to guess what comes next</title>
+  <desc id="desc">Animation. Five example sentences appear from top to bottom, and the blank fills in. From the top: one that spelling alone answers (The sun rises in the eas → t), one that needs grammar (Yesterday she walk → ed), one that needs knowledge (The capital of France is → Paris), one that needs reasoning (I had 3 apples and ate 1, so I have → 2), and one that only someone who followed the whole story can answer (the detective named the culprit → ?). Lower rows need deeper regularities. The examples were made up for illustration.</desc>
+  <defs>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#26323D"/></marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#B45309"/></marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1D4E89"/></marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0F766E"/></marker>
+    <marker id="arrow-sub" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#52606D"/></marker>
+  </defs>
+  <style>
+    text { font-family: "Hiragino Sans", "Noto Sans CJK JP", "Noto Sans JP", "Helvetica Neue", Arial, sans-serif; fill: #26323D; }
+    .h { font-size: 34px; font-weight: 700; }
+    .b { font-size: 30px; font-weight: 700; }
+    .m { font-size: 28px; }
+    .s { font-size: 25px; fill: #52606D; }
+    .t { font-size: 23px; fill: #52606D; }
+    .mono { font-family: Menlo, "SFMono-Regular", Consolas, monospace; font-size: 26px; }
+    .monob { font-family: Menlo, "SFMono-Regular", Consolas, monospace; font-size: 28px; font-weight: 700; }
+    .static { display: none; }
+    .anim * { transform-box: view-box; transform-origin: 0 0; }
+    @keyframes r0 { 0.00% { opacity: 0 } 2.00% { opacity: 0 } 3.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .r0 { animation: r0 14s linear infinite normal; }
+    @keyframes a0 { 0.00% { opacity: 0 } 8.00% { opacity: 0 } 9.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .a0 { animation: a0 14s linear infinite normal; }
+    @keyframes r1 { 0.00% { opacity: 0 } 16.00% { opacity: 0 } 17.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .r1 { animation: r1 14s linear infinite normal; }
+    @keyframes a1 { 0.00% { opacity: 0 } 22.00% { opacity: 0 } 23.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .a1 { animation: a1 14s linear infinite normal; }
+    @keyframes r2 { 0.00% { opacity: 0 } 30.00% { opacity: 0 } 31.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .r2 { animation: r2 14s linear infinite normal; }
+    @keyframes a2 { 0.00% { opacity: 0 } 36.00% { opacity: 0 } 37.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .a2 { animation: a2 14s linear infinite normal; }
+    @keyframes r3 { 0.00% { opacity: 0 } 44.00% { opacity: 0 } 45.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .r3 { animation: r3 14s linear infinite normal; }
+    @keyframes a3 { 0.00% { opacity: 0 } 50.00% { opacity: 0 } 51.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .a3 { animation: a3 14s linear infinite normal; }
+    @keyframes r4 { 0.00% { opacity: 0 } 58.00% { opacity: 0 } 59.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .r4 { animation: r4 14s linear infinite normal; }
+    @keyframes a4 { 0.00% { opacity: 0 } 64.00% { opacity: 0 } 65.50% { opacity: 1 } 96.00% { opacity: 1 } 97.50% { opacity: 0 } 100.00% { opacity: 0 } }
+    .a4 { animation: a4 14s linear infinite normal; }
+    @media (prefers-reduced-motion: reduce) {
+      .anim { display: none; }
+      .static { display: inline; }
+      * { animation: none !important; }
+    }
+  </style>
+  <rect width="1080" height="860" fill="#F4F6F8"/>
+  <text x="40.0" y="56.0" class="h" text-anchor="start">What does guessing the next word take?</text>
+  <text x="40.0" y="96.0" class="t" text-anchor="start">Examples made up for illustration</text>
+  <g class="r0">
+  <rect x="40.0" y="133.0" width="180.0" height="64.0" rx="10" fill="#E3ECF6" stroke="#1D4E89" stroke-width="2"/>
+  <text x="130.0" y="174.0" class="m" text-anchor="middle">Spelling</text>
+  <text x="250.0" y="175.0" class="m" text-anchor="start">The sun rises in the eas</text>
+  <rect x="642.3" y="135.0" width="64.0" height="56.0" rx="8" fill="#FFFFFF" stroke="#B45309" stroke-width="2.5" stroke-dasharray="7 6"/>
+  </g>
+  <g class="a0">
+  <text x="674.3" y="175.0" class="b" text-anchor="middle" style="fill:#B45309">t</text>
+  </g>
+  <g class="r1">
+  <rect x="40.0" y="255.0" width="180.0" height="64.0" rx="10" fill="#E3ECF6" stroke="#1D4E89" stroke-width="2"/>
+  <text x="130.0" y="296.0" class="m" text-anchor="middle">Grammar</text>
+  <text x="250.0" y="297.0" class="m" text-anchor="start">Yesterday she walk</text>
+  <rect x="548.2" y="257.0" width="66.0" height="56.0" rx="8" fill="#FFFFFF" stroke="#B45309" stroke-width="2.5" stroke-dasharray="7 6"/>
+  </g>
+  <g class="a1">
+  <text x="581.2" y="297.0" class="b" text-anchor="middle" style="fill:#B45309">ed</text>
+  </g>
+  <g class="r2">
+  <rect x="40.0" y="377.0" width="180.0" height="64.0" rx="10" fill="#E3ECF6" stroke="#1D4E89" stroke-width="2"/>
+  <text x="130.0" y="418.0" class="m" text-anchor="middle">Knowledge</text>
+  <text x="250.0" y="419.0" class="m" text-anchor="start">The capital of France is</text>
+  <rect x="642.3" y="379.0" width="120.0" height="56.0" rx="8" fill="#FFFFFF" stroke="#B45309" stroke-width="2.5" stroke-dasharray="7 6"/>
+  </g>
+  <g class="a2">
+  <text x="702.3" y="419.0" class="b" text-anchor="middle" style="fill:#B45309">Paris</text>
+  </g>
+  <g class="r3">
+  <rect x="40.0" y="499.0" width="180.0" height="64.0" rx="10" fill="#E3ECF6" stroke="#1D4E89" stroke-width="2"/>
+  <text x="130.0" y="540.0" class="m" text-anchor="middle">Reasoning</text>
+  <text x="250.0" y="541.0" class="m" text-anchor="start">I had 3 apples and ate 1, so I have</text>
+  <rect x="814.8" y="501.0" width="64.0" height="56.0" rx="8" fill="#FFFFFF" stroke="#B45309" stroke-width="2.5" stroke-dasharray="7 6"/>
+  </g>
+  <g class="a3">
+  <text x="846.8" y="541.0" class="b" text-anchor="middle" style="fill:#B45309">2</text>
+  </g>
+  <g class="r4">
+  <rect x="40.0" y="621.0" width="180.0" height="64.0" rx="10" fill="#E3ECF6" stroke="#1D4E89" stroke-width="2"/>
+  <text x="130.0" y="662.0" class="m" text-anchor="middle">The story</text>
+  <text x="250.0" y="663.0" class="m" text-anchor="start">…and the detective named the culprit:</text>
+  <rect x="858.5" y="623.0" width="64.0" height="56.0" rx="8" fill="#FFFFFF" stroke="#B45309" stroke-width="2.5" stroke-dasharray="7 6"/>
+  </g>
+  <g class="a4">
+  <text x="890.5" y="663.0" class="b" text-anchor="middle" style="fill:#B45309">?</text>
+  </g>
+  <g class="a4">
+  <text x="250.0" y="709.0" class="t" text-anchor="start" style="fill:#B45309">Only someone who followed the whole story can guess</text>
+  </g>
+  <line x1="1020.0" y1="130.0" x2="1020.0" y2="700.0" stroke="#94A3B8" stroke-width="3" marker-end="url(#arrow-sub)"/>
+  <text x="1020.0" y="120.0" class="t" text-anchor="middle">shallow</text>
+  <text x="1020.0" y="740.0" class="t" text-anchor="middle">deep</text>
+  <text x="40.0" y="800.0" class="s" text-anchor="start">The lower the row, the deeper the regularity it takes to guess.</text>
+  <text x="40.0" y="840.0" class="s" text-anchor="start">To keep lowering its prediction loss, a model has to capture them</text>
+</svg>
