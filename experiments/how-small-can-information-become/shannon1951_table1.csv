@@ -1,0 +1,23 @@
+# Shannon, C. E. (1951). Prediction and Entropy of Printed English. Bell System Technical Journal, 30(1), 50-64.
+# Table I, row 1: number of times (out of 100 samples) the subject guessed the next letter right on the first guess.
+# column = number of preceding letters known to the subject plus one. 27-letter alphabet (A-Z and space).
+# Columns 1 and 2 were not measured; Shannon calculated them from letter and digram frequency tables.
+# Columns 3-15: 100 samples of 15 letters from "Jefferson the Virginian" (Dumas Malone). Column 100: a similar test with 100 letters known.
+# Section 6 gives upper and lower bounds (bits per letter) computed from Table I after smoothing.
+column,first_guess_correct,upper_bound_bits,lower_bound_bits
+1,18.2,4.03,3.19
+2,29.2,3.42,2.50
+3,36,3.0,2.1
+4,47,2.6,1.7
+5,51,2.7,1.7
+6,58,2.2,1.3
+7,48,2.8,1.8
+8,66,1.8,1.0
+9,66,1.9,1.0
+10,67,2.1,1.0
+11,62,2.2,1.3
+12,58,2.3,1.3
+13,66,2.1,1.2
+14,72,1.7,0.9
+15,60,2.1,1.2
+100,80,1.3,0.6

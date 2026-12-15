@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 520" role="img" aria-labelledby="title desc">
+  <title id="title">規則性のあるビット列と、規則が見つかりにくいビット列</title>
+  <desc id="desc">どちらも32ビット。上の 0101…01 は「01 を16回」という短い説明で書き直せる。下の 1011…0110 には、同じような短い規則がすぐには見つからない。</desc>
+  <defs>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#26323D"/></marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#B45309"/></marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1D4E89"/></marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0F766E"/></marker>
+    <marker id="arrow-sub" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#52606D"/></marker>
+  </defs>
+  <style>
+    text { font-family: "Hiragino Sans", "Noto Sans CJK JP", "Noto Sans JP", "Helvetica Neue", Arial, sans-serif; fill: #26323D; }
+    .h { font-size: 34px; font-weight: 700; }
+    .b { font-size: 30px; font-weight: 700; }
+    .m { font-size: 28px; }
+    .s { font-size: 25px; fill: #52606D; }
+    .t { font-size: 23px; fill: #52606D; }
+    .mono { font-family: Menlo, "SFMono-Regular", Consolas, monospace; font-size: 26px; }
+    .monob { font-family: Menlo, "SFMono-Regular", Consolas, monospace; font-size: 28px; font-weight: 700; }
+  </style>
+  <rect width="1080" height="520" fill="#F4F6F8"/>
+  <text x="40.0" y="104.0" class="h" text-anchor="start">A</text>
+  <rect x="90.0" y="70.0" width="26.0" height="48.0" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+  <text x="103.0" y="104.0" class="mono" text-anchor="middle">0</text>
+  <rect x="120.0" y="70.0" width="26.0" height="48.0" rx="4" fill="#E6F2F1" stroke="#0F766E" stroke-width="2"/>
+  <text x="133.0" y="104.0" class="mono" text-anchor="middle">1</text>
+  <rect x="150.0" y="70.0" width="26.0" height="48.0" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+  <text x="163.0" y="104.0" class="mono" text-anchor="middle">0</text>
+  <rect x="180.0" y="70.0" width="26.0" height="48.0" rx="4" fill="#E6F2F1" stroke="#0F766E" stroke-width="2"/>
+  <text x="193.0" y="104.0" class="mono" text-anchor="middle">1</text>
+  <rect x="210.0" y="70.0" width="26.0" height="48.0" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+  <text x="223.0" y="104.0" class="mono" text-anchor="middle">0</text>
+  <rect x="240.0" y="70.0" width="26.0" height="48.0" rx="4" fill="#E6F2F1" stroke="#0F766E" stroke-width="2"/>
+  <text x="253.0" y="104.0" class="mono" text-anchor="middle">1</text>
+  <rect x="270.0" y="70.0" width="26.0" height="48.0" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+  <text x="283.0" y="104.0" class="mono" text-anchor="middle">0</text>
+  <rect x="300.0" y="70.0" width="26.0" height="48.0" rx="4" fill="#E6F2F1" stroke="#0F766E" stroke-width="2"/>
+  <text x="313.0" y="104.0" class="mono" text-anchor="middle">1</text>
+  <rect x="330.0" y="70.0" width="26.0" height="48.0" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+  <text x="343.0" y="104.0" class="mono" text-anchor="middle">0</text>
+  <rect x="360.0" y="70.0" width="26.0" height="48.0" rx="4" fill="#E6F2F1" stroke="#0F766E" stroke-width="2"/>
+  <text x="373.0" y="104.0" class="mono" text-anchor="middle">1</text>
+  <rect x="390.0" y="70.0" width="26.0" height="48.0" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+  <text x="403.0" y="104.0" class="mono" text-anchor="middle">0</text>
+  <rect x="420.0" y="70.0" width="26.0" height="48.0" rx="4" fill="#E6F2F1" stroke="#0F766E" stroke-width="2"/>
+  <text x="433.0" y="104.0" class="mono" text-anchor="middle">1</text>
+  <rect x="450.0" y="70.0" width="26.0" height="48.0" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+  <text x="463.0" y="104.0" class="mono" text-anchor="middle">0</text>
+  <rect x="480.0" y="70.0" width="26.0" height="48.0" rx="4" fill="#E6F2F1" stroke="#0F766E" stroke-width="2"/>
+  <text x="493.0" y="104.0" class="mono" text-anchor="middle">1</text>
+  <rect x="510.0" y="70.0" width="26.0" height="48.0" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+  <text x="523.0" y="104.0" class="mono" text-anchor="middle">0</text>
+  <rect x="540.0" y="70.0" width="26.0" height="48.0" rx="4" fill="#E6F2F1" stroke="#0F766E" stroke-width="2"/>
+  <text x="553.0" y="104.0" class="mono" text-anchor="middle">1</text>
+  <rect x="570.0" y="70.0" width="26.0" height="48.0" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+  <text x="583.0" y="104.0" class="mono" text-anchor="middle">0</text>
+  <rect x="600.0" y="70.0" width="26.0" height="48.0" rx="4" fill="#E6F2F1" stroke="#0F766E" stroke-width="2"/>
+  <text x="613.0" y="104.0" class="mono" text-anchor="middle">1</text>
+  <rect x="630.0" y="70.0" width="26.0" height="48.0" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+  <text x="643.0" y="104.0" class="mono" text-anchor="middle">0</text>
+  <rect x="660.0" y="70.0" width="26.0" height="48.0" rx="4" fill="#E6F2F1" stroke="#0F766E" stroke-width="2"/>
+  <text x="673.0" y="104.0" class="mono" text-anchor="middle">1</text>
+  <rect x="690.0" y="70.0" width="26.0" height="48.0" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+  <text x="703.0" y="104.0" class="mono" text-anchor="middle">0</text>
+  <rect x="720.0" y="70.0" width="26.0" height="48.0" rx="4" fill="#E6F2F1" stroke="#0F766E" stroke-width="2"/>
+  <text x="733.0" y="104.0" class="mono" text-anchor="middle">1</text>
+  <rect x="750.0" y="70.0" width="26.0" height="48.0" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+  <text x="763.0" y="104.0" class="mono" text-anchor="middle">0</text>
+  <rect x="780.0" y="70.0" width="26.0" height="48.0" rx="4" fill="#E6F2F1" stroke="#0F766E" stroke-width="2"/>
+  <text x="793.0" y="104.0" class="mono" text-anchor="middle">1</text>
+  <rect x="810.0" y="70.0" width="26.0" height="48.0" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+  <text x="823.0" y="104.0" class="mono" text-anchor="middle">0</text>
+  <rect x="840.0" y="70.0" width="26.0" height="48.0" rx="4" fill="#E6F2F1" stroke="#0F766E" stroke-width="2"/>
+  <text x="853.0" y="104.0" class="mono" text-anchor="middle">1</text>
+  <rect x="870.0" y="70.0" width="26.0" height="48.0" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+  <text x="883.0" y="104.0" class="mono" text-anchor="middle">0</text>
+  <rect x="900.0" y="70.0" width="26.0" height="48.0" rx="4" fill="#E6F2F1" stroke="#0F766E" stroke-width="2"/>
+  <text x="913.0" y="104.0" class="mono" text-anchor="middle">1</text>
+  <rect x="930.0" y="70.0" width="26.0" height="48.0" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+  <text x="943.0" y="104.0" class="mono" text-anchor="middle">0</text>
+  <rect x="960.0" y="70.0" width="26.0" height="48.0" rx="4" fill="#E6F2F1" stroke="#0F766E" stroke-width="2"/>
+  <text x="973.0" y="104.0" class="mono" text-anchor="middle">1</text>
+  <rect x="990.0" y="70.0" width="26.0" height="48.0" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+  <text x="1003.0" y="104.0" class="mono" text-anchor="middle">0</text>
+  <rect x="1020.0" y="70.0" width="26.0" height="48.0" rx="4" fill="#E6F2F1" stroke="#0F766E" stroke-width="2"/>
+  <text x="1033.0" y="104.0" class="mono" text-anchor="middle">1</text>
+  <line x1="570.0" y1="132.0" x2="570.0" y2="174.0" stroke="#52606D" stroke-width="2.5" marker-end="url(#arrow-sub)"/>
+  <rect x="460.0" y="180.0" width="220.0" height="56.0" rx="10" fill="#FEF3C7" stroke="#B45309" stroke-width="2.5"/>
+  <text x="570.0" y="218.0" class="monob" text-anchor="middle" style="fill:#B45309">01 × 16</text>
+  <text x="700.0" y="217.0" class="s" text-anchor="start">01 を16回くり返す</text>
+  <text x="40.0" y="324.0" class="h" text-anchor="start">B</text>
+  <rect x="90.0" y="290.0" width="26.0" height="48.0" rx="4" fill="#E6F2F1" stroke="#0F766E" stroke-width="2"/>
+  <text x="103.0" y="324.0" class="mono" text-anchor="middle">1</text>
+  <rect x="120.0" y="290.0" width="26.0" height="48.0" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+  <text x="133.0" y="324.0" class="mono" text-anchor="middle">0</text>
+  <rect x="150.0" y="290.0" width="26.0" height="48.0" rx="4" fill="#E6F2F1" stroke="#0F766E" stroke-width="2"/>
+  <text x="163.0" y="324.0" class="mono" text-anchor="middle">1</text>
+  <rect x="180.0" y="290.0" width="26.0" height="48.0" rx="4" fill="#E6F2F1" stroke="#0F766E" stroke-width="2"/>
+  <text x="193.0" y="324.0" class="mono" text-anchor="middle">1</text>
+  <rect x="210.0" y="290.0" width="26.0" height="48.0" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+  <text x="223.0" y="324.0" class="mono" text-anchor="middle">0</text>
+  <rect x="240.0" y="290.0" width="26.0" height="48.0" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+  <text x="253.0" y="324.0" class="mono" text-anchor="middle">0</text>
+  <rect x="270.0" y="290.0" width="26.0" height="48.0" rx="4" fill="#E6F2F1" stroke="#0F766E" stroke-width="2"/>
+  <text x="283.0" y="324.0" class="mono" text-anchor="middle">1</text>
+  <rect x="300.0" y="290.0" width="26.0" height="48.0" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+  <text x="313.0" y="324.0" class="mono" text-anchor="middle">0</text>
+  <rect x="330.0" y="290.0" width="26.0" height="48.0" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+  <text x="343.0" y="324.0" class="mono" text-anchor="middle">0</text>
+  <rect x="360.0" y="290.0" width="26.0" height="48.0" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+  <text x="373.0" y="324.0" class="mono" text-anchor="middle">0</text>
+  <rect x="390.0" y="290.0" width="26.0" height="48.0" rx="4" fill="#E6F2F1" stroke="#0F766E" stroke-width="2"/>
+  <text x="403.0" y="324.0" class="mono" text-anchor="middle">1</text>
+  <rect x="420.0" y="290.0" width="26.0" height="48.0" rx="4" fill="#E6F2F1" stroke="#0F766E" stroke-width="2"/>
+  <text x="433.0" y="324.0" class="mono" text-anchor="middle">1</text>
+  <rect x="450.0" y="290.0" width="26.0" height="48.0" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+  <text x="463.0" y="324.0" class="mono" text-anchor="middle">0</text>
+  <rect x="480.0" y="290.0" width="26.0" height="48.0" rx="4" fill="#E6F2F1" stroke="#0F766E" stroke-width="2"/>
+  <text x="493.0" y="324.0" class="mono" text-anchor="middle">1</text>
+  <rect x="510.0" y="290.0" width="26.0" height="48.0" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+  <text x="523.0" y="324.0" class="mono" text-anchor="middle">0</text>
+  <rect x="540.0" y="290.0" width="26.0" height="48.0" rx="4" fill="#E6F2F1" stroke="#0F766E" stroke-width="2"/>
+  <text x="553.0" y="324.0" class="mono" text-anchor="middle">1</text>
+  <rect x="570.0" y="290.0" width="26.0" height="48.0" rx="4" fill="#E6F2F1" stroke="#0F766E" stroke-width="2"/>
+  <text x="583.0" y="324.0" class="mono" text-anchor="middle">1</text>
+  <rect x="600.0" y="290.0" width="26.0" height="48.0" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+  <text x="613.0" y="324.0" class="mono" text-anchor="middle">0</text>
+  <rect x="630.0" y="290.0" width="26.0" height="48.0" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+  <text x="643.0" y="324.0" class="mono" text-anchor="middle">0</text>
+  <rect x="660.0" y="290.0" width="26.0" height="48.0" rx="4" fill="#E6F2F1" stroke="#0F766E" stroke-width="2"/>
+  <text x="673.0" y="324.0" class="mono" text-anchor="middle">1</text>
+  <rect x="690.0" y="290.0" width="26.0" height="48.0" rx="4" fill="#E6F2F1" stroke="#0F766E" stroke-width="2"/>
+  <text x="703.0" y="324.0" class="mono" text-anchor="middle">1</text>
+  <rect x="720.0" y="290.0" width="26.0" height="48.0" rx="4" fill="#E6F2F1" stroke="#0F766E" stroke-width="2"/>
+  <text x="733.0" y="324.0" class="mono" text-anchor="middle">1</text>
+  <rect x="750.0" y="290.0" width="26.0" height="48.0" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+  <text x="763.0" y="324.0" class="mono" text-anchor="middle">0</text>
+  <rect x="780.0" y="290.0" width="26.0" height="48.0" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+  <text x="793.0" y="324.0" class="mono" text-anchor="middle">0</text>
+  <rect x="810.0" y="290.0" width="26.0" height="48.0" rx="4" fill="#E6F2F1" stroke="#0F766E" stroke-width="2"/>
+  <text x="823.0" y="324.0" class="mono" text-anchor="middle">1</text>
+  <rect x="840.0" y="290.0" width="26.0" height="48.0" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+  <text x="853.0" y="324.0" class="mono" text-anchor="middle">0</text>
+  <rect x="870.0" y="290.0" width="26.0" height="48.0" rx="4" fill="#E6F2F1" stroke="#0F766E" stroke-width="2"/>
+  <text x="883.0" y="324.0" class="mono" text-anchor="middle">1</text>
+  <rect x="900.0" y="290.0" width="26.0" height="48.0" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+  <text x="913.0" y="324.0" class="mono" text-anchor="middle">0</text>
+  <rect x="930.0" y="290.0" width="26.0" height="48.0" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+  <text x="943.0" y="324.0" class="mono" text-anchor="middle">0</text>
+  <rect x="960.0" y="290.0" width="26.0" height="48.0" rx="4" fill="#E6F2F1" stroke="#0F766E" stroke-width="2"/>
+  <text x="973.0" y="324.0" class="mono" text-anchor="middle">1</text>
+  <rect x="990.0" y="290.0" width="26.0" height="48.0" rx="4" fill="#E6F2F1" stroke="#0F766E" stroke-width="2"/>
+  <text x="1003.0" y="324.0" class="mono" text-anchor="middle">1</text>
+  <rect x="1020.0" y="290.0" width="26.0" height="48.0" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+  <text x="1033.0" y="324.0" class="mono" text-anchor="middle">0</text>
+  <line x1="570.0" y1="352.0" x2="570.0" y2="394.0" stroke="#52606D" stroke-width="2.5" marker-end="url(#arrow-sub)"/>
+  <rect x="460.0" y="400.0" width="220.0" height="56.0" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2.5" stroke-dasharray="8 6"/>
+  <text x="570.0" y="438.0" class="monob" text-anchor="middle" style="fill:#52606D">?</text>
+  <text x="700.0" y="437.0" class="s" text-anchor="start">短い規則がすぐには見つからない</text>
+  <text x="40.0" y="500.0" class="s" text-anchor="start">どちらも同じ32ビット。短く書き直せるかどうかは、規則性で決まる</text>
+</svg>
