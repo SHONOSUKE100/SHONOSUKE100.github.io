@@ -1,7 +1,7 @@
 ---
 title: "How Small Can Information Become? From Shannon to Language Models"
 locale: en
-description: "Starting from a game of guessing the next letter, I ask how many bits of information a letter of English really carries: why the single most likely outcome almost never happens, what a wrong guess costs in bits, and how training a language model connects to one of Shannon's thought experiments."
+description: "Starting from a game of guessing the next letter, I ask how many bits of information a letter of English really carries. Following the link between predicting well and writing briefly, I trace how training a language model connects to one of Shannon's thought experiments, and ask whether predicting well can be called intelligence."
 publishedAt: 2026-12-15
 category: "learning-data"
 tags: ["information-theory", "compression", "machine-learning"]
@@ -26,9 +26,17 @@ Here's where it gets interesting. The recorded guess numbers look something like
 
 Shannon pointed out that this list of numbers alone is enough to rebuild the original text. Imagine the subject has an identical twin who would make exactly the same guesses. Give the twin the numbers, and they guess along, reading "1 means my first guess is right," "5 means my fifth guess is right," and write out the original text exactly. So this list of numbers carries the same information as the text. And yet it's almost all 1s.
 
+![Animation. At the top, a subject guesses THERE IS NO REVERSE ON A MOTORCYCLE A one symbol at a time, and the number of the guess that was right appears. At the bottom, a twin receives only those numbers and rebuilds the same text symbol by symbol](/images/writings/how-small-can-information-become/en/guessing-game.svg)
+
+*Figure 1: Shannon's twin. The numbers are an actual record from Shannon (1951): 24 of the 37 symbols were right on the first guess*
+
 A list that's almost all 1s feels like it could be written much more briefly than the text. How briefly? Put another way, how many bits of information does a letter of English really carry?
 
-To tell 26 letters apart, $\log_2 26 \approx 4.7$ bits are enough. Shannon's experiment came out at about 1 bit. Where did the other 3.7 bits go? To find out, we first need a way to measure information.
+To tell 26 letters apart, $\log_2 26 \approx 4.7$ bits are enough. Shannon's experiment came out at about 1 bit. Where did the other 3.7 bits go?
+
+Chasing that question, I want to follow one thread through this article. If you can predict well, you can write briefly. Prediction and compression are the same thing seen from two sides. And beyond that lies another question: does predicting well mean understanding something?
+
+Let's start with a way to measure information.
 
 ## Counting Surprise
 
@@ -70,11 +78,11 @@ The reason is counting. A sequence with exactly 900 heads has probability $2^{-4
 
 ![For 1,000 flips of a 90% heads coin, the number and probability of sequences by number of heads. The number of sequences peaks at about 2^995 at 500 heads, but the probability is concentrated near 900, with 99.87% between 870 and 930](/images/writings/how-small-can-information-become/en/typical-set.svg)
 
-*Figure 1: Number of sequences (top) and probability (bottom) by number of heads. The shaded band is 870 to 930 heads*
+*Figure 2: Number of sequences (top) and probability (bottom) by number of heads. The shaded band is 870 to 930 heads*
 
-The top of Figure 1 shows that the number of sequences is largest at 500 heads, half and half, with about $2^{995}$ of them. But as the bottom shows, nearly all the probability sits near 900. The range from 870 to 930 alone holds 99.87% of the probability, yet it contains only about $2^{553}$ sequences, a mere $2^{-447}$ of all $2^{1000}$.
+The top of Figure 2 shows that the number of sequences is largest at 500 heads, half and half, with about $2^{995}$ of them. But as the bottom shows, nearly all the probability sits near 900. The range from 870 to 930 alone holds 99.87% of the probability, yet it contains only about $2^{553}$ sequences, a mere $2^{-447}$ of all $2^{1000}$.
 
-There are countless possible sequences, but the ones that actually turn up are a tiny slice of them. As the number of flips $n$ grows, the sequences that actually appear are almost all ones whose probability is roughly $2^{-nH(X)}$, and there are roughly $2^{nH(X)}$ of them. This is called the **typical set**. (The band in Figure 1 is drawn a bit wide, so it holds $2^{553}$ rather than $2^{469}$.)
+There are countless possible sequences, but the ones that actually turn up are a tiny slice of them. As the number of flips $n$ grows, the sequences that actually appear are almost all ones whose probability is roughly $2^{-nH(X)}$, and there are roughly $2^{nH(X)}$ of them. This is called the **typical set**. (The band in Figure 2 is drawn a bit wide, so it holds $2^{553}$ rather than $2^{469}$.)
 
 Now 0.469 bits makes sense. If only about $2^{469}$ sequences actually occur, numbering them lets you tell 1,000 flips apart in about 469 bits, or 0.469 bits per flip. For the rare sequences, keep a separate, longer numbering; since they almost never occur, the average barely moves.
 
@@ -98,9 +106,9 @@ So Shannon turned to the best store of English statistics there is: people. Ask 
 
 ![Top, the procedure of the prediction experiment. Bottom, a chart from Table I of Shannon 1951 of how often the first guess was right, by number of preceding letters known: 18.2 with none, 60 with 14, and 80 with about 100](/images/writings/how-small-can-information-become/en/shannon-prediction.svg)
 
-*Figure 2: Shannon's prediction experiment. The chart plots row 1 of Table I in Shannon (1951)*
+*Figure 3: Shannon's prediction experiment. The chart plots row 1 of Table I in Shannon (1951)*
 
-Shannon played the same game with 100 passages of 15 letters from a book, varying how many letters were visible, and also tried it with about 100 letters visible. As Figure 2 shows, the more letters visible, the more first guesses were right; with about 100 letters visible, 80 of 100 first guesses hit. The entropy estimated from this was 0.6 to 1.3 bits per letter, for 27 symbols including the space.
+Shannon played the same game with 100 passages of 15 letters from a book, varying how many letters were visible, and also tried it with about 100 letters visible. As Figure 3 shows, the more letters visible, the more first guesses were right; with about 100 letters visible, 80 of 100 first guesses hit. The entropy estimated from this was 0.6 to 1.3 bits per letter, for 27 symbols including the space.
 
 Of the 4.7 bits, about 3.7 were already predictable from the regularities of English: spelling, grammar, and the flow of the text. English text carries only about a quarter of the information it appears to.
 
@@ -120,7 +128,7 @@ The code lengths come from your belief $Q$; how often each outcome actually show
 
 ![The cross-entropy curve with the true distribution fixed at heads 0.9 as the model's estimate q varies. The minimum, at q = 0.9, is 0.469, equal to the entropy. The gap between the curve and the entropy is the KL divergence](/images/writings/how-small-can-information-become/en/cross-entropy.svg)
 
-*Figure 3: Cross-entropy with the true distribution fixed. The shaded area is the extra bits you pay for a wrong belief*
+*Figure 4: Cross-entropy with the true distribution fixed. The blue dot moves the estimate q, and the blue bar is the extra bits paid for a wrong belief (the KL divergence)*
 
 The gap between the limit set by the true probabilities and what you actually pay is called the **KL divergence**.
 
@@ -140,7 +148,7 @@ Arithmetic coding represents a whole string as a small interval between 0 and 1.
 
 ![The interval [0, 1) is split into A, B, and C; splitting A's interval again gives AB's interval [0.25, 0.4). Splitting that again gives ABC = [0.37, 0.4)](/images/writings/how-small-can-information-become/en/arithmetic-coding.svg)
 
-*Figure 4: Arithmetic coding. Each letter narrows the interval in proportion to its probability*
+*Figure 5: Arithmetic coding. Each letter splits the interval in proportion to the probabilities, and the chosen part is zoomed in. The strip at the top shows where the current interval sits in [0, 1)*
 
 The width of the final interval is exactly the probability of the string: $0.5 \times 0.3 = 0.15$ for AB. Pointing to one spot in an interval of width $w$ takes about $-\log_2 w$ bits, so likely strings come out short and unlikely ones long. Since no letter's code has to be rounded to a whole number of bits, even the 90% heads coin can be squeezed close to 0.469 bits per flip. Real implementations come out slightly longer than ideal, because of finite precision and handling the end of the string.
 
@@ -156,7 +164,29 @@ With base-2 logarithms, this is the ideal length of the text arithmetic-coded wi
 
 "Language Modeling Is Compression" (ICLR 2024) by Delétang and colleagues at Google DeepMind tried this out. Pairing language models trained mostly on text with arithmetic coding, they compressed even image and audio data smaller than PNG and FLAC. In the paper's Table 1, Chinchilla 70B shrinks ImageNet patches to 48.0% and LibriSpeech audio to 21.0% (the abstract says 43.4% and 16.4%). But those figures don't count the size of the model. Include its tens of billions of parameters in the compressed size, and 1GB of data comes out more than 140 times larger than it started. A good predictor makes a good compressor, but the predictor itself is enormous.
 
-Back to eas_. That t carried almost no surprise. Most of English is made of letters like that, which is exactly why it can be written so briefly. Predicting and writing briefly are the same quantity, seen from two sides.
+## Does Predicting Well Mean Understanding?
+
+So far, one line runs from prediction to compression: the better you predict, the more briefly you can write the data. So what does it take to predict well?
+
+It takes grasping the regularities in the data. And those regularities come in depths.
+
+![Animation. Example sentences appear in order for spelling, grammar, knowledge, reasoning, and the story, and each blank fills in. Lower examples need deeper regularities to guess](/images/writings/how-small-can-information-become/en/prediction-ladder.svg)
+
+*Figure 6: What it takes to guess what comes next. The examples were made up for illustration*
+
+The top example in Figure 6 takes only spelling. Further down you need grammar, knowledge of the world, and simple reasoning. To guess what follows "the culprit is" at the end of a mystery novel, you have to have read the story and followed the plot.
+
+To keep lowering its loss, a language model can't stop at shallow regularities. Once spelling and grammar are learned, all that's left is to capture deeper ones: knowledge, reasoning, context. That's why a model that compresses text well behaves as if it understands something, and it's why some people see intelligence at the end of the road from prediction to compression. The name of 3Blue1Brown's series, "Compression & Intelligence," points at the same question.
+
+Still, a few things get in the way of saying flatly that a better compressor is more intelligent.
+
+- **What counts toward the length.** As we saw in the previous section, if you count the model itself, a language model is a very inefficient compressor. How you count changes the verdict.
+- **The loss has a floor.** Nothing goes below the entropy, so the unpredictability built into the text can't be removed by any model, however smart. And the loss alone doesn't tell you which regularities a model has captured.
+- **Predicting isn't acting.** Guessing the next symbol is a different ability from setting goals and acting on the world.
+
+That prediction gives you compression is mathematics. Whether you can call it intelligence is, I think, still an open question. Even so, being able to measure in bits how little you're surprised gives us one concrete yardstick for thinking about understanding and intelligence.
+
+Back to eas_. That t carried almost no surprise. Most of English is made of letters like that, which is exactly why it can be written so briefly. Predicting and writing briefly are the same quantity, seen from two sides. And the deeper you can predict, the more of the text you can write briefly.
 
 ### References
 
@@ -165,4 +195,4 @@ Back to eas_. That t carried almost no surprise. Most of English is made of lett
 - Grégoire Delétang, Anian Ruoss, et al. "[Language Modeling Is Compression](https://arxiv.org/abs/2309.10668)." ICLR, 2024.
 - 3Blue1Brown (Grant Sanderson), Compression & Intelligence. Part 1 [How to invent entropy](https://www.3blue1brown.com/lessons/entropy/) ([YouTube](https://www.youtube.com/watch?v=l6DKRf-fAAM)), Part 2 [Cross-entropy: Compression ratios as loss functions](https://www.3blue1brown.com/lessons/cross-entropy/) ([YouTube](https://www.youtube.com/watch?v=GlYgs6v2YfU)), Part 3 [This algorithm changed how I think about compression](https://www.3blue1brown.com/lessons/arithmetic-codes/) ([YouTube](https://www.youtube.com/watch?v=qbsb9DpdZ6s)).
 
-The figures and simulation were made with the [scripts in this repository](https://github.com/SHONOSUKE100/SHONOSUKE100.github.io/tree/main/experiments/how-small-can-information-become). The values in Figure 2 are transcribed from Table I of Shannon (1951).
+The figures and simulation were made with the [scripts in this repository](https://github.com/SHONOSUKE100/SHONOSUKE100.github.io/tree/main/experiments/how-small-can-information-become). The values in Figures 1 and 3 are transcribed from Shannon (1951).

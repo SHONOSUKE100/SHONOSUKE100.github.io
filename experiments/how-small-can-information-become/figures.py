@@ -35,6 +35,7 @@ class Svg:
     def __init__(self, width: int, height: int, title: str, desc: str):
         self.width, self.height = width, height
         self.parts: list[str] = []
+        self.css: list[str] = []
         markers = "".join(
             f'    <marker id="arrow-{name}" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" '
             f'orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="{color}"/></marker>\n'
@@ -54,6 +55,14 @@ class Svg:
     .t {{ font-size: 23px; fill: {SUB}; }}
     .mono {{ font-family: {MONO}; font-size: 26px; }}
     .monob {{ font-family: {MONO}; font-size: 28px; font-weight: 700; }}
+    .static {{ display: none; }}
+    .anim * {{ transform-box: view-box; transform-origin: 0 0; }}
+/*ANIM*/
+    @media (prefers-reduced-motion: reduce) {{
+      .anim {{ display: none; }}
+      .static {{ display: inline; }}
+      * {{ animation: none !important; }}
+    }}
   </style>
   <rect width="{width}" height="{height}" fill="{BG}"/>
 """
@@ -83,10 +92,29 @@ class Svg:
     def circle(self, cx, cy, r, fill=WHITE, stroke=INK, sw=2.5):
         self.add(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}"/>')
 
+    def open(self, cls: str) -> None:
+        self.add(f'<g class="{cls}">')
+
+    def close(self) -> None:
+        self.add("</g>")
+
+    def keyframes(self, name: str, seconds: float, frames, timing="linear", direction="normal") -> None:
+        """Loop the elements of class `name` through `frames`, a list of (percent, css declarations)."""
+        body = " ".join(f"{p:.2f}% {{ {d} }}" for p, d in frames)
+        self.css.append(f"    @keyframes {name} {{ {body} }}\n    .{name} {{ animation: {name} {seconds}s {timing} infinite {direction}; }}")
+
+    def fade(self, name: str, seconds: float, on: float, off: float = 96.0, d: float = 1.5) -> None:
+        """Show class `name` from `on`% to `off`% of each loop. Without animation it stays visible."""
+        pts = [(0, "opacity: 0"), (on, "opacity: 0"), (on + d, "opacity: 1"), (off, "opacity: 1"), (min(off + d, 100), "opacity: 0")]
+        if off + d < 100:
+            pts.append((100, "opacity: 0"))
+        self.keyframes(name, seconds, [p for i, p in enumerate(pts) if i == 0 or p[0] > pts[i - 1][0]])
+
     def save(self, name: str) -> None:
         out = OUT if LANG == "ja" else OUT / "en"
         out.mkdir(parents=True, exist_ok=True)
-        (out / name).write_text(self.head + "\n".join(self.parts) + "\n</svg>\n", encoding="utf-8")
+        head = self.head.replace("/*ANIM*/", "\n".join(self.css))
+        (out / name).write_text(head + "\n".join(self.parts) + "\n</svg>\n", encoding="utf-8")
 
 
 class Plot:
@@ -246,18 +274,39 @@ def cross_entropy():
     s.line(pl.X(0.5), pl.Y(H2(P)) - 4, pl.X(0.5), pl.Y(1.0) + 12, AMBER, 2.5, start="amber", end="amber")
     s.text(pl.X(0.5) - 14, pl.Y(0.75) + 8, "KL = 0.531", "s", "end", AMBER)
     s.text(pl.X(0.02), pl.Y(H2(P)) + 34, tr("エントロピー H(P) = 0.469（下限）", "entropy H(P) = 0.469 (lower bound)"), "s", "start", TEAL)
+    # Animated: a dot slides along the curve as q changes, with the KL gap as a bar under it.
+    s.open("anim")
+    s.add(f'<rect class="kl" x="-3" y="0" width="6" height="1" fill="{BLUE}"/>')
+    s.add(f'<circle class="qdot" cx="0" cy="0" r="11" fill="{BLUE}" stroke="{WHITE}" stroke-width="3"/>')
+    s.close()
+    steps = 40
+    dot, bar = [], []
+    for i in range(steps + 1):
+        q = 0.4 + (0.97 - 0.4) * i / steps
+        x, y, yh = pl.X(q), pl.Y(cross(P, q)), pl.Y(H2(P))
+        pct = 100 * i / steps
+        dot.append((pct, f"transform: translate({x:.1f}px, {y:.1f}px)"))
+        bar.append((pct, f"transform: translate({x:.1f}px, {yh:.1f}px) scale(1, {-(yh - y):.2f})"))
+    s.keyframes("qdot", 8, dot, "ease-in-out", "alternate")
+    s.keyframes("kl", 8, bar, "ease-in-out", "alternate")
     s.text(40, 700, tr("曲線とエントロピーの差（色の部分）が KL ダイバージェンス", "The gap between the curve and the entropy (shaded) is the KL divergence"), "s")
     s.text(40, 740, tr("q = 0.9、つまりモデルが真の分布と一致するときだけ 0 になる", "It is 0 only at q = 0.9, when the model matches the true distribution"), "s")
     s.save("cross-entropy.svg")
 
 
-# --------------------------------------------------------------------------- figure 4
+# --------------------------------------------------------------------------- figure 4 (animated)
 
 def arithmetic_coding():
     probs = [("A", 0.5), ("B", 0.3), ("C", 0.2)]
     s = Svg(1080, 760, tr("算術符号化：文字列を区間で表す", "Arithmetic coding: a string as an interval"),
-            tr("1段目で区間 [0, 1) を A [0, 0.5)、B [0.5, 0.8)、C [0.8, 1) に分ける。2段目で A の区間を同じ比率で分けると、AB は [0.25, 0.4)。3段目で AB をさらに分けると、ABC は [0.37, 0.4)。区間の幅は文字列の確率と同じで、AB は 0.15、ABC は 0.03。", "First, [0, 1) is split into A [0, 0.5), B [0.5, 0.8), and C [0.8, 1). Splitting A’s interval in the same proportions gives AB = [0.25, 0.4). Splitting that again gives ABC = [0.37, 0.4). An interval’s width equals the string’s probability: 0.15 for AB, 0.03 for ABC."))
+            tr("アニメーション。区間 [0, 1) を A [0, 0.5)、B [0.5, 0.8)、C [0.8, 1) に分け、A を選んでその区間を拡大する。A の区間を同じ比率で分けると AB は [0.25, 0.4)、さらに分けると ABC は [0.37, 0.4)。上の帯は、いまの区間が [0, 1) 全体のどこにあるかを示す。区間の幅は文字列の確率と同じで、A は 0.5（1ビット）、AB は 0.15（約2.74ビット）、ABC は 0.03（約5.06ビット）。",
+               "Animation. The interval [0, 1) is split into A [0, 0.5), B [0.5, 0.8), and C [0.8, 1); A is chosen and its interval is zoomed in. Splitting it in the same proportions gives AB = [0.25, 0.4), and splitting again gives ABC = [0.37, 0.4). The strip at the top shows where the current interval sits inside [0, 1). An interval’s width equals the string’s probability: 0.5 for A (1 bit), 0.15 for AB (about 2.74 bits), 0.03 for ABC (about 5.06 bits)."))
     X0, X1 = 80, 1000
+    W = X1 - X0
+    assert abs(0.5 * 0.3 - 0.15) < 1e-12 and abs(0.25 + 0.15 * 0.8 - 0.37) < 1e-12
+
+    # Static version (shown when the reader prefers reduced motion).
+    s.open("static")
     levels = [("", 0.0, 1.0), ("A", 0.0, 0.5), ("AB", 0.25, 0.4)]
     ys = [90, 310, 530]
     for li, ((prefix, lo, hi), y) in enumerate(zip(levels, ys)):
@@ -266,10 +315,9 @@ def arithmetic_coding():
         cur = lo
         for c, p in probs:
             a, b = cur, cur + width * p
-            xa, xb = X0 + (a - lo) / width * (X1 - X0), X0 + (b - lo) / width * (X1 - X0)
+            xa, xb = X0 + (a - lo) / width * W, X0 + (b - lo) / width * W
             chosen = li < 2 and prefix + c == levels[li + 1][0]
-            final = li == 2 and c == "C"
-            hl = chosen or final
+            hl = chosen or (li == 2 and c == "C")
             s.rect(xa, y, xb - xa, 80, AMBER_BG if hl else WHITE, AMBER if hl else INK, rx=0, sw=3 if hl else 2)
             s.text((xa + xb) / 2, y + 50, prefix + c, "b" if hl else "m", "middle")
             s.text(xa, y + 112, f"{a:.4g}", "t", "middle")
@@ -279,10 +327,174 @@ def arithmetic_coding():
                 s.line(xa, y + 124, X0, ys[li + 1] - 44, AMBER, 2, dash="6 6")
                 s.line(xb, y + 124, X1, ys[li + 1] - 44, AMBER, 2, dash="6 6")
             cur = b
-    assert abs(0.5 * 0.3 - 0.15) < 1e-12 and abs(0.25 + 0.15 * 0.8 - 0.37) < 1e-12
+    s.close()
+
+    # Animated version: split, pick, zoom, repeat.
+    T = 15
+    frames = [("", 0.0, 1.0, "A"), ("A", 0.0, 0.5, "B"), ("AB", 0.25, 0.4, "C"), ("ABC", 0.37, 0.4, None)]
+    windows = [(0, 25), (25, 50), (50, 75), (75, 100)]
+    s.open("anim")
+    s.text(40, 62, tr("[0, 1) 全体の中での、いまの区間の位置", "Where the current interval sits in [0, 1)"), "t")
+    s.rect(X0, 80, W, 26, WHITE, LINE, rx=0, sw=1.5)
+    s.text(X0, 132, "0", "t", "middle")
+    s.text(X1, 132, "1", "t", "middle")
+    for k, ((prefix, lo, hi, nxt), (a, b)) in enumerate(zip(frames, windows)):
+        width = hi - lo
+        last = nxt is None
+        s.open(f"f{k}")
+        s.rect(X0 + lo * W, 80, max(width * W, 3), 26, AMBER, AMBER, rx=0, sw=1.5)
+        head = (tr(f"区間 [{lo:g}, {hi:g}) を A・B・C の確率の比で分ける", f"Split [{lo:g}, {hi:g}) in the ratio of A, B, C") if not last
+                else tr(f"「ABC」の区間 [{lo:g}, {hi:g})", f"The interval for ABC: [{lo:g}, {hi:g})"))
+        s.text(40, 190, head, "m")
+        if last:
+            s.rect(X0, 220, W, 100, AMBER_BG, AMBER, rx=0, sw=3)
+            s.text(X0 + W / 2, 282, "ABC", "b", "middle")
+            s.text(X0, 360, f"{lo:g}", "t", "middle")
+            s.text(X1, 360, f"{hi:g}", "t", "middle")
+        else:
+            cur = lo
+            for c, pr in probs:
+                ca, cb = cur, cur + width * pr
+                xa, xb = X0 + (ca - lo) / width * W, X0 + (cb - lo) / width * W
+                s.rect(xa, 220, xb - xa, 100, WHITE, INK, rx=0, sw=2)
+                s.text((xa + xb) / 2, 282, prefix + c, "m", "middle")
+                s.text(xa, 360, f"{ca:.4g}", "t", "middle")
+                if c == "C":
+                    s.text(xb, 360, f"{cb:.4g}", "t", "middle")
+                cur = cb
+        bits = -math.log2(width)
+        s.text(40, 440, tr("ここまでの文字列", "String so far"), "s")
+        s.text(380, 440, prefix or tr("（まだなし）", "(none yet)"), "monob")
+        s.text(40, 490, tr("区間の幅 = 文字列の確率", "Width = probability"), "s")
+        s.text(380, 490, f"{width:.4g}", "monob")
+        s.text(40, 540, tr("指すのに必要なビット", "Bits to point into it"), "s")
+        s.text(380, 540, f"−log₂ {width:.4g} ≈ {bits:.2f}" if width < 1 else "−log₂ 1 = 0", "monob")
+        s.close()
+        if k == 0:
+            s.keyframes("f0", T, [(0, "opacity: 0"), (1.5, "opacity: 1"), (b - 0.5, "opacity: 1"), (b + 1, "opacity: 0"), (100, "opacity: 0")])
+        elif last:
+            s.keyframes(f"f{k}", T, [(0, "opacity: 0"), (a - 0.5, "opacity: 0"), (a + 1, "opacity: 1"), (97, "opacity: 1"), (99.5, "opacity: 0"), (100, "opacity: 0")])
+        else:
+            s.keyframes(f"f{k}", T, [(0, "opacity: 0"), (a - 0.5, "opacity: 0"), (a + 1, "opacity: 1"), (b - 0.5, "opacity: 1"), (b + 1, "opacity: 0"), (100, "opacity: 0")])
+        if not last:
+            # Highlight the chosen part, then stretch it to the full width.
+            ca = lo + width * sum(pr for c, pr in probs[: "ABC".index(nxt)])
+            cb = ca + width * dict(probs)[nxt]
+            xa, xb = X0 + (ca - lo) / width * W, X0 + (cb - lo) / width * W
+            sc = (xb - xa) / W
+            tx = xa - sc * X0
+            s.add(f'<rect class="z{k}" x="{X0}" y="220" width="{W}" height="100" fill="{AMBER_BG}" stroke="{AMBER}" stroke-width="3" fill-opacity="0.85" opacity="0"/>')
+            s.add(f'<text class="zt{k} b" x="{(xa + xb) / 2:.1f}" y="282" text-anchor="middle" opacity="0">{prefix + nxt}</text>')
+            shrunk = f"transform: translate({tx:.1f}px, 0) scale({sc:.4f}, 1)"
+            s.keyframes(f"z{k}", T, [(0, f"opacity: 0; {shrunk}"), (a + 6, f"opacity: 0; {shrunk}"), (a + 8, f"opacity: 1; {shrunk}"), (b - 7, f"opacity: 1; {shrunk}"),
+                                     (b - 1, "opacity: 1; transform: translate(0, 0) scale(1, 1)"), (b + 1.5, "opacity: 0; transform: translate(0, 0) scale(1, 1)"), (100, "opacity: 0")])
+            s.keyframes(f"zt{k}", T, [(0, "opacity: 0"), (a + 6, "opacity: 0"), (a + 8, "opacity: 1"), (b - 8, "opacity: 1"), (b - 6.5, "opacity: 0"), (100, "opacity: 0")])
+    s.close()
     s.text(40, 690, tr("区間の幅 = 文字列の確率。AB は 0.5 × 0.3 = 0.15、ABC は 0.5 × 0.3 × 0.2 = 0.03", "Width = probability. AB: 0.5 × 0.3 = 0.15; ABC: 0.5 × 0.3 × 0.2 = 0.03"), "s")
-    s.text(40, 730, tr(f"幅 w の区間を指すのに必要なのは、およそ −log₂ w ビット（ABC なら約 {-math.log2(0.03):.2f} ビット）", f"Pointing into an interval of width w takes about −log₂ w bits ({-math.log2(0.03):.2f} for ABC)"), "s")
+    s.text(40, 730, tr("起こりやすい文字列ほど区間が広く、少ないビットで指せる", "Likelier strings get wider intervals, which take fewer bits to point into"), "s")
     s.save("arithmetic-coding.svg")
+
+
+# --------------------------------------------------------------------------- guessing game (animated)
+
+def guessing_game():
+    rows = [r for r in csv.reader((HERE / "shannon1951_example.csv").open()) if r and not r[0].startswith("#")][1:]
+    text = "".join(" " if c == "SPACE" else c for _, c, _ in rows)
+    counts = [int(g) for _, _, g in rows]
+    assert text == "THERE IS NO REVERSE ON A MOTORCYCLE A" and counts[:12] == [1, 1, 1, 5, 1, 1, 2, 1, 1, 2, 1, 1]
+    ones = sum(c == 1 for c in counts)
+    s = Svg(1080, 980, tr("シャノンの双子：数字の列だけで文章を書き起こす", "Shannon’s twin: rebuilding the text from the numbers alone"),
+            tr(f"アニメーション。上では、被験者が文章 THERE IS NO REVERSE ON A MOTORCYCLE A を1文字ずつ推測し、何回目で当たったかの数字が文字の下に順に現れる。送るのはこの数字の列だけ。下では、同じ推測をする双子が数字を受け取り、その回数目の推測を書き出して、同じ文章を1文字ずつ復元する。37文字のうち{ones}文字は1回目で当たっている。数字は Shannon (1951) の例 (9) の1行目。",
+               f"Animation. At the top, the subject guesses the text THERE IS NO REVERSE ON A MOTORCYCLE A one symbol at a time, and the number of the guess that was right appears under each symbol. Only this row of numbers is sent. At the bottom, a twin who guesses the same way receives the numbers, writes down the guess at that try, and rebuilds the same text one symbol at a time. {ones} of the 37 symbols were right on the first guess. The numbers are the first line of example (9) in Shannon (1951)."))
+    T = 18
+    lines = [range(0, 20), range(20, 37)]
+    CW, X0 = 48, 60
+
+    def cell(x, y):
+        s.rect(x + 3, y - 38, CW - 6, 54, WHITE, FADED, rx=6, sw=1.5)
+
+    def num(x, y, c, cls):
+        s.open(cls)
+        s.text(x + CW / 2, y, str(c), "monob" if c > 1 else "mono", "middle", AMBER if c > 1 else SUB)
+        s.close()
+
+    s.text(40, 64, tr("① 被験者：次の文字を推測し、当たるまでの回数を書く", "1. Subject: guess each symbol, write how many tries it took"), "m")
+    for li, idx in enumerate(lines):
+        y = 140 + li * 130
+        for j, i in enumerate(idx):
+            x = X0 + j * CW
+            cell(x, y)
+            s.text(x + CW / 2, y, text[i] if text[i] != " " else "·", "monob", "middle", INK if text[i] != " " else LINE)
+            num(x, y + 50, counts[i], f"c{i}")
+            s.fade(f"c{i}", T, 3 + i * 1.0)
+    s.open("mid")
+    s.line(540, 395, 540, 455, AMBER, 3, end="amber")
+    s.text(564, 434, tr("送るのは数字の列だけ", "Only the numbers are sent"), "b", "start", AMBER)
+    s.close()
+    s.fade("mid", T, 41)
+    s.text(40, 510, tr("② 双子：同じように推測し、その回数目の推測を書き出す", "2. Twin: guess the same way, stop at that try"), "m")
+    for li, idx in enumerate(lines):
+        y = 640 + li * 130
+        for j, i in enumerate(idx):
+            x = X0 + j * CW
+            num(x, y - 62, counts[i], "rx")
+            cell(x, y)
+            s.open(f"t{i}")
+            s.text(x + CW / 2, y, text[i] if text[i] != " " else "·", "monob", "middle", TEAL if text[i] != " " else LINE)
+            s.close()
+            s.fade(f"t{i}", T, 50 + i * 1.0)
+    s.fade("rx", T, 44)
+    s.text(40, 852, tr(f"37文字のうち {ones} 文字は1回目で当たった", f"{ones} of the 37 symbols were right on the first try"), "s")
+    s.text(40, 892, tr("大きい数字は、REVERSE の R と V、MOTORCYCLE の M など", "The big numbers are at R and V in REVERSE, M in MOTORCYCLE, and so on"), "s")
+    s.text(40, 944, tr("出典：Shannon (1951) の例 (9) の1行目。空白（·）も1文字として推測している", "Source: Shannon (1951), example (9), line 1. Spaces (·) were guessed too"), "t")
+    s.save("guessing-game.svg")
+
+
+# --------------------------------------------------------------------------- prediction ladder (animated)
+
+def prediction_ladder():
+    rows = tr([("綴り", "日は東から昇り、西に沈", "む"),
+               ("文法", "昨日は駅まで歩い", "た"),
+               ("知識", "日本の首都は", "東京"),
+               ("推論", "りんごが3個あって1個食べたら、残りは", "2個"),
+               ("物語の理解", "……そして探偵が指さした犯人は", "？")],
+              [("Spelling", "The sun rises in the eas", "t"),
+               ("Grammar", "Yesterday she walk", "ed"),
+               ("Knowledge", "The capital of France is", "Paris"),
+               ("Reasoning", "I had 3 apples and ate 1, so I have", "2"),
+               ("The story", "…and the detective named the culprit:", "?")])
+    s = Svg(1080, 860, tr("次に来るものを当てるのに必要なもの", "What it takes to guess what comes next"),
+            tr("アニメーション。5つの例文が上から順に現れ、空欄に答えが入る。上から、綴りを知っていれば当たる例（日は東から昇り、西に沈→む）、文法が要る例（昨日は駅まで歩い→た）、知識が要る例（日本の首都は→東京）、推論が要る例（りんごが3個あって1個食べたら、残りは→2個）、それまでの物語全体を理解していないと当たらない例（探偵が指さした犯人は→？）。下に行くほど深い規則性が要る。例文は説明のために作ったもの。",
+               "Animation. Five example sentences appear from top to bottom, and the blank fills in. From the top: one that spelling alone answers (The sun rises in the eas → t), one that needs grammar (Yesterday she walk → ed), one that needs knowledge (The capital of France is → Paris), one that needs reasoning (I had 3 apples and ate 1, so I have → 2), and one that only someone who followed the whole story can answer (the detective named the culprit → ?). Lower rows need deeper regularities. The examples were made up for illustration."))
+    T = 14
+    s.text(40, 56, tr("次に来るものを当てるには、何を知っている必要があるか", "What does guessing the next word take?"), "h")
+    s.text(40, 96, tr("例文は説明のために作ったもの", "Examples made up for illustration"), "t")
+    for k, (cat, sent, ans) in enumerate(rows):
+        y = 175 + k * 122
+        s.open(f"r{k}")
+        s.rect(40, y - 42, 180, 64, BLUE_BG, BLUE, sw=2)
+        s.text(130, y - 1, cat, "m", "middle")
+        s.text(250, y, sent, "m")
+        bx = 250 + sum(28 * (1.0 if ord(c) > 0x2000 else 0.56) for c in sent) + 16
+        bw = max(text_width(ans, 30) + 30, 64)
+        s.rect(bx, y - 40, bw, 56, WHITE, AMBER, rx=8, sw=2.5, dash="7 6")
+        s.close()
+        s.open(f"a{k}")
+        s.text(bx + bw / 2, y, ans, "b", "middle", AMBER)
+        s.close()
+        if k == 4:
+            s.open(f"a{k}")
+            s.text(250, y + 46, tr("それまでの物語を理解していないと当てられない", "Only someone who followed the whole story can guess"), "t", "start", AMBER)
+            s.close()
+        s.fade(f"r{k}", T, 2 + k * 14)
+        s.fade(f"a{k}", T, 8 + k * 14)
+        assert bx + bw < 980
+    s.line(1020, 130, 1020, 700, LINE, 3, end="sub")
+    s.text(1020, 120, tr("浅い", "shallow"), "t", "middle")
+    s.text(1020, 740, tr("深い", "deep"), "t", "middle")
+    s.text(40, 800, tr("下に行くほど、当てるのに深い規則性が要る。", "The lower the row, the deeper the regularity it takes to guess."), "s")
+    s.text(40, 840, tr("予測の損失を下げ続けるには、こうした規則性を捉えていくしかない", "To keep lowering its prediction loss, a model has to capture them"), "s")
+    s.save("prediction-ladder.svg")
 
 
 def main() -> None:
@@ -292,6 +504,8 @@ def main() -> None:
         shannon_prediction()
         cross_entropy()
         arithmetic_coding()
+        guessing_game()
+        prediction_ladder()
     print("wrote", OUT, "and", OUT / "en")
 
 
