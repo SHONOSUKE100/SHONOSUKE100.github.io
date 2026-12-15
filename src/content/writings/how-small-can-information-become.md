@@ -5,7 +5,7 @@ description: "Starting from a game of guessing the next letter, I ask how many b
 publishedAt: 2026-12-15
 category: "learning-data"
 tags: ["information-theory", "compression", "machine-learning"]
-draft: true
+draft: false
 ---
 
 ## A Game of Guessing the Next Letter
