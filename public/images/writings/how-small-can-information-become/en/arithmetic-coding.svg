@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 760" role="img" aria-labelledby="title desc">
+  <title id="title">Arithmetic coding: a string as an interval</title>
+  <desc id="desc">First, [0, 1) is split into A [0, 0.5), B [0.5, 0.8), and C [0.8, 1). Splitting A’s interval in the same proportions gives AB = [0.25, 0.4). Splitting that again gives ABC = [0.37, 0.4). An interval’s width equals the string’s probability: 0.15 for AB, 0.03 for ABC.</desc>
+  <defs>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#26323D"/></marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#B45309"/></marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1D4E89"/></marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0F766E"/></marker>
+    <marker id="arrow-sub" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#52606D"/></marker>
+  </defs>
+  <style>
+    text { font-family: "Hiragino Sans", "Noto Sans CJK JP", "Noto Sans JP", "Helvetica Neue", Arial, sans-serif; fill: #26323D; }
+    .h { font-size: 34px; font-weight: 700; }
+    .b { font-size: 30px; font-weight: 700; }
+    .m { font-size: 28px; }
+    .s { font-size: 25px; fill: #52606D; }
+    .t { font-size: 23px; fill: #52606D; }
+    .mono { font-family: Menlo, "SFMono-Regular", Consolas, monospace; font-size: 26px; }
+    .monob { font-family: Menlo, "SFMono-Regular", Consolas, monospace; font-size: 28px; font-weight: 700; }
+  </style>
+  <rect width="1080" height="760" fill="#F4F6F8"/>
+  <text x="40.0" y="68.0" class="s" text-anchor="start">The interval [0, 1)</text>
+  <rect x="80.0" y="90.0" width="460.0" height="80.0" rx="0" fill="#FEF3C7" stroke="#B45309" stroke-width="3"/>
+  <text x="310.0" y="140.0" class="b" text-anchor="middle">A</text>
+  <text x="80.0" y="202.0" class="t" text-anchor="middle">0</text>
+  <line x1="80.0" y1="214.0" x2="80.0" y2="266.0" stroke="#B45309" stroke-width="2" stroke-dasharray="6 6"/>
+  <line x1="540.0" y1="214.0" x2="1000.0" y2="266.0" stroke="#B45309" stroke-width="2" stroke-dasharray="6 6"/>
+  <rect x="540.0" y="90.0" width="276.0" height="80.0" rx="0" fill="#FFFFFF" stroke="#26323D" stroke-width="2"/>
+  <text x="678.0" y="140.0" class="m" text-anchor="middle">B</text>
+  <text x="540.0" y="202.0" class="t" text-anchor="middle">0.5</text>
+  <rect x="816.0" y="90.0" width="184.0" height="80.0" rx="0" fill="#FFFFFF" stroke="#26323D" stroke-width="2"/>
+  <text x="908.0" y="140.0" class="m" text-anchor="middle">C</text>
+  <text x="816.0" y="202.0" class="t" text-anchor="middle">0.8</text>
+  <text x="1000.0" y="202.0" class="t" text-anchor="middle">1</text>
+  <text x="40.0" y="288.0" class="s" text-anchor="start">Zoom into A: [0, 0.5)</text>
+  <rect x="80.0" y="310.0" width="460.0" height="80.0" rx="0" fill="#FFFFFF" stroke="#26323D" stroke-width="2"/>
+  <text x="310.0" y="360.0" class="m" text-anchor="middle">AA</text>
+  <text x="80.0" y="422.0" class="t" text-anchor="middle">0</text>
+  <rect x="540.0" y="310.0" width="276.0" height="80.0" rx="0" fill="#FEF3C7" stroke="#B45309" stroke-width="3"/>
+  <text x="678.0" y="360.0" class="b" text-anchor="middle">AB</text>
+  <text x="540.0" y="422.0" class="t" text-anchor="middle">0.25</text>
+  <line x1="540.0" y1="434.0" x2="80.0" y2="486.0" stroke="#B45309" stroke-width="2" stroke-dasharray="6 6"/>
+  <line x1="816.0" y1="434.0" x2="1000.0" y2="486.0" stroke="#B45309" stroke-width="2" stroke-dasharray="6 6"/>
+  <rect x="816.0" y="310.0" width="184.0" height="80.0" rx="0" fill="#FFFFFF" stroke="#26323D" stroke-width="2"/>
+  <text x="908.0" y="360.0" class="m" text-anchor="middle">AC</text>
+  <text x="816.0" y="422.0" class="t" text-anchor="middle">0.4</text>
+  <text x="1000.0" y="422.0" class="t" text-anchor="middle">0.5</text>
+  <text x="40.0" y="508.0" class="s" text-anchor="start">Zoom into AB: [0.25, 0.4)</text>
+  <rect x="80.0" y="530.0" width="460.0" height="80.0" rx="0" fill="#FFFFFF" stroke="#26323D" stroke-width="2"/>
+  <text x="310.0" y="580.0" class="m" text-anchor="middle">ABA</text>
+  <text x="80.0" y="642.0" class="t" text-anchor="middle">0.25</text>
+  <rect x="540.0" y="530.0" width="276.0" height="80.0" rx="0" fill="#FFFFFF" stroke="#26323D" stroke-width="2"/>
+  <text x="678.0" y="580.0" class="m" text-anchor="middle">ABB</text>
+  <text x="540.0" y="642.0" class="t" text-anchor="middle">0.325</text>
+  <rect x="816.0" y="530.0" width="184.0" height="80.0" rx="0" fill="#FEF3C7" stroke="#B45309" stroke-width="3"/>
+  <text x="908.0" y="580.0" class="b" text-anchor="middle">ABC</text>
+  <text x="816.0" y="642.0" class="t" text-anchor="middle">0.37</text>
+  <text x="1000.0" y="642.0" class="t" text-anchor="middle">0.4</text>
+  <text x="40.0" y="690.0" class="s" text-anchor="start">Width = probability. AB: 0.5 × 0.3 = 0.15; ABC: 0.5 × 0.3 × 0.2 = 0.03</text>
+  <text x="40.0" y="730.0" class="s" text-anchor="start">Pointing into an interval of width w takes about −log₂ w bits (5.06 for ABC)</text>
+</svg>
