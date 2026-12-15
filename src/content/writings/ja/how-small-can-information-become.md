@@ -5,7 +5,7 @@ description: "次の文字を当てるゲームから始めて、英語1文字�
 publishedAt: 2026-12-15
 category: "learning-data"
 tags: ["information-theory", "compression", "machine-learning"]
-draft: true
+draft: false
 ---
 
 ## 次の文字を当てるゲーム
