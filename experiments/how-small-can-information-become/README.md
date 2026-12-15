@@ -8,7 +8,7 @@
 | `results.csv` | シミュレーションの結果（モデルごとの1回あたりの理想の符号長の平均・最小・最大、表の回数の範囲） |
 | `typical.csv` | 表の回数ごとの、系列の数の log₂、1系列の確率の log₂、確率の合計（厳密な計算） |
 | `shannon1951_table1.csv` | Shannon (1951) の Table I の1行目と、Section 6 の上限・下限を書き写したもの |
-| `figures.py` | 記事の図8枚を SVG で出力する。日本語版は `public/images/writings/how-small-can-information-become/`、英語版は同じ場所の `en/` |
+| `figures.py` | 記事の図4枚を SVG で出力する。日本語版は `public/images/writings/how-small-can-information-become/`、英語版は同じ場所の `en/` |
 
 ## 実行
 

@@ -145,116 +145,6 @@ def text_width(s: str, size: float) -> float:
 
 # --------------------------------------------------------------------------- figure 1
 
-def regularity():
-    a = "01" * 16
-    b = "10110010001101011001110010100110"
-    assert len(a) == len(b) == 32
-    s = Svg(1080, 520, tr("規則性のあるビット列と、規則が見つかりにくいビット列", "A bit string with a pattern, and one without an obvious pattern"),
-            tr("どちらも32ビット。上の 0101…01 は「01 を16回」という短い説明で書き直せる。下の 1011…0110 には、同じような短い規則がすぐには見つからない。", "Both are 32 bits. The top string, 0101…01, can be rewritten as the short description “01, 16 times.” The bottom string, 1011…0110, has no equally short rule that is easy to spot."))
-    W = 30
-    for r, (bits, label, note, short) in enumerate([(a, "A", tr("01 を16回くり返す", "repeat 01 sixteen times"), "01 × 16"), (b, "B", tr("短い規則がすぐには見つからない", "no short rule is easy to spot"), "?")]):
-        y = 70 + r * 220
-        s.text(40, y + 34, label, "h")
-        for i, c in enumerate(bits):
-            x = 90 + i * W
-            s.rect(x, y, W - 4, 48, TEAL_BG if c == "1" else WHITE, TEAL if c == "1" else LINE, rx=4, sw=2)
-            s.text(x + (W - 4) / 2, y + 34, c, "mono", "middle")
-        s.line(90 + 32 * W / 2, y + 62, 90 + 32 * W / 2, y + 104, SUB, 2.5, end="sub")
-        s.rect(90 + 32 * W / 2 - 110, y + 110, 220, 56, AMBER_BG if r == 0 else WHITE, AMBER if r == 0 else LINE, sw=2.5, dash=None if r == 0 else "8 6")
-        s.text(90 + 32 * W / 2, y + 148, short, "monob", "middle", AMBER if r == 0 else SUB)
-        s.text(90 + 32 * W / 2 + 130, y + 147, note, "s")
-    s.text(40, 500, tr("どちらも同じ32ビット。短く書き直せるかどうかは、規則性で決まる", "Same 32 bits. Whether they can be rewritten shorter depends on regularity"), "s")
-    s.save("regularity.svg")
-
-
-# --------------------------------------------------------------------------- figure 2
-
-def self_information():
-    s = Svg(1080, 700, tr("確率と自己情報量", "Probability and self-information"),
-            tr("横軸が事象の確率 p、縦軸が自己情報量 −log₂ p（ビット）。p = 1 で 0、p = 0.9 で約 0.15、p = 0.5 で 1、p = 0.25 で 2、p = 0.1 で約 3.32。確率が小さいほど急に大きくなる。", "The horizontal axis is the probability p of an event, the vertical axis its self-information −log₂ p in bits. It is 0 at p = 1, about 0.15 at p = 0.9, 1 at p = 0.5, 2 at p = 0.25, and about 3.32 at p = 0.1. The smaller the probability, the faster it grows."))
-    pl = Plot(s, (130, 80, 1020, 560), (0, 1), (0, 5))
-    pl.axes([0, 0.25, 0.5, 0.75, 1], [0, 1, 2, 3, 4, 5], tr("事象の確率 p", "probability of the event, p"), tr("自己情報量 −log₂ p（ビット）", "self-information −log₂ p (bits)"),
-            xfmt=lambda v: f"{v:g}")
-    pl.curve(lambda p: -math.log2(p), 1 / 32, 1)
-    marks = [(1.0, tr("必ず表：0", "certain: 0"), -8, -24, "end"), (0.9, tr("表 90% の表：0.15", "heads on a 90% coin: 0.15"), 89, -96, "end"), (0.5, tr("公平なコイン：1", "fair coin: 1"), -16, 40, "end"),
-             (0.25, tr("確率 1/4：2", "probability 1/4: 2"), 16, -14, "start"), (0.1, tr("表 90% の裏：3.32", "tails on a 90% coin: 3.32"), 18, -10, "start")]
-    for p, label, dx, dy, anc in marks:
-        v = -math.log2(p)
-        pl.dot(p, v)
-        s.text(pl.X(p) + dx, pl.Y(v) + dy, label, "s", anc, INK)
-    s.line(pl.X(0.9) + 3, pl.Y(-math.log2(0.9)) - 12, pl.X(0.9) + 20, pl.Y(-math.log2(0.9)) - 84, SUB, 1.5)
-    assert abs(-math.log2(0.1) - 3.3219) < 1e-4 and abs(-math.log2(0.9) - 0.1520) < 1e-4
-    s.save("self-information.svg")
-
-
-# --------------------------------------------------------------------------- figure 3
-
-def binary_entropy():
-    s = Svg(1080, 700, tr("二値エントロピー", "Binary entropy"),
-            tr("横軸が表の出る確率 p、縦軸がエントロピー H(p)（ビット）。p = 0.5 で最大値 1、p = 0.75 で 0.811、p = 0.9 で 0.469、p = 0.99 で 0.081、p = 0 と 1 で 0。", "The horizontal axis is the probability p of heads, the vertical axis the entropy H(p) in bits. It peaks at 1 when p = 0.5, and is 0.811 at p = 0.75, 0.469 at p = 0.9, 0.081 at p = 0.99, and 0 at p = 0 and 1."))
-    pl = Plot(s, (130, 80, 1020, 560), (0, 1), (0, 1.1))
-    pl.axes([0, 0.25, 0.5, 0.75, 1], [0, 0.25, 0.5, 0.75, 1], tr("表が出る確率 p", "probability of heads, p"), tr("エントロピー H(p)（ビット）", "entropy H(p) (bits)"),
-            xfmt=lambda v: f"{v:g}", yfmt=lambda v: f"{v:g}")
-    pl.curve(H2, 0.0005, 0.9995)
-    table = {0.5: 1.000, 0.75: 0.811, 0.9: 0.469, 0.99: 0.081, 1.0: 0.0}
-    offsets = {0.5: (0, -24, "middle"), 0.75: (16, -12, "start"), 0.9: (16, -10, "start"), 0.99: (-14, -8, "end"), 1.0: (-14, -12, "end")}
-    for p, v in table.items():
-        assert abs(H2(p) - v) < 5e-4, (p, H2(p))
-        pl.dot(p, v)
-        dx, dy, anc = offsets[p]
-        s.text(pl.X(p) + dx, pl.Y(v) + dy, f"{v:.3f}", "s", anc, INK)
-    s.save("binary-entropy.svg")
-
-
-# --------------------------------------------------------------------------- figure 4
-
-def prefix_code():
-    rows = [("A", 0.5, "00", "0"), ("B", 0.25, "01", "10"), ("C", 0.125, "10", "110"), ("D", 0.125, "11", "111")]
-    fixed = sum(p * len(f) for _, p, f, _ in rows)
-    var = sum(p * len(v) for _, p, _, v in rows)
-    ent = -sum(p * math.log2(p) for _, p, _, _ in rows)
-    assert fixed == 2 and var == 1.75 and ent == 1.75
-    s = Svg(1080, 720, tr("固定長符号と可変長符号", "Fixed-length and variable-length codes"),
-            tr("A、B、C、D の確率は 1/2、1/4、1/8、1/8。固定長では1文字2ビット。可変長符号 0、10、110、111 では平均1.75ビットで、エントロピーと一致する。右は可変長符号の二分木で、文字は葉にしかないので、どの符号もほかの符号の先頭部分にならない。", "A, B, C, and D have probabilities 1/2, 1/4, 1/8, and 1/8. A fixed-length code uses 2 bits per letter. The variable-length code 0, 10, 110, 111 averages 1.75 bits, equal to the entropy. On the right is the binary tree of the variable-length code. Letters sit only at leaves, so no codeword is the start of another."))
-    cols = [70, 190, 340, 520]
-    heads = tr(["文字", "確率", "固定長", "可変長"], ["Letter", "Prob.", "Fixed", "Variable"])
-    for x, h in zip(cols, heads):
-        s.text(x, 70, h, "s", "middle" if x > 70 else "start")
-    for i, (c, p, f, v) in enumerate(rows):
-        y = 100 + i * 78
-        s.rect(40, y, 560, 64, WHITE, LINE, rx=8, sw=2)
-        s.text(70, y + 43, c, "b")
-        s.text(190, y + 43, f"{p:g}", "m", "middle")
-        s.text(340, y + 43, f, "mono", "middle", SUB)
-        s.text(520, y + 43, v, "monob", "middle", AMBER)
-    s.text(40, 470, tr("平均符号長", "Average length"), "s")
-    s.text(340, 470, tr(f"{fixed:g} ビット", f"{fixed:g} bits"), "m", "middle", SUB)
-    s.text(520, 470, tr(f"{var:g} ビット", f"{var:g} bits"), "b", "middle", AMBER)
-    s.text(40, 640, tr("可変長の平均 = 0.5×1 + 0.25×2 + 0.125×3 + 0.125×3 = 1.75 ビット", "Variable average = 0.5×1 + 0.25×2 + 0.125×3 + 0.125×3 = 1.75 bits"), "s")
-    s.text(40, 682, tr("エントロピー H も 1.75 ビットで、平均符号長と一致する", "The entropy H is also 1.75 bits, equal to the average length"), "s")
-
-    # binary tree: left edge = 0, right edge = 1
-    nodes = {"": (820, 110), "1": (900, 220), "11": (960, 330)}
-    leaves = {"0": (740, 220, "A"), "10": (840, 330, "B"), "110": (900, 440, "C"), "111": (1020, 440, "D")}
-    edges = [("", "0"), ("", "1"), ("1", "10"), ("1", "11"), ("11", "110"), ("11", "111")]
-    pos = {**{k: v for k, v in nodes.items()}, **{k: (x, y) for k, (x, y, _) in leaves.items()}}
-    for a, b in edges:
-        (x1, y1), (x2, y2) = pos[a], pos[b]
-        s.line(x1, y1, x2, y2, SUB, 2.5)
-        s.text((x1 + x2) / 2 + (-22 if b[-1] == "0" else 14), (y1 + y2) / 2 - 4, b[-1], "mono", "middle", SUB)
-    for x, y in nodes.values():
-        s.circle(x, y, 12, WHITE, INK, 2.5)
-    for code, (x, y, c) in leaves.items():
-        s.rect(x - 30, y - 28, 60, 56, AMBER_BG, AMBER, rx=8)
-        s.text(x, y + 10, c, "b", "middle")
-    s.text(880, 516, tr("文字は葉にだけ置く", "Letters sit only at leaves"), "s", "middle")
-    s.text(880, 552, tr("→ どの符号も、別の符号の", "→ no codeword is the"), "s", "middle")
-    s.text(880, 586, tr("先頭部分にならない", "start of another"), "s", "middle")
-    s.save("prefix-code.svg")
-
-
-# --------------------------------------------------------------------------- figure 5
-
 def typical_set():
     rows = [{k: float(v) for k, v in r.items()} for r in csv.DictReader((HERE / "typical.csv").open())]
     band = [r for r in rows if 870 <= r["heads"] <= 930]
@@ -284,7 +174,7 @@ def typical_set():
     s.save("typical-set.svg")
 
 
-# --------------------------------------------------------------------------- figure 6
+# --------------------------------------------------------------------------- figure 2
 
 def shannon_prediction():
     rows = [r for r in csv.reader((HERE / "shannon1951_table1.csv").open()) if r and not r[0].startswith("#")][1:]
@@ -330,7 +220,7 @@ def shannon_prediction():
     s.save("shannon-prediction.svg")
 
 
-# --------------------------------------------------------------------------- figure 7
+# --------------------------------------------------------------------------- figure 3
 
 def cross_entropy():
     P = 0.9
@@ -361,7 +251,7 @@ def cross_entropy():
     s.save("cross-entropy.svg")
 
 
-# --------------------------------------------------------------------------- figure 8
+# --------------------------------------------------------------------------- figure 4
 
 def arithmetic_coding():
     probs = [("A", 0.5), ("B", 0.3), ("C", 0.2)]
@@ -398,10 +288,6 @@ def arithmetic_coding():
 def main() -> None:
     global LANG
     for LANG in ("ja", "en"):
-        regularity()
-        self_information()
-        binary_entropy()
-        prefix_code()
         typical_set()
         shannon_prediction()
         cross_entropy()
