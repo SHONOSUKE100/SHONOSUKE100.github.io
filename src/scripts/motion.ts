@@ -115,7 +115,7 @@ function setupParallax() {
   window.addEventListener('resize', request, { passive: true });
 }
 
-document.documentElement.dataset.motionReady = '';
+document.documentElement.dataset.motionReady = 'true';
 applyChoreography();
 setupReveal();
 setupParallax();

@@ -88,8 +88,17 @@ const t = ja
     return root;
   }
 
-  async function init(container: HTMLElement) {
-    if (container.dataset.ready) return; // 二重に地図を作らない
+  type Select = (id: string, fly: boolean) => void;
+  let mapReady: Promise<Select | null> | undefined;
+
+  // 地図を 1 度だけ作り、点が描けるようになったら選択の関数を返す（作れなければ null）
+  function init(container: HTMLElement): Promise<Select | null> {
+    mapReady ??= build(container);
+    return mapReady;
+  }
+
+  async function build(container: HTMLElement): Promise<Select | null> {
+    if (container.dataset.ready) return null; // 二重に地図を作らない
     container.dataset.ready = 'true';
     const text: Text = JSON.parse(container.dataset.text ?? '{}');
     const locale = container.dataset.locale === 'ja' ? 'ja-JP' : 'en-US';
@@ -144,6 +153,7 @@ const t = ja
         if (fly) map.flyTo({ center: [mountain.lng, mountain.lat], zoom: Math.max(map.getZoom(), 7.5), duration: reduceMotion ? 0 : 1100, essential: false });
       };
 
+      const loaded = new Promise<void>((resolve) => map.once('load', () => resolve()));
       map.on('load', () => {
         map.addSource('mountains', { type: 'geojson', data: { type: 'FeatureCollection', features } });
         map.addSource('selected', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
@@ -166,26 +176,30 @@ const t = ja
         if (!map.isStyleLoaded()) showError(text);
       });
 
-      document.querySelectorAll<HTMLButtonElement>('[data-mountain-select]').forEach((button) => {
-        button.addEventListener('click', () => {
-          const frame = container.closest('.mountain-map-frame');
-          frame?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
-          select(button.dataset.mountainSelect ?? '', true);
-        });
-      });
       const reset = document.querySelector<HTMLButtonElement>('[data-map-reset]');
       if (reset) {
         reset.hidden = false;
         reset.addEventListener('click', () => { popup?.remove(); map.fitBounds(japan, { padding: 24, duration: reduceMotion ? 0 : 900 }); });
       }
+      await loaded;
+      return select;
     } catch (error) {
       console.error('Unable to load MapLibre.', error);
       showError(text);
+      return null;
     }
   }
 
   // 地図が画面に近づいてから読み込む（ページの最初の表示を軽くする）
   if (element) {
+    // 一覧の「地図で見る」は、地図がまだ読み込まれていなくても効くように最初から付ける
+    document.querySelectorAll<HTMLButtonElement>('[data-mountain-select]').forEach((button) => {
+      button.addEventListener('click', async () => {
+        element.closest('.mountain-map-frame')?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+        const select = await init(element);
+        select?.(button.dataset.mountainSelect ?? '', true);
+      });
+    });
     if ('IntersectionObserver' in window) {
       const observer = new IntersectionObserver((entries) => {
         if (entries.some((entry) => entry.isIntersecting)) { observer.disconnect(); void init(element); }
