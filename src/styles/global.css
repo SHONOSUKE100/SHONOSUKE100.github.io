@@ -1,4 +1,6 @@
-:root { --paper:#f8f2e8; --ink:#08232d; --navy:#031d27; --line:#24434a; --accent:#ffad09; --blue:#087bc1; --muted:#53666a; --shell:min(1440px, calc(100% - 48px)); --display: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif; --mono: 'Courier New', Courier, monospace; }
+@import './tokens.css';
+@import './motion.css';
+/* トークン（色・書体・余白・モーション）は tokens.css、規則は DESIGN.md を参照 */
 * { box-sizing: border-box; }
 html { min-height:100%; background:var(--paper); color:var(--ink); font-family:var(--mono); scroll-behavior:smooth; }
 html[lang='ja'] { font-family:-apple-system,BlinkMacSystemFont,'Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',YuGothic,Meiryo,sans-serif; font-feature-settings:'palt'; }
@@ -7,7 +9,7 @@ html[lang='ja'] .eyebrow,html[lang='ja'] .nav-list a,html[lang='ja'] .button { l
 body { display:flex; flex-direction:column; min-height:100vh; margin:0; min-width:320px; }
 main { flex:1; }
 a { color:inherit; text-decoration:none; }
-a:hover { color:#b76800; }
+a:hover { color:var(--signal-ink); }
 button { font:inherit; }
 :focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
 .shell { width:var(--shell); margin-inline:auto; }
@@ -19,7 +21,7 @@ button { font:inherit; }
 .brand-mark { color:var(--accent); font-family:var(--mono); font-size:1.5em; }
 .nav-list { padding:0; margin:0; display:flex; list-style:none; border-inline:1px solid var(--line); }
 .nav-list a { display:block; padding:9px 22px; font-size:.9rem; font-weight:700; text-transform:uppercase; letter-spacing:.07em; white-space:nowrap; }
-.nav-list a[aria-current='page'] { color:#c76d00; border-bottom:3px solid var(--accent); }
+.nav-list a[aria-current='page'] { color:var(--signal-ink); border-bottom:3px solid var(--accent); }
 .location { margin:0; justify-self:end; font-size:.8rem; font-weight:700; line-height:1.5; letter-spacing:.05em; text-align:right; white-space:nowrap; }
 .location span { font-size:.72rem; }
 .header-tools { display:flex; align-items:center; justify-self:end; gap:16px; }.language-switch { border:1px solid var(--ink); padding:7px 9px; font-size:.72rem; font-weight:700; white-space:nowrap; }.language-switch:hover { color:var(--paper); background:var(--ink); }
@@ -34,7 +36,7 @@ button { font:inherit; }
 .eyebrow::before { content:'■'; margin-right:12px; color:var(--accent); }
 h1,h2,h3,p { margin-top:0; }
 h1 { max-width:100%; margin-bottom:12px; font-family:var(--display); font-size:clamp(3.8rem,10vw,8.3rem); line-height:.9; letter-spacing:.045em; text-transform:uppercase; }
-h1 span { color:#ed7700; }
+h1 span { color:var(--ember); }
 .lede { max-width:680px; font-size:1.05rem; line-height:1.7; }
 .button { display:inline-flex; align-items:center; gap:15px; border:2px solid var(--ink); padding:14px 24px; background:var(--accent); font-weight:700; letter-spacing:.05em; text-transform:uppercase; }
 .button::after { content:'→'; font-size:1.4em; }
@@ -85,7 +87,7 @@ dl { display:flex; gap:55px; margin:19px 0 0; } dt { color:var(--blue); font-siz
 .article-row time,.article-row .tags { font-size:.77rem; }
 .article-row h2 { margin:0; font-size:clamp(1.05rem,2vw,1.45rem); }
 .article-row .tags { color:var(--muted); text-transform:uppercase; }
-.article-content { width:min(760px, var(--shell)); margin:0 auto; font-size:1rem; line-height:1.8; }.article-content h2 { margin-top:2.4em; font-family:var(--display); letter-spacing:.04em; text-transform:uppercase; }.article-content a { color:#006db1; text-decoration:underline; }.article-content img { display:block; width:100%; height:auto; margin:2rem 0 .65rem; border:1px solid var(--line); background:var(--paper); }.article-content img + em { display:block; margin-bottom:2rem; color:var(--muted); font-size:.82rem; line-height:1.6; text-align:center; }
+.article-content { width:min(760px, var(--shell)); margin:0 auto; font-size:1rem; line-height:1.8; }.article-content h2 { margin-top:2.4em; font-family:var(--display); letter-spacing:.04em; text-transform:uppercase; }.article-content a { color:var(--link); text-decoration:underline; }.article-content img { display:block; width:100%; height:auto; margin:2rem 0 .65rem; border:1px solid var(--line); background:var(--paper); }.article-content img + em { display:block; margin-bottom:2rem; color:var(--muted); font-size:.82rem; line-height:1.6; text-align:center; }
 .article-content table { display:block; max-width:100%; overflow-x:auto; margin:1.6rem 0; border-collapse:collapse; font-size:.86rem; line-height:1.6; }.article-content th,.article-content td { padding:.45em .8em; border:1px solid var(--line); text-align:left; vertical-align:top; }.article-content th { background:rgba(36,67,74,.08); }.article-content pre { overflow-x:auto; margin:1.6rem 0; padding:1rem 1.1rem; border:1px solid var(--line); font-size:.82rem; line-height:1.6; }.article-content :not(pre) > code { padding:.1em .35em; background:rgba(36,67,74,.08); font-size:.9em; }.article-content blockquote { margin:1.6rem 0; padding:.2rem 1.2rem; border-left:4px solid var(--accent); }
 .contact-panel { display:grid; grid-template-columns:.82fr 1.18fr; min-height:600px; color:var(--paper); background:linear-gradient(110deg,#031d27,#092e3d 64%,#183d31); }
 .contact-copy { padding:55px; }.contact-copy h1 { color:var(--paper); }.contact-copy .lede { font-size:1.2rem; }.contact-links { margin:36px 0 0; padding:0; list-style:none; border-top:1px solid #d7c4a6; }.contact-links a { display:flex; justify-content:space-between; padding:19px 0; border-bottom:1px dashed #d7c4a6; color:var(--accent); }
@@ -115,7 +117,6 @@ dl { display:flex; gap:55px; margin:19px 0 0; } dt { color:var(--blue); font-siz
    - 本文は IBM Plex Sans / Plex Sans JP、ラベル・日付・コードは Plex Mono
    - 森の緑（--forest）と地形図の等高線（--contour）を差し色にする
    ========================================================================== */
-:root { --paper-2:#f1e8d8; --forest:#2f5d43; --moss:#5f7f58; --ember:#ed7700; --sans:'IBM Plex Sans','IBM Plex Sans JP',system-ui,-apple-system,sans-serif; --sans-ja:'IBM Plex Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic',YuGothic,Meiryo,sans-serif; --mono:'IBM Plex Mono','IBM Plex Sans JP',ui-monospace,'SFMono-Regular',Menlo,monospace; --contour:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='160' viewBox='0 0 240 160'><g fill='none' stroke='%2324434a' stroke-opacity='.16' stroke-width='1'><path d='M0 22 C40 12 80 12 120 22 S200 32 240 22'/><path d='M0 52 C40 38 80 38 120 52 S200 66 240 52'/><path d='M0 82 C40 64 80 64 120 82 S200 100 240 82'/><path d='M0 112 C40 98 80 98 120 112 S200 126 240 112'/><path d='M0 142 C40 132 80 132 120 142 S200 152 240 142'/></g></svg>"); --wave:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='20' viewBox='0 0 240 20'><path d='M0 10 C40 3 80 3 120 10 S200 17 240 10' fill='none' stroke='%232f5d43' stroke-opacity='.45' stroke-width='1.2'/></svg>"); --contour-light:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='160' viewBox='0 0 240 160'><g fill='none' stroke='%23f8f2e8' stroke-opacity='.09' stroke-width='1'><path d='M0 22 C40 12 80 12 120 22 S200 32 240 22'/><path d='M0 52 C40 38 80 38 120 52 S200 66 240 52'/><path d='M0 82 C40 64 80 64 120 82 S200 100 240 82'/><path d='M0 112 C40 98 80 98 120 112 S200 126 240 112'/><path d='M0 142 C40 132 80 132 120 142 S200 152 240 142'/></g></svg>"); }
 html { font-family:var(--sans); -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
 html[lang='ja'] { font-family:var(--sans-ja); }
 .eyebrow,.nav-list a,.location,.language-switch,.section-heading,.button,.project-number,.history-marker,.capability span,dt,.project-link,.github-projects b { font-family:var(--mono); }
@@ -168,7 +169,7 @@ html[lang='ja'] { font-family:var(--sans-ja); }
 html[lang='en'] .prose { font-size:1.09rem; line-height:1.75; }
 .prose > :first-child { margin-top:0; }
 .prose p { margin:0 0 1.3em; }
-.prose a { color:#006db1; text-decoration:underline; text-underline-offset:3px; }
+.prose a { color:var(--link); text-decoration:underline; text-underline-offset:3px; }
 .prose strong { font-weight:700; background:linear-gradient(transparent 64%, rgba(255,173,9,.38) 0); }
 .prose h2 { counter-increment:section; margin:3.4em 0 1em; padding-top:1.2em; border-top:1px dashed var(--line); font-family:inherit; font-size:clamp(1.35rem,1.1rem + .8vw,1.6rem); font-weight:700; line-height:1.45; letter-spacing:.01em; text-transform:none; scroll-margin-top:24px; word-break:auto-phrase; text-wrap:balance; }
 .prose > h2:first-child { margin-top:0; padding-top:0; border-top:0; }
@@ -234,7 +235,7 @@ html[lang='en'] .prose { font-size:1.09rem; line-height:1.75; }
 ol.article-list { margin:0; padding:0; list-style:none; }
 .article-row { grid-template-columns:120px minmax(0,1fr) 210px; align-items:start; gap:28px; padding:24px 12px; transition:background .15s ease; }
 .article-row:hover { color:inherit; background:rgba(47,93,67,.06); }
-.article-row:hover h3 { color:#b76800; }
+.article-row:hover h3 { color:var(--signal-ink); }
 .article-row time { padding-top:.25em; font-family:var(--mono); font-size:.78rem; color:var(--muted); }
 .article-row-main h3 { margin:0 0 .4em; font-size:clamp(1.05rem,1.6vw,1.3rem); line-height:1.5; word-break:auto-phrase; }
 .article-row-main p { margin:0; color:var(--muted); font-size:.88rem; line-height:1.65; }
@@ -246,7 +247,7 @@ ol.article-list { margin:0; padding:0; list-style:none; }
 /* ---------- トップ ---------- */
 .work-list li { align-items:center; }
 .work-list li > span[aria-hidden] { font-size:1.3rem; }
-.work-list a:hover strong { color:#b76800; }
+.work-list a:hover strong { color:var(--signal-ink); }
 .section-heading { letter-spacing:.1em; }
 
 /* ---------- フッター ---------- */

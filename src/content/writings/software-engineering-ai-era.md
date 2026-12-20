@@ -1,5 +1,6 @@
 ---
 title: "Readable Code in AI-Driven Development"
+coverId: "readable-context"
 locale: en
 description: "Readable code is now context engineering for both human developers and AI agents."
 publishedAt: 2026-05-10

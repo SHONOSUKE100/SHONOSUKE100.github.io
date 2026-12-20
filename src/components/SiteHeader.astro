@@ -3,14 +3,19 @@ const { currentPath, locale = 'en' } = Astro.props as { currentPath: string; loc
 const localPath = locale === 'ja' ? currentPath.replace(/^\/ja/, '') || '/' : currentPath;
 const prefix = locale === 'ja' ? '/ja' : '';
 const labels = locale === 'ja'
-  ? { about: 'プロフィール', work: 'プロジェクト', writing: '記事', memories: '思い出の地図', language: 'EN' }
-  : { about: 'About', work: 'Work', writing: 'Writing', memories: 'Memory Map', language: '日本語' };
+  ? { about: 'プロフィール', work: 'プロジェクト', writing: '記事', memories: '思い出の地図' }
+  : { about: 'About', work: 'Work', writing: 'Writing', memories: 'Memory Map' };
+// sections: そのナビ項目の下にあるページ。/mountains/ は Memory Map の一部として扱う
 const links = [
-  { href: `${prefix}/about/`, path: '/about/', label: labels.about },
-  { href: `${prefix}/work/`, path: '/work/', label: labels.work },
-  { href: `${prefix}/writing/`, path: '/writing/', label: labels.writing },
-  { href: `${prefix}/memories/`, path: '/memories/', label: labels.memories },
+  { href: `${prefix}/about/`, sections: ['/about/'], label: labels.about },
+  { href: `${prefix}/work/`, sections: ['/work/'], label: labels.work },
+  { href: `${prefix}/writing/`, sections: ['/writing/'], label: labels.writing },
+  { href: `${prefix}/memories/`, sections: ['/memories/', '/mountains/'], label: labels.memories },
 ];
+const currentState = (sections: string[]) => {
+  if (sections.includes(localPath)) return 'page';
+  return sections.some((section) => localPath.startsWith(section)) ? 'true' : undefined;
+};
 const alternatePath = locale === 'ja' ? localPath : `/ja${localPath}`;
 ---
 
@@ -20,15 +25,22 @@ const alternatePath = locale === 'ja' ? localPath : `/ja${localPath}`;
       <img class="brand-mark" src="/images/profile.png" alt="" width="48" height="48" />
       <span>SHO IKEDA</span>
     </a>
-    <nav aria-label="Primary navigation">
+    <nav aria-label={locale === 'ja' ? 'メインナビゲーション' : 'Primary navigation'}>
       <ul class="nav-list">
         {links.map((link) => (
           <li>
-            <a href={link.href} aria-current={localPath === link.path ? 'page' : undefined}>{link.label}</a>
+            <a href={link.href} aria-current={currentState(link.sections)}>{link.label}</a>
           </li>
         ))}
       </ul>
     </nav>
-    <div class="header-tools"><a class="language-switch" href={alternatePath} lang={locale === 'ja' ? 'en' : 'ja'}>{labels.language}</a><p class="location">⌖ CHIBA / TOKYO / JAPAN<br /><span>35.6762° N, 139.6503° E</span></p></div>
+    <div class="header-tools">
+      <p class="language-switch" aria-label={locale === 'ja' ? '言語' : 'Language'}>
+        {locale === 'en'
+          ? <><span aria-current="true">EN</span><span aria-hidden="true">/</span><a href={alternatePath} lang="ja" hreflang="ja">日本語</a></>
+          : <><a href={alternatePath} lang="en" hreflang="en">EN</a><span aria-hidden="true">/</span><span aria-current="true">日本語</span></>}
+      </p>
+      <p class="location">⌖ CHIBA / TOKYO / JAPAN<br /><span>35.6762° N, 139.6503° E</span></p>
+    </div>
   </div>
 </header>

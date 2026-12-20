@@ -1,0 +1,70 @@
+/* ==========================================================================
+   Design tokens — Living Field Journal
+   値を変えるときは DESIGN.md も更新する。コンポーネントでは生の色コードを書かず、
+   ここにある意味の名前（--signal, --rule など）を使う。
+   ========================================================================== */
+:root {
+  /* ---------- Color: paper & ink ---------- */
+  --paper: #f8f2e8;       /* 背景 */
+  --paper-2: #f1e8d8;     /* 一段沈んだ紙（パネル、表紙の地） */
+  --paper-3: #e7dcc7;     /* さらに沈んだ紙（空状態、プレースホルダー） */
+  --ink: #08232d;         /* 文字・太い罫線 */
+  --navy: #031d27;        /* 反転面（フッター、山のパネル） */
+  --line: #24434a;        /* 細い罫線 */
+  --muted: #53666a;       /* 補足テキスト（紙の上で AA） */
+
+  /* ---------- Color: signal（探索するオレンジの点） ---------- */
+  --accent: #ffad09;      /* 面・点・下線に使う。小さい文字には使わない */
+  --signal: var(--accent);
+  --ember: #ed7700;       /* 大見出しのピリオド、ホバー時の線 */
+  --signal-ink: #a85a00;  /* 紙の上の小さい文字で使うオレンジ（4.5:1） */
+
+  /* ---------- Color: field palette（イラストと地図） ---------- */
+  --teal: #648b90;
+  --teal-soft: #b9cbc6;
+  --forest: #2f5d43;
+  --moss: #5f7f58;
+  --blue: #087bc1;        /* 既存の強調色（年表、ラベル） */
+  --link: #006db1;        /* 本文のリンク */
+  --danger: #8d2727;
+
+  /* ---------- Type ---------- */
+  --display: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+  --sans: 'IBM Plex Sans', 'IBM Plex Sans JP', system-ui, -apple-system, sans-serif;
+  --sans-ja: 'IBM Plex Sans JP', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', YuGothic, Meiryo, sans-serif;
+  --mono: 'IBM Plex Mono', 'IBM Plex Sans JP', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --text-xs: .72rem;      /* メタデータ、ラベル */
+  --text-sm: .82rem;
+  --text-md: 1rem;
+  --tracking-label: .08em;
+
+  /* ---------- Layout ---------- */
+  --shell: min(1440px, calc(100% - 48px));
+  --measure: 740px;       /* 記事の本文幅 */
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px;
+  --rule: 1px solid var(--line);
+  --rule-strong: 2px solid var(--ink);
+  --rule-dashed: 1px dashed var(--line);
+  --ratio-cover: 16 / 9;  /* 記事の表紙。一覧・詳細・OG で共通 */
+  --ratio-photo: 3 / 2;
+
+  /* ---------- Motion ---------- */
+  --dur-fast: 160ms;      /* ホバー、押下 */
+  --dur-base: 220ms;      /* 開閉、選択の切り替え */
+  --dur-slow: 480ms;      /* 要素の出現 */
+  --dur-scene: 4s;        /* 表紙のイラスト 1 回分 */
+  --ease-out: cubic-bezier(.22, .8, .24, 1);
+  --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+  --ease-spring: cubic-bezier(.34, 1.56, .64, 1); /* オレンジの点が着地するとき */
+
+  /* ---------- Texture ---------- */
+  --print-dots: radial-gradient(rgba(8, 35, 45, .11) .7px, transparent .8px) 0 0 / 6px 6px;
+  --contour: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='160' viewBox='0 0 240 160'><g fill='none' stroke='%2324434a' stroke-opacity='.16' stroke-width='1'><path d='M0 22 C40 12 80 12 120 22 S200 32 240 22'/><path d='M0 52 C40 38 80 38 120 52 S200 66 240 52'/><path d='M0 82 C40 64 80 64 120 82 S200 100 240 82'/><path d='M0 112 C40 98 80 98 120 112 S200 126 240 112'/><path d='M0 142 C40 132 80 132 120 142 S200 152 240 142'/></g></svg>");
+  --contour-light: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='160' viewBox='0 0 240 160'><g fill='none' stroke='%23f8f2e8' stroke-opacity='.09' stroke-width='1'><path d='M0 22 C40 12 80 12 120 22 S200 32 240 22'/><path d='M0 52 C40 38 80 38 120 52 S200 66 240 52'/><path d='M0 82 C40 64 80 64 120 82 S200 100 240 82'/><path d='M0 112 C40 98 80 98 120 112 S200 126 240 112'/><path d='M0 142 C40 132 80 132 120 142 S200 152 240 142'/></g></svg>");
+  --wave: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='20' viewBox='0 0 240 20'><path d='M0 10 C40 3 80 3 120 10 S200 17 240 10' fill='none' stroke='%232f5d43' stroke-opacity='.45' stroke-width='1.2'/></svg>");
+}
+
+@media (max-width: 620px) {
+  :root { --shell: calc(100% - 32px); }
+}

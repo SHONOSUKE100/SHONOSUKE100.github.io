@@ -1,5 +1,6 @@
 ---
 title: "Architecture Conference 2026 参加レポート"
+coverId: "c4-zoom"
 locale: ja
 description: "設計原則から AI エージェント、データメッシュ、C4 モデルまで。Architecture Conference 2026 で聞いた8つのセッションの学びと感想"
 publishedAt: 2026-11-28

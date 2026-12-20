@@ -1,5 +1,6 @@
 ---
 title: "Why “They Look Similar” Is a Dangerous Reason to Abstract"
+coverId: "shared-knowledge"
 locale: en
 description: "DRY and SRP work together when abstraction follows shared knowledge and shared reasons for change."
 publishedAt: 2026-07-25

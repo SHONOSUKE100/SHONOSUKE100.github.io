@@ -8,7 +8,9 @@
   "scripts": {
     "dev": "astro dev",
     "generate:og": "node scripts/generate-og-images.mjs",
-    "prebuild": "npm run generate:og",
+    "check:covers": "node scripts/check-covers.mjs",
+    "fetch:mountains": "node scripts/fetch-mountains.mjs",
+    "prebuild": "npm run check:covers && npm run generate:og",
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",

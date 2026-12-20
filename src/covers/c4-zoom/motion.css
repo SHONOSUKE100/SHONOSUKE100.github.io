@@ -1,0 +1,14 @@
+/* 同じ地図を拡大する（C4 モデル）：システムの外側から、中のコンテナ、さらに中のコンポーネントへ */
+.article-cover.is-playing[data-cover='c4-zoom'] .c4-container { transform-box: fill-box; transform-origin: 0 50%; animation: c4-open 700ms var(--ease-out) 700ms both; }
+.article-cover.is-playing[data-cover='c4-zoom'] .c4-component { transform-box: fill-box; transform-origin: 0 50%; animation: c4-open 700ms var(--ease-out) 1.9s both; }
+.article-cover.is-playing[data-cover='c4-zoom'] .c4-zoom-a { animation: c4-fade 400ms linear 500ms both; }
+.article-cover.is-playing[data-cover='c4-zoom'] .c4-zoom-b { animation: c4-fade 400ms linear 1.7s both; }
+.article-cover.is-playing[data-cover='c4-zoom'] .c4-dot { animation: c4-travel var(--dur-scene) var(--ease-in-out) both; }
+@keyframes c4-open { from { transform: scale(.2); opacity: 0; } }
+@keyframes c4-fade { from { opacity: 0; } }
+@keyframes c4-travel {
+  0% { transform: translate(-188px, -7px); opacity: 0; }
+  8%, 20% { transform: translate(-188px, -7px); opacity: 1; }
+  40%, 52% { transform: translate(-100px, -5px); }
+  80%, 100% { transform: none; opacity: 1; }
+}

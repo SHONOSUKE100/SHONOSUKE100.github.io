@@ -1,0 +1,100 @@
+---
+// 記事の表紙。枠・比率・余白・再生・アクセシビリティ・フォールバックをここに集める。
+// 表紙そのものは src/covers/<id>/cover.svg（最終状態の静止画）と motion.css（動き）に置く。
+import { covers, type CoverId } from '../covers/registry';
+import { fallbackCoverSvg } from '../covers/fallback';
+import '../covers/fallback.css';
+
+const svgs = import.meta.glob<string>('../covers/*/cover.svg', { query: '?raw', import: 'default', eager: true });
+import.meta.glob('../covers/*/motion.css', { eager: true });
+
+interface Props {
+  coverId?: CoverId;
+  /** フォールバックの絵を決める値（記事の slug） */
+  seed: string;
+  locale: 'en' | 'ja';
+  /** hero: 記事の冒頭 / card: 一覧 / thumb: 小さな一覧 */
+  variant?: 'hero' | 'card' | 'thumb';
+  /** view: 視界に入ったら 1 回 / hover: ホバー・フォーカスで再生（タッチ端末では視界に入ったとき 1 回） */
+  play?: 'view' | 'hover';
+  /** 一覧のように、隣にタイトルがあって絵が装飾にすぎない場合は true */
+  decorative?: boolean;
+  /** 表紙のない記事で、既定の表紙を描くか */
+  fallback?: boolean;
+  /** 一覧と詳細で同じ名前を付けると、ページ移動のときに表紙がつながって動く */
+  transitionName?: string;
+  /** frontmatter の coverAlt。登録簿の説明を記事ごとに上書きする */
+  alt?: string;
+}
+
+const { coverId, seed, locale, variant = 'card', play = 'hover', decorative = false, fallback = true, transitionName, alt } = Astro.props;
+
+let svg: string | undefined;
+if (coverId) {
+  svg = svgs[`../covers/${coverId}/cover.svg`];
+  if (!svg) throw new Error(`Cover "${coverId}" is registered but src/covers/${coverId}/cover.svg was not found.`);
+} else if (fallback) {
+  svg = fallbackCoverSvg(seed);
+}
+const label = alt ?? (coverId ? covers[coverId].alt[locale] : undefined);
+const art = svg?.replace('<svg ', '<svg aria-hidden="true" focusable="false" ');
+const replayLabel = locale === 'ja' ? 'もう一度再生' : 'Replay';
+---
+
+{art && (
+  <div
+    class:list={['article-cover', `article-cover--${variant}`]}
+    data-cover={coverId ?? 'fallback'}
+    data-cover-player={play}
+    style={transitionName ? `view-transition-name: ${transitionName}` : undefined}
+  >
+    <div class="article-cover-art" role={decorative || !label ? undefined : 'img'} aria-label={decorative ? undefined : label} aria-hidden={decorative || !label ? 'true' : undefined} set:html={art} />
+    {coverId && play === 'view' && <button type="button" class="article-cover-replay" data-cover-replay hidden><span aria-hidden="true">↻</span> {replayLabel}</button>}
+  </div>
+)}
+
+<style>
+  .article-cover {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: var(--ratio-cover);
+    border: 1px solid var(--ink);
+    background: var(--print-dots), var(--paper-2);
+    container-type: inline-size;
+  }
+  .article-cover-art { position: absolute; inset: 0; }
+  .article-cover-art :global(svg) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; }
+
+  /* 記事の冒頭では横長にして、本文までの距離を短くする。絵は中央の 16:9 に収まる */
+  @media (min-width: 621px) {
+    .article-cover--hero { aspect-ratio: 16 / 7; }
+    .article-cover--hero .article-cover-art { inset: 4% 0; }
+  }
+  .article-cover--thumb { border-color: var(--line); }
+
+  .article-cover-replay {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    border: 1px solid var(--ink);
+    padding: 3px 9px;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: var(--text-xs);
+    letter-spacing: .04em;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out);
+  }
+  .article-cover:hover .article-cover-replay,
+  .article-cover-replay:focus-visible,
+  .article-cover.is-settled .article-cover-replay { opacity: 1; }
+  .article-cover-replay:hover { background: var(--accent); }
+  @media (hover: none) { .article-cover-replay { opacity: 1; } }
+</style>
+
+<script>
+  import { setupCoverPlayers } from '../scripts/cover-player';
+  setupCoverPlayers();
+</script>

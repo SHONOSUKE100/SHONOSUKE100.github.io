@@ -1,0 +1,17 @@
+---
+// Memories と Mountains を切り替えるタブ（同じ「思い出」の二つの見方）
+interface Props { locale: 'en' | 'ja'; current: 'memories' | 'mountains'; counts?: { memories?: number; mountains?: number } }
+const { locale, current, counts = {} } = Astro.props;
+const base = locale === 'ja' ? '/ja' : '';
+const tabs = [
+  { id: 'memories', href: `${base}/memories/`, label: locale === 'ja' ? 'すべての思い出' : 'All memories', count: counts.memories },
+  { id: 'mountains', href: `${base}/mountains/`, label: locale === 'ja' ? '山の記録' : 'Mountains', count: counts.mountains },
+] as const;
+---
+<nav class="shell memory-tabs" aria-label={locale === 'ja' ? '思い出の表示' : 'Memory views'}>
+  <ul>
+    {tabs.map((tab) => (
+      <li><a href={tab.href} aria-current={tab.id === current ? 'page' : undefined}>{tab.label}{tab.count !== undefined && <span class="memory-tabs-count">{String(tab.count).padStart(2, '0')}</span>}</a></li>
+    ))}
+  </ul>
+</nav>

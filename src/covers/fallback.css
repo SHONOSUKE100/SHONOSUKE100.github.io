@@ -1,0 +1,12 @@
+/* 既定の表紙：ホバーしたときだけ、点が丘の頂上で軽く弾む */
+.article-cover.is-playing[data-cover='fallback'] .fb-dot {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: fb-hop 900ms var(--ease-out) both;
+}
+@keyframes fb-hop {
+  0% { transform: none; }
+  35% { transform: translateY(-7px); }
+  65% { transform: scale(1.15, .85); }
+  100% { transform: none; }
+}

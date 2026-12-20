@@ -8,6 +8,10 @@ astro dev --background
 
 Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
 
+## Design
+
+Before changing UI, adding a page, writing an article cover, or adding a mountain log, read [DESIGN.md](./DESIGN.md). It defines the tokens (`src/styles/tokens.css`), motion rules, the article cover workflow (`src/covers/`, checked by `npm run check:covers`), and the mountain data model. Do not change other articles' covers or shared CSS when adding a new article.
+
 ## Documentation
 
 Full documentation: https://docs.astro.build

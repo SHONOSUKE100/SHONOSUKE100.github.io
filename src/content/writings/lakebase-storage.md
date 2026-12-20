@@ -6,6 +6,7 @@ publishedAt: 2026-12-02
 category: "engineering-systems"
 tags: ["database", "storage", "cache"]
 draft: false
+coverId: "lakebase-layers"
 ---
 
 ## Introduction

@@ -1,5 +1,6 @@
 ---
 title: "Data + AI World Tour Tokyo 2026: Reflections"
+coverId: "lakehouse-no-copy"
 locale: en
 description: "What I heard at Databricks' Tokyo event about Lakebase, Lakehouse//RT, Turing's MLOps platform, and Rakuten's AI governance, and what I took away from the day."
 publishedAt: 2026-11-28

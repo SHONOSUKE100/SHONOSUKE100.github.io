@@ -1,5 +1,6 @@
 ---
 title: "AI駆動開発における読みやすいコード"
+coverId: "readable-context"
 locale: ja
 description: "読みやすいコードは、人間の開発者とAIエージェントの両方に対するコンテキストエンジニアリングとなっています。"
 publishedAt: 2026-05-10

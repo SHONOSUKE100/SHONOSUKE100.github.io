@@ -1,0 +1,23 @@
+/* 表現を学ぶ：輪に混ざった点が、曲がった空間へ移ると一本の線で分かれる */
+.article-cover.is-playing[data-cover='learning-to-see'] .ls-bowl > * {
+  stroke-dasharray: 1;
+  animation: ls-draw 1.5s var(--ease-out) both;
+  animation-delay: 300ms;
+}
+.article-cover.is-playing[data-cover='learning-to-see'] .ls-bowl > :nth-child(n + 4) { animation-delay: 650ms; }
+.article-cover.is-playing[data-cover='learning-to-see'] .ls-points circle {
+  animation: ls-move 1.5s var(--ease-in-out) both;
+  animation-delay: calc(900ms + var(--i) * 70ms);
+}
+.article-cover.is-playing[data-cover='learning-to-see'] .ls-split {
+  stroke-dasharray: 1;
+  animation: ls-draw 600ms var(--ease-out) 3.1s both;
+}
+.article-cover.is-playing[data-cover='learning-to-see'] .ls-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ls-pop 420ms var(--ease-spring) 3s both;
+}
+@keyframes ls-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes ls-move { from { transform: translate(var(--dx), var(--dy)); } }
+@keyframes ls-pop { from { transform: scale(0); } }

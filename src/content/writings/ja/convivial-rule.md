@@ -1,5 +1,6 @@
 ---
 title: "ルールに使われないために"
+coverId: "convivial-rules"
 locale: ja
 description: "つくる、見直す、手放すというルールデザイン"
 publishedAt: 2026-08-29

@@ -1,0 +1,210 @@
+---
+// 日本の山の地図。MapLibre GL と地理院タイル（淡色地図）を使う。
+// 地図が読み込めなくても、MountainsPage の一覧からすべての山と記録に届く。
+import type { mountainsForMap } from '../lib/mountains';
+
+type MapMountain = ReturnType<typeof mountainsForMap>[number];
+interface Props {
+  mountains: MapMountain[];
+  locale: 'en' | 'ja';
+  statusText: Record<MapMountain['status'], string>;
+}
+const { mountains, locale, statusText } = Astro.props;
+const ja = locale === 'ja';
+const t = ja
+  ? { label: '日本の山の地図', loading: '地図を読み込んでいます…', failed: '地図を表示できませんでした。', hint: '下の一覧から、すべての山を見られます。', open: '日誌を読む', elevation: '標高', hyakumeizan: '日本百名山', legend: '凡例', reset: '日本全体' }
+  : { label: 'Map of mountains in Japan', loading: 'Loading map…', failed: 'The interactive map could not be loaded.', hint: 'Every peak is still listed below.', open: 'Read the log', elevation: 'Elevation', hyakumeizan: 'Hyakumeizan', legend: 'Legend', reset: 'All of Japan' };
+---
+
+<div class="mountain-map-frame">
+  <div id="mountain-map" class="mountain-map" aria-label={t.label} aria-busy="true" data-locale={locale} data-text={JSON.stringify({ ...t, status: statusText })}>
+    <p class="map-loading">{t.loading}</p>
+  </div>
+  <div class="mountain-map-legend" aria-label={t.legend}>
+    <span><i class="status-mark status-mark--summited"></i>{statusText.summited}</span>
+    <span><i class="status-mark status-mark--logged"></i>{statusText.logged}</span>
+    <span><i class="status-mark status-mark--unclimbed"></i>{statusText.unclimbed}</span>
+  </div>
+  <button type="button" class="mountain-map-reset" data-map-reset hidden>⌖ {t.reset}</button>
+</div>
+<script id="mountain-data" type="application/json" set:html={JSON.stringify(mountains)}></script>
+
+<style is:global>@import 'maplibre-gl/dist/maplibre-gl.css';</style>
+<script>
+  import type { GeoJSONSource, Map as MapLibreMap, Popup } from 'maplibre-gl';
+  // MapLibre v6 は GeoJSON をワーカーで処理する。バンドル後もワーカーが見つかるよう、Vite でまとめた URL を渡す
+  import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
+
+  type MapMountain = {
+    id: string; name: string; prefecture: string; elevation: number; hyakumeizan: number | null;
+    lat: number; lng: number; status: 'summited' | 'logged' | 'unclimbed'; photo: string | null; href: string | null;
+  };
+  type Text = { failed: string; hint: string; open: string; elevation: string; hyakumeizan: string; status: Record<MapMountain['status'], string> };
+
+  const element = document.querySelector<HTMLElement>('#mountain-map');
+  const mountains: MapMountain[] = JSON.parse(document.querySelector('#mountain-data')?.textContent ?? '[]');
+  const reduceMotion = !document.documentElement.classList.contains('motion-ok');
+  const japan: [[number, number], [number, number]] = [[128.6, 30.0], [146.2, 45.7]];
+
+  function showError(text: Text) {
+    if (!element) return;
+    element.setAttribute('aria-busy', 'false');
+    element.classList.add('map-frame--error');
+    const box = document.createElement('div');
+    box.className = 'map-error';
+    const title = document.createElement('p');
+    title.className = 'map-error-title';
+    title.textContent = text.failed;
+    const hint = document.createElement('a');
+    hint.href = '#mountain-index-heading';
+    hint.textContent = `${text.hint} ↓`;
+    box.append(title, hint);
+    element.replaceChildren(box);
+  }
+
+  function popupContent(mountain: MapMountain, text: Text, locale: string) {
+    const root = document.createElement('div');
+    root.className = 'mountain-popup';
+    if (mountain.photo) {
+      const image = document.createElement('img');
+      image.src = mountain.photo;
+      image.alt = '';
+      root.append(image);
+    }
+    const name = document.createElement('strong');
+    name.textContent = mountain.name;
+    const facts = document.createElement('span');
+    facts.textContent = `${mountain.elevation.toLocaleString(locale)} m · ${mountain.prefecture}`;
+    const status = document.createElement('span');
+    status.className = `mountain-popup-status is-${mountain.status}`;
+    status.textContent = `${mountain.hyakumeizan ? `${text.hyakumeizan} #${String(mountain.hyakumeizan).padStart(3, '0')} · ` : ''}${text.status[mountain.status]}`;
+    root.append(name, facts, status);
+    if (mountain.href) {
+      const link = document.createElement('a');
+      link.href = mountain.href;
+      link.textContent = `${text.open} →`;
+      root.append(link);
+    }
+    return root;
+  }
+
+  type Select = (id: string, fly: boolean) => void;
+  let mapReady: Promise<Select | null> | undefined;
+
+  // 地図を 1 度だけ作り、点が描けるようになったら選択の関数を返す（作れなければ null）
+  function init(container: HTMLElement): Promise<Select | null> {
+    mapReady ??= build(container);
+    return mapReady;
+  }
+
+  async function build(container: HTMLElement): Promise<Select | null> {
+    if (container.dataset.ready) return null; // 二重に地図を作らない
+    container.dataset.ready = 'true';
+    const text: Text = JSON.parse(container.dataset.text ?? '{}');
+    const locale = container.dataset.locale === 'ja' ? 'ja-JP' : 'en-US';
+    try {
+      const maplibregl = await import('maplibre-gl');
+      maplibregl.setWorkerUrl(workerUrl);
+      const features = mountains.map((mountain) => ({
+        type: 'Feature' as const,
+        properties: { id: mountain.id, status: mountain.status, name: mountain.name },
+        geometry: { type: 'Point' as const, coordinates: [mountain.lng, mountain.lat] },
+      }));
+      const map: MapLibreMap = new maplibregl.Map({
+        container,
+        style: {
+          version: 8,
+          sources: {
+            gsi: {
+              type: 'raster',
+              tiles: ['https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png'],
+              tileSize: 256,
+              minzoom: 2,
+              maxzoom: 18,
+              attribution: '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener noreferrer">地理院タイル</a>',
+            },
+          },
+          layers: [
+            { id: 'paper', type: 'background', paint: { 'background-color': '#f1e8d8' } },
+            { id: 'gsi', type: 'raster', source: 'gsi', paint: { 'raster-saturation': -0.65, 'raster-contrast': -0.08, 'raster-opacity': 0.88 } },
+          ],
+        },
+        bounds: reduceMotion ? japan : undefined,
+        center: reduceMotion ? undefined : [137.5, 37.5],
+        zoom: reduceMotion ? undefined : 3,
+        fitBoundsOptions: { padding: 24 },
+        maxBounds: [[115, 20], [160, 52]],
+        attributionControl: { compact: false },
+        cooperativeGestures: window.matchMedia('(hover: none)').matches,
+      });
+      map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
+      new ResizeObserver(() => map.resize()).observe(container);
+
+      let popup: Popup | undefined;
+      const select = (id: string, fly: boolean) => {
+        const mountain = mountains.find((item) => item.id === id);
+        if (!mountain) return;
+        (map.getSource('selected') as GeoJSONSource | undefined)?.setData({ type: 'FeatureCollection', features: features.filter((feature) => feature.properties.id === id) });
+        popup?.remove();
+        popup = new maplibregl.Popup({ offset: 14, maxWidth: '260px', className: 'mountain-popup-shell' })
+          .setLngLat([mountain.lng, mountain.lat])
+          .setDOMContent(popupContent(mountain, text, locale))
+          .addTo(map);
+        if (fly) map.flyTo({ center: [mountain.lng, mountain.lat], zoom: Math.max(map.getZoom(), 7.5), duration: reduceMotion ? 0 : 1100, essential: false });
+      };
+
+      const loaded = new Promise<void>((resolve) => map.once('load', () => resolve()));
+      map.on('load', () => {
+        map.addSource('mountains', { type: 'geojson', data: { type: 'FeatureCollection', features } });
+        map.addSource('selected', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+        map.addLayer({ id: 'selected-halo', type: 'circle', source: 'selected', paint: { 'circle-radius': 13, 'circle-color': 'rgba(255,173,9,.18)', 'circle-stroke-color': '#ffad09', 'circle-stroke-width': 1.5 } });
+        map.addLayer({ id: 'unclimbed', type: 'circle', source: 'mountains', filter: ['==', ['get', 'status'], 'unclimbed'], paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 4, 3.2, 9, 6], 'circle-color': '#f8f2e8', 'circle-stroke-color': '#648b90', 'circle-stroke-width': 1.4 } });
+        map.addLayer({ id: 'logged', type: 'circle', source: 'mountains', filter: ['==', ['get', 'status'], 'logged'], paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 4, 5, 9, 8], 'circle-color': 'rgba(248,242,232,.9)', 'circle-stroke-color': '#ffad09', 'circle-stroke-width': 2.4 } });
+        map.addLayer({ id: 'summited', type: 'circle', source: 'mountains', filter: ['==', ['get', 'status'], 'summited'], paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 4, 5.5, 9, 9], 'circle-color': '#ffad09', 'circle-stroke-color': '#08232d', 'circle-stroke-width': 1.6 } });
+        for (const layer of ['unclimbed', 'logged', 'summited']) {
+          map.on('click', layer, (event) => { const id = event.features?.[0]?.properties?.id; if (id) select(String(id), false); });
+          map.on('mouseenter', layer, () => { map.getCanvas().style.cursor = 'pointer'; });
+          map.on('mouseleave', layer, () => { map.getCanvas().style.cursor = ''; });
+        }
+        container.querySelector('.map-loading')?.remove();
+        container.setAttribute('aria-busy', 'false');
+        // 東アジアの広い範囲から、日本へゆっくり寄る
+        if (!reduceMotion) map.fitBounds(japan, { padding: 24, duration: 1800, essential: false });
+      });
+      map.on('error', (event) => {
+        console.error('MapLibre error:', event.error);
+        if (!map.isStyleLoaded()) showError(text);
+      });
+
+      const reset = document.querySelector<HTMLButtonElement>('[data-map-reset]');
+      if (reset) {
+        reset.hidden = false;
+        reset.addEventListener('click', () => { popup?.remove(); map.fitBounds(japan, { padding: 24, duration: reduceMotion ? 0 : 900 }); });
+      }
+      await loaded;
+      return select;
+    } catch (error) {
+      console.error('Unable to load MapLibre.', error);
+      showError(text);
+      return null;
+    }
+  }
+
+  // 地図が画面に近づいてから読み込む（ページの最初の表示を軽くする）
+  if (element) {
+    // 一覧の「地図で見る」は、地図がまだ読み込まれていなくても効くように最初から付ける
+    document.querySelectorAll<HTMLButtonElement>('[data-mountain-select]').forEach((button) => {
+      button.addEventListener('click', async () => {
+        element.closest('.mountain-map-frame')?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+        const select = await init(element);
+        select?.(button.dataset.mountainSelect ?? '', true);
+      });
+    });
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) { observer.disconnect(); void init(element); }
+      }, { rootMargin: '200px' });
+      observer.observe(element);
+    } else void init(element);
+  }
+</script>

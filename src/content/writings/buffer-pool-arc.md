@@ -1,5 +1,6 @@
 ---
 title: "LRU vs. LFU vs. ARC: Which One Wins on Hit Rate?"
+coverId: "cache-eviction"
 locale: en
 description: "Comparing the cache replacement policies used in database buffer pools with experiments on four workloads"
 publishedAt: 2026-11-22
