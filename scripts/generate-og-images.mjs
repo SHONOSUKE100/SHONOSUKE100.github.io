@@ -146,13 +146,18 @@ for (const [kind, sourceDirectory, labelKey] of [
   }
 }
 
-const spriteSvg = `<svg width="1200" height="${cards.length * 630}" viewBox="0 0 1200 ${cards.length * 630}" xmlns="http://www.w3.org/2000/svg">${cards.map((card, index) => (card.cover ? coverCardMarkup(card, index * 630) : cardMarkup(card, index * 630))).join('')}</svg>`;
-const sprite = new Resvg(spriteSvg, {
-  font: {
-    fontFiles: [fontPath],
-    loadSystemFonts: false,
-    defaultFontFamily: 'Noto Sans CJK JP',
-  },
-}).render().asPng();
-await Promise.all(cards.map((card, index) => sharp(sprite).extract({ left: 0, top: index * 630, width: 1200, height: 630 }).png().toFile(resolve(outputDirectory, card.filename))));
+// 1 枚の大きな SVG にまとめると、カードが増えたときに文字列の上限を超える。12 枚ずつ描く
+const batchSize = 12;
+for (let start = 0; start < cards.length; start += batchSize) {
+  const batch = cards.slice(start, start + batchSize);
+  const spriteSvg = `<svg width="1200" height="${batch.length * 630}" viewBox="0 0 1200 ${batch.length * 630}" xmlns="http://www.w3.org/2000/svg">${batch.map((card, index) => (card.cover ? coverCardMarkup(card, index * 630) : cardMarkup(card, index * 630))).join('')}</svg>`;
+  const sprite = new Resvg(spriteSvg, {
+    font: {
+      fontFiles: [fontPath],
+      loadSystemFonts: false,
+      defaultFontFamily: 'Noto Sans CJK JP',
+    },
+  }).render().asPng();
+  await Promise.all(batch.map((card, index) => sharp(sprite).extract({ left: 0, top: index * 630, width: 1200, height: 630 }).png().toFile(resolve(outputDirectory, card.filename))));
+}
 console.log(`Generated Open Graph images in ${relative(root, outputDirectory)}.`);
