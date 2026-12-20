@@ -5,6 +5,6 @@ export function contentOgImage(kind: ContentKind, id: string, locale: 'en' | 'ja
   return `/og/${ogVersion}/${kind}-${locale}-${id.replace(/^ja\//, '').replaceAll('/', '-')}.png`;
 }
 
-export function staticOgImage(page: 'home' | 'about' | 'work' | 'writing' | 'memories' | 'not-found', locale: 'en' | 'ja') {
+export function staticOgImage(page: 'home' | 'about' | 'work' | 'writing' | 'memories' | 'mountains' | 'not-found', locale: 'en' | 'ja') {
   return `/og/${ogVersion}/${page}-${locale}.png`;
 }

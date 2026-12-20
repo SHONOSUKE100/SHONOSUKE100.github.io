@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import '../styles/journal.css';
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import Seo from '../components/Seo.astro';
@@ -29,18 +30,20 @@ const {
   alternates = [],
 } = Astro.props;
 
-const pageByPath: Record<string, 'home' | 'about' | 'work' | 'writing' | 'memories' | 'not-found'> = {
+const pageByPath: Record<string, 'home' | 'about' | 'work' | 'writing' | 'memories' | 'mountains' | 'not-found'> = {
   '/': 'home',
   '/about/': 'about',
   '/work/': 'work',
   '/writing/': 'writing',
   '/memories/': 'memories',
+  '/mountains/': 'mountains',
   '/404.html': 'not-found',
   '/ja/': 'home',
   '/ja/about/': 'about',
   '/ja/work/': 'work',
   '/ja/writing/': 'writing',
   '/ja/memories/': 'memories',
+  '/ja/mountains/': 'mountains',
 };
 const staticPage = pageByPath[Astro.url.pathname];
 const defaultAlternates = staticPage && staticPage !== 'not-found'
@@ -53,6 +56,10 @@ const resolvedOgImage = ogImage ?? staticOgImage(staticPage ?? 'home', locale);
 <html lang={locale}>
   <head>
     <meta charset="utf-8" />
+    <script is:inline>
+      // 動きを減らす設定でなければ、出現やパララックスを有効にする（JavaScript がないときは最終状態のまま）
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion-ok');
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <Seo title={title} description={description} image={resolvedOgImage} imageAlt={ogImageAlt} type={ogType} locale={locale} publishedTime={publishedTime} modifiedTime={modifiedTime} alternates={[...defaultAlternates, ...alternates]} />
@@ -69,5 +76,6 @@ const resolvedOgImage = ogImage ?? staticOgImage(staticPage ?? 'home', locale);
     <SiteHeader currentPath={Astro.url.pathname} locale={locale} />
     <main id="main-content"><slot /></main>
     <SiteFooter locale={locale} />
+    <script>import '../scripts/motion.ts';</script>
   </body>
 </html>

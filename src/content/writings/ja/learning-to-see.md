@@ -6,6 +6,7 @@ publishedAt: 2026-12-04
 category: "learning-data"
 tags: ["machine-learning", "deep-learning", "visualization"]
 draft: false
+coverId: "learning-to-see"
 ---
 
 ## はじめに：コンピュータは数字を扱う機械だった

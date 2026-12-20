@@ -1,0 +1,29 @@
+/* 予測しやすいものほど短く書ける：点が 1 つずつ読み、読んだブロックが短い符号に縮んで詰まる */
+.article-cover.is-playing[data-cover='information-compression'] .ic-codes rect {
+  transform-box: fill-box;
+  transform-origin: 0 0;
+  animation: ic-pack 720ms var(--ease-out) both;
+  animation-delay: calc(300ms + var(--i) * 240ms);
+}
+.article-cover.is-playing[data-cover='information-compression'] .ic-dot {
+  animation: ic-read var(--dur-scene) linear both;
+}
+.article-cover.is-playing[data-cover='information-compression'] .ic-saved {
+  animation: ic-fade 520ms var(--ease-out) 3.2s both;
+}
+@keyframes ic-pack { from { transform: translate(var(--dx), -56px) scaleX(var(--k)); } }
+@keyframes ic-read {
+  0% { transform: translate(-100px, -78px); opacity: 0; }
+  5%, 7.5% { transform: translate(-100px, -78px); opacity: 1; }
+  13.5% { transform: translate(-76px, -78px); }
+  19.5% { transform: translate(-52px, -78px); }
+  25.5% { transform: translate(-28px, -78px); }
+  31.5% { transform: translate(-4px, -78px); }
+  37.5% { transform: translate(20px, -78px); }
+  43.5% { transform: translate(44px, -78px); }
+  49.5% { transform: translate(68px, -78px); }
+  55.5% { transform: translate(92px, -78px); }
+  61.5% { transform: translate(116px, -78px); animation-timing-function: var(--ease-in-out); }
+  80%, 100% { transform: none; opacity: 1; }
+}
+@keyframes ic-fade { from { opacity: 0; } }

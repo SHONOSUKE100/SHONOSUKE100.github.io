@@ -1,0 +1,285 @@
+/* ==========================================================================
+   2026-12 Living Field Journal
+   global.css の上に重ねる層。トークンは tokens.css、規則は DESIGN.md。
+   ========================================================================== */
+
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+.text-link { display: inline-flex; gap: .4em; align-items: center; font-family: var(--mono); font-size: var(--text-sm); font-weight: 600; letter-spacing: .02em; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; transition: color var(--dur-fast) var(--ease-out), text-decoration-color var(--dur-fast) var(--ease-out); }
+.text-link:hover { color: var(--signal-ink); text-decoration-color: var(--ember); }
+a, button { -webkit-tap-highlight-color: transparent; }
+.button { transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out); }
+.button:hover { color: var(--ink); transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--ink); }
+.button:active { transform: none; box-shadow: none; }
+.button::after { transition: transform var(--dur-fast) var(--ease-out); }
+.button:hover::after { transform: translateX(3px); }
+
+/* 進捗バー：細い枠の中を、オレンジが --progress（0〜1）まで満たす */
+.progress { position: relative; display: block; height: 10px; border: 1px solid currentColor; }
+.progress > span { position: absolute; inset: 1px auto 1px 1px; width: max(4px, calc((100% - 2px) * var(--progress, 0))); background: var(--signal); transform-origin: left center; }
+.motion-ok [data-reveal] .progress > span { transform: scaleX(0); transition: transform 900ms var(--ease-out) 300ms; }
+.motion-ok [data-reveal].is-revealed .progress > span { transform: none; }
+
+/* ---------- ヘッダー ---------- */
+.nav-list a { position: relative; transition: color var(--dur-fast) var(--ease-out); border-bottom: 0 !important; }
+.nav-list a::after { content: ''; position: absolute; left: 22px; right: 22px; bottom: 0; height: 3px; background: var(--accent); transform: scaleX(0); transform-origin: left center; transition: transform var(--dur-base) var(--ease-out); }
+.nav-list a:hover { color: var(--ink); }
+.nav-list a:hover::after { transform: scaleX(.35); }
+.nav-list a[aria-current]::after { transform: none; }
+.nav-list a[aria-current] { color: var(--ink); }
+.language-switch { display: flex; align-items: center; gap: .45em; margin: 0; border: 0; padding: 0; font-family: var(--mono); font-size: var(--text-xs); font-weight: 600; letter-spacing: .06em; }
+.language-switch:hover { color: inherit; background: none; }
+.language-switch span[aria-current] { padding-bottom: 2px; border-bottom: 2px solid var(--accent); }
+.language-switch a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+.language-switch a:hover { color: var(--ink); }
+.language-switch [aria-hidden] { color: var(--muted); }
+@media (max-width: 960px) { .nav-list a::after { left: 11px; right: 11px; } }
+@media (max-width: 620px) { .nav-list a::after { left: 6px; right: 6px; } }
+
+/* ---------- ホーム：ヒーロー ---------- */
+.hero { grid-template-columns: minmax(0, .95fr) minmax(0, 1.25fr); gap: clamp(28px, 4vw, 56px); padding-block: 56px 64px; }
+.hero-title { margin-bottom: 22px; }
+.hero-title span { color: inherit; }
+.hero-title .headline-period { color: var(--ember); }
+html[lang='ja'] .hero-title { font-size: clamp(3.4rem, 8.6vw, 7.4rem); line-height: 1.04; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
+.hero-art { margin: 0; aspect-ratio: 3 / 2; min-height: 0; }
+.hero-art img { position: absolute; inset: 0; min-height: 0; }
+.motion-ok .hero-art img { transform: translate3d(0, var(--parallax-y, 0px), 0) scale(1.09); will-change: transform; animation: hero-photo-in 1100ms var(--ease-out) both; }
+@keyframes hero-photo-in { from { opacity: 0; scale: 1.04; } }
+.hero-art::after { content: ''; position: absolute; inset: 10px; border: 1px solid rgba(248, 242, 232, .55); pointer-events: none; }
+
+/* ---------- ホーム：索引（記事 / 探究 / 山） ---------- */
+.home-index { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .75fr) minmax(0, 1fr); border-top: var(--rule-strong); border-bottom: var(--rule); }
+.home-panel { padding: 28px 32px 32px 0; }
+.home-panel + .home-panel { padding-left: 32px; border-left: var(--rule); }
+.home-panel-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.home-panel .section-heading { margin-bottom: 14px; }
+.home-posts { margin: 0; padding: 0; list-style: none; border-top: var(--rule); }
+.home-post { display: grid; grid-template-columns: 112px minmax(0, 1fr) auto; align-items: center; gap: 16px; padding: 12px 0; border-bottom: var(--rule); }
+.home-post:hover { color: inherit; }
+.home-post-copy { display: grid; gap: 6px; }
+.home-post strong { font-size: .98rem; line-height: 1.45; transition: color var(--dur-fast) var(--ease-out); word-break: auto-phrase; }
+.home-post:hover strong { color: var(--signal-ink); }
+.home-post-meta { display: flex; flex-wrap: wrap; gap: .5em; color: var(--muted); font-family: var(--mono); font-size: var(--text-xs); }
+.home-post-arrow { font-size: 1.2rem; transition: transform var(--dur-fast) var(--ease-out); }
+.home-post:hover .home-post-arrow { transform: translateX(4px); }
+.exploring-list { margin: 0 0 24px; padding: 0; list-style: none; border-top: var(--rule); }
+.exploring-list li { display: flex; align-items: baseline; gap: 14px; padding: 12px 0; border-bottom: var(--rule-dashed); font-size: clamp(1.05rem, 1.6vw, 1.3rem); }
+.exploring-list span { color: var(--muted); font-family: var(--mono); font-size: var(--text-xs); }
+
+.home-mountains { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(110px, .8fr); gap: 12px; align-items: end; margin: -1px 0 -1px 0; padding: 28px 26px 26px; overflow: hidden; color: var(--paper); background: var(--contour-light) left top / 240px 160px, var(--navy); }
+.home-mountains:hover { color: var(--paper); }
+.home-mountains-copy { display: grid; gap: 10px; }
+.home-mountains-kicker { color: var(--accent); font-family: var(--mono); font-size: var(--text-xs); font-weight: 600; letter-spacing: var(--tracking-label); text-transform: uppercase; }
+.home-mountains-title { font-family: var(--display); font-size: clamp(2.4rem, 4vw, 3.6rem); line-height: .9; letter-spacing: .04em; text-transform: uppercase; }
+.home-mountains-title span { color: var(--accent); }
+.home-mountains-lede { max-width: 30ch; font-size: .9rem; line-height: 1.6; opacity: .9; }
+.home-mountains-count { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .4em; margin-top: 6px; font-family: var(--mono); font-size: 1.05rem; }
+.home-mountains-count b { color: var(--accent); font-family: var(--display); font-size: 2.6rem; font-weight: 400; letter-spacing: .03em; }
+.home-mountains-count small { flex-basis: 100%; font-size: var(--text-xs); letter-spacing: .06em; opacity: .8; }
+.home-mountains .progress { color: rgba(248, 242, 232, .7); }
+.home-mountains-meta { font-family: var(--mono); font-size: var(--text-xs); opacity: .78; }
+.home-mountains-open { margin-top: 4px; font-family: var(--mono); font-size: var(--text-sm); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.home-mountains:hover .home-mountains-open { color: var(--accent); }
+.home-mountains-map { align-self: center; max-width: 230px; justify-self: end; width: 100%; }
+
+@media (max-width: 1180px) {
+  .home-index { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .home-mountains { grid-column: 1 / -1; margin: 0 0 32px; }
+  .home-mountains-map { max-width: 210px; }
+}
+@media (max-width: 960px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-art { aspect-ratio: 16 / 10; }
+}
+@media (max-width: 760px) {
+  .home-index { grid-template-columns: 1fr; }
+  .home-panel, .home-panel + .home-panel { padding: 24px 0; border-left: 0; }
+  .home-panel + .home-panel { border-top: var(--rule); }
+  .home-post { grid-template-columns: 96px minmax(0, 1fr); }
+  .home-post-arrow { display: none; }
+  .home-mountains { grid-template-columns: minmax(0, 1fr) 120px; padding: 24px 20px; }
+}
+@media (max-width: 620px) {
+  .hero { padding-block: 32px 40px; gap: 28px; }
+  .hero-title { font-size: clamp(3.4rem, 19vw, 5.2rem); }
+  html[lang='ja'] .hero-title { font-size: clamp(3rem, 15vw, 4.4rem); }
+}
+
+/* ---------- 記事一覧 ---------- */
+.writing-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-bottom: 22px; }
+.writing-tools .writing-filters { padding: 0; }
+.writing-search { display: flex; align-items: center; gap: 16px; }
+.writing-search input { width: min(260px, 60vw); border: 1px solid var(--ink); border-radius: 0; padding: .5em .8em; background: var(--paper); color: var(--ink); font-family: var(--mono); font-size: var(--text-sm); }
+.writing-search input::placeholder { color: var(--muted); }
+.writing-search .writing-count { margin: 0; white-space: nowrap; }
+.writing-filters button { transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); }
+.writing-empty { padding: 32px 0; color: var(--muted); font-family: var(--mono); }
+.article-row { grid-template-columns: 208px minmax(0, 1fr) 200px; align-items: start; gap: 28px; padding: 20px 12px; }
+.article-row .article-cover { transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out); }
+.article-row:hover .article-cover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--ink); }
+.article-row-main time { display: block; margin-bottom: .55em; padding: 0; }
+.article-row-main h3 { transition: color var(--dur-fast) var(--ease-out); }
+.article-row:hover h3 { color: var(--signal-ink); }
+.article-row-main p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+@media (max-width: 960px) {
+  .article-row { grid-template-columns: 168px minmax(0, 1fr); gap: 20px; }
+  .article-row-side { grid-column: 2; }
+}
+@media (max-width: 620px) {
+  .writing-tools { align-items: stretch; flex-direction: column; }
+  .writing-search { justify-content: space-between; }
+  .writing-search input { flex: 1; width: auto; }
+  .article-row { grid-template-columns: 104px minmax(0, 1fr); gap: 4px 14px; padding: 16px 0; }
+  .article-row .article-cover { grid-row: span 2; align-self: start; }
+  .article-row-main p { -webkit-line-clamp: 2; font-size: .82rem; }
+  .article-row-side { grid-column: 2; }
+}
+
+/* 小さな表紙では、絵の余白を詰めて主題を大きく見せる */
+.article-cover--thumb .article-cover-art svg { transform: scale(1.14); }
+
+/* ---------- 記事詳細の表紙 ---------- */
+.article-hero-cover { margin: 0 0 28px; }
+@media (max-width: 620px) { .article-hero-cover { margin: 0 -4px 22px; } }
+
+/* ---------- Memories / Mountains のタブ ---------- */
+.memory-tabs { margin-top: -12px; margin-bottom: 24px; border-bottom: var(--rule); }
+.memory-tabs ul { display: flex; gap: 8px 32px; margin: 0; padding: 0; list-style: none; }
+.memory-tabs a { position: relative; display: inline-flex; align-items: baseline; gap: .6em; padding: 10px 0 12px; font-family: var(--mono); font-size: var(--text-sm); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.memory-tabs a::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--accent); transform: scaleX(0); transform-origin: left center; transition: transform var(--dur-base) var(--ease-out); }
+.memory-tabs a:hover::after { transform: scaleX(.4); }
+.memory-tabs a[aria-current]::after { transform: none; }
+.memory-tabs a:hover { color: var(--ink); }
+.memory-tabs-count { color: var(--muted); font-size: var(--text-xs); font-weight: 400; }
+
+/* ---------- Memory の詳細：山の記録 ---------- */
+.ascent-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0; margin: 20px 0 8px; border-top: var(--rule); border-left: var(--rule); }
+.ascent-facts > div { padding: 12px 14px; border-right: var(--rule); border-bottom: var(--rule); }
+.ascent-facts dt { color: var(--muted); font-family: var(--mono); font-size: var(--text-xs); text-transform: uppercase; }
+.ascent-facts dd { margin: 4px 0 0; font-size: .95rem; }
+.ascent-facts dd.is-unconfirmed { color: var(--signal-ink); font-family: var(--mono); font-size: var(--text-sm); }
+.memory-back { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 40px; font-family: var(--mono); font-size: var(--text-sm); }
+.memory-back a { text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---------- Mountains ---------- */
+.status-mark { display: inline-block; flex: none; width: 11px; height: 11px; border-radius: 50%; }
+.status-mark--summited { background: var(--signal); border: 1.5px solid var(--ink); }
+.status-mark--logged { background: var(--paper); border: 2px solid var(--signal); }
+.status-mark--unclimbed { background: var(--paper); border: 1.5px solid var(--teal); width: 8px; height: 8px; }
+
+.mountains-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 380px); border: var(--rule-strong); }
+.mountain-map-frame { position: relative; min-height: 600px; border-right: var(--rule-strong); background: var(--paper-2); }
+.mountain-map { position: absolute; inset: 0; }
+.mountain-map .map-loading { min-height: 100%; }
+.mountain-map.map-frame--error { position: relative; inset: auto; }
+.mountain-map-legend { position: absolute; left: 12px; top: 12px; z-index: 2; display: grid; gap: 6px; border: var(--rule); padding: 10px 12px; background: rgba(248, 242, 232, .92); font-family: var(--mono); font-size: var(--text-xs); pointer-events: none; }
+.mountain-map-legend span { display: flex; align-items: center; gap: 8px; }
+.mountain-map-legend i { width: 11px; height: 11px; }
+.mountain-map-legend .status-mark--unclimbed { width: 8px; height: 8px; margin-inline: 1.5px; }
+.mountain-map-reset { position: absolute; left: 12px; bottom: 34px; z-index: 2; border: 1px solid var(--ink); padding: 5px 10px; background: var(--paper); font-family: var(--mono); font-size: var(--text-xs); cursor: pointer; transition: background var(--dur-fast) var(--ease-out); }
+.mountain-map-reset:hover { background: var(--accent); }
+.mountain-map .maplibregl-ctrl-attrib { font-family: var(--mono); font-size: 10px; background: rgba(248, 242, 232, .85); }
+.mountain-map .maplibregl-ctrl-group { border-radius: 0; box-shadow: none; border: 1px solid var(--ink); }
+.mountain-map .maplibregl-ctrl-group button { border-radius: 0; }
+.mountain-popup-shell .maplibregl-popup-content { border: 1px solid var(--ink); border-radius: 0; padding: 0; background: var(--paper); box-shadow: 4px 4px 0 var(--ink); }
+.mountain-popup-shell .maplibregl-popup-close-button { font-size: 18px; width: 26px; height: 26px; }
+.mountain-popup { display: grid; gap: 4px; padding: 12px 14px 14px; font-family: var(--sans); }
+.mountain-popup img { width: calc(100% + 28px); margin: -12px -14px 8px; aspect-ratio: 16 / 9; object-fit: cover; border-bottom: 1px solid var(--ink); }
+.mountain-popup strong { padding-right: 18px; font-size: 1rem; }
+.mountain-popup span { font-family: var(--mono); font-size: var(--text-xs); color: var(--muted); }
+.mountain-popup .is-summited { color: var(--signal-ink); font-weight: 600; }
+.mountain-popup a { margin-top: 6px; font-family: var(--mono); font-size: var(--text-sm); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+.mountain-stats { padding: 24px; }
+.mountain-score { display: flex; align-items: baseline; gap: 10px; margin: 0; font-family: var(--display); line-height: .9; }
+.mountain-score b { font-size: clamp(4.2rem, 7vw, 6.2rem); font-weight: 400; letter-spacing: .02em; }
+.mountain-score span { font-size: clamp(2.4rem, 4vw, 3.4rem); letter-spacing: .02em; }
+.mountain-score-label { margin: 10px 0 12px; font-size: .88rem; line-height: 1.5; }
+.mountain-figures { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin: 20px 0 0; border-top: var(--rule); }
+.mountain-figures div { padding: 10px 0; border-bottom: var(--rule-dashed); }
+.mountain-figures div:nth-child(odd) { padding-right: 12px; }
+.mountain-figures dt { color: var(--muted); font-family: var(--mono); font-size: var(--text-xs); text-transform: none; }
+.mountain-figures dd { margin: 2px 0 0; font-family: var(--display); font-size: 1.9rem; letter-spacing: .03em; }
+.mountain-subheading { margin: 26px 0 8px; font-family: var(--mono); font-size: var(--text-sm); letter-spacing: var(--tracking-label); text-transform: uppercase; }
+.mountain-logged { margin: 0; padding: 0; list-style: none; border-top: var(--rule); }
+.mountain-logged button { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 2px 10px; width: 100%; border: 0; border-bottom: var(--rule); padding: 10px 0; background: none; color: inherit; text-align: left; cursor: pointer; }
+.mountain-logged button:hover strong { color: var(--signal-ink); }
+.mountain-logged strong { font-size: .98rem; }
+.mountain-logged span:last-child { grid-column: 2; color: var(--muted); font-family: var(--mono); font-size: var(--text-xs); }
+.mountain-empty { margin: 10px 0 0; padding: 14px; border: var(--rule-dashed); color: var(--muted); font-size: .86rem; line-height: 1.65; background: var(--paper-2); }
+.mountain-drafts { margin: 12px 0 0; color: var(--signal-ink); font-family: var(--mono); font-size: var(--text-xs); }
+
+.mountain-section-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; margin: 56px 0 18px; padding-top: 18px; border-top: var(--rule-strong); }
+.mountain-section-heading h2 { margin: 0; font-family: var(--display); font-size: clamp(1.8rem, 3vw, 2.5rem); letter-spacing: .04em; text-transform: uppercase; }
+html[lang='ja'] .mountain-section-heading h2 { font-family: var(--display), var(--sans-ja); }
+.mountain-section-heading p { margin: 0; color: var(--muted); font-size: .88rem; }
+.journal-year + .journal-year { margin-top: 28px; }
+.journal-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 0; padding: 0; list-style: none; border-top: var(--rule); }
+.journal-cards > li { border-bottom: var(--rule); }
+.journal-cards > li:not(:nth-child(3n)) { border-right: var(--rule); }
+.journal-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; height: 100%; padding: 16px; }
+.journal-card:not(.is-draft):hover { color: inherit; background: rgba(47, 93, 67, .06); }
+.journal-photo { aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid var(--ink); background: var(--paper-3); }
+.journal-photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform var(--dur-slow) var(--ease-out); }
+.journal-card:hover .journal-photo img { transform: scale(1.04); }
+.journal-photo-empty { display: grid; place-items: center; height: 100%; background: var(--contour) center / 240px 160px, var(--paper-3); color: var(--muted); font-family: var(--mono); font-size: var(--text-xs); }
+.journal-copy { position: relative; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.journal-meta { display: flex; flex-wrap: wrap; gap: 6px 10px; font-family: var(--mono); font-size: var(--text-xs); color: var(--muted); }
+.journal-badge { border: 1px solid var(--signal-ink); padding: 0 5px; color: var(--signal-ink); }
+.journal-title { font-family: var(--display); font-size: 1.55rem; font-weight: 400; line-height: 1; letter-spacing: .03em; text-transform: uppercase; }
+html[lang='ja'] .journal-title { font-family: var(--sans-ja); font-size: 1.25rem; font-weight: 700; }
+.journal-facts { padding-bottom: 6px; border-bottom: var(--rule); font-family: var(--mono); font-size: var(--text-xs); }
+.journal-summary { font-size: .84rem; line-height: 1.55; }
+.journal-arrow { margin-top: auto; align-self: flex-end; color: var(--ember); font-size: 1.3rem; transition: transform var(--dur-fast) var(--ease-out); }
+.journal-card:hover .journal-arrow { transform: translateX(4px); }
+
+.mountain-skyline .skyline { display: block; width: 100%; height: 180px; border-bottom: 0; }
+.skyline-grid { stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 5; opacity: .35; vector-effect: non-scaling-stroke; }
+.skyline-base { stroke: var(--ink); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.skyline-bar { fill: var(--teal-soft); transform-box: fill-box; transform-origin: 50% 100%; }
+.skyline-bar--logged { fill: var(--teal); }
+.skyline-bar--summited { fill: var(--signal); }
+.skyline-bar:hover { fill: var(--ink); }
+.motion-ok [data-reveal] .skyline-bar { transform: scaleY(0); transition: transform 600ms var(--ease-out); transition-delay: calc(150ms + var(--d) * 8ms); }
+.motion-ok [data-reveal].is-revealed .skyline-bar { transform: none; }
+.skyline-axis { display: flex; justify-content: space-between; margin-top: 6px; color: var(--muted); font-family: var(--mono); font-size: var(--text-xs); }
+.skyline-frame { position: relative; }
+.skyline-label { position: absolute; left: 0; transform: translateY(-120%); padding-right: 6px; background: var(--paper); color: var(--muted); font-family: var(--mono); font-size: 10px; }
+
+.mountain-regions { columns: 4 240px; column-gap: 32px; }
+.mountain-region { margin-bottom: 22px; }
+.mountain-region li { break-inside: avoid; }
+.mountain-region h3 { break-after: avoid; margin: 0 0 6px; padding-bottom: 6px; border-bottom: var(--rule-strong); font-family: var(--mono); font-size: var(--text-sm); letter-spacing: var(--tracking-label); text-transform: uppercase; }
+.mountain-region ol { margin: 0; padding: 0; list-style: none; }
+.mountain-region li { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: baseline; gap: 8px; padding: 4px 0; border-bottom: var(--rule-dashed); font-size: .86rem; }
+.mountain-number, .mountain-elevation { color: var(--muted); font-family: var(--mono); font-size: var(--text-xs); font-variant-numeric: tabular-nums; }
+.mountain-name { justify-self: start; border: 0; padding: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; transition: text-decoration-color var(--dur-fast) var(--ease-out); }
+.mountain-name:hover { text-decoration-color: var(--ember); }
+.mountain-region li.is-summited .mountain-name { font-weight: 700; }
+.mountain-region li.is-summited .mountain-number { color: var(--ink); background: var(--signal); padding-inline: 3px; }
+.mountain-region li.is-logged .mountain-number { box-shadow: inset 0 0 0 1.5px var(--signal); padding-inline: 3px; }
+.mountain-sources { margin: 24px 0 0; padding-top: 14px; border-top: var(--rule); color: var(--muted); font-size: .78rem; line-height: 1.7; }
+
+@media (max-width: 960px) {
+  .mountains-layout { grid-template-columns: 1fr; }
+  .mountain-map-frame { min-height: 440px; border-right: 0; border-bottom: var(--rule-strong); }
+  .journal-cards { grid-template-columns: 1fr 1fr; }
+  .journal-cards > li:not(:nth-child(3n)) { border-right: 0; }
+  .journal-cards > li:nth-child(odd) { border-right: var(--rule); }
+}
+@media (max-width: 620px) {
+  .mountains-layout { border-inline: 0; }
+  .mountain-map-frame { min-height: 380px; }
+  .mountain-stats { padding: 20px 16px; }
+  .journal-cards { grid-template-columns: 1fr; }
+  .journal-cards > li:nth-child(odd) { border-right: 0; }
+  .journal-card { grid-template-columns: 120px minmax(0, 1fr); padding: 14px 0; }
+  .mountain-skyline .skyline { height: 120px; }
+  .memory-tabs ul { gap: 20px; }
+}
+
+/* 1 語の長い英字見出し（MOUNTAINS. など）が狭い画面からはみ出さないように */
+@media (max-width: 620px) { .page-title h1 { font-size: clamp(2.8rem, 15.5vw, 3.8rem); } }
+/* 本文の長い数式は、その場で横にスクロールさせる */
+.prose .katex-display { overflow-x: auto; overflow-y: hidden; padding-block: .2em; }

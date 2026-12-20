@@ -1,0 +1,90 @@
+---
+import { getCollection, getEntries, render } from 'astro:content';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { contentOgImage } from '../config/seo';
+import { memorySlug, type DatedMemory } from '../lib/memories';
+import { formatElevation, mountainName, prefectureLabel } from '../lib/mountains';
+import type { Locale } from '../lib/writing';
+
+interface Props { memory: DatedMemory; locale: Locale; }
+const { memory, locale } = Astro.props;
+const ja = locale === 'ja';
+const slug = memorySlug(memory);
+const { Content } = await render(memory);
+const date = new Intl.DateTimeFormat(ja ? 'ja-JP' : 'en-CA', { dateStyle: 'long' }).format(memory.data.date);
+const galleryId = `gallery-${slug.replace(/[^a-z0-9]/gi, '-')}`;
+const counterpartId = ja ? slug : `ja/${slug}`;
+const counterpart = (await getCollection('memories')).find((entry) => entry.id === counterpartId && !entry.data.draft);
+const log = memory.data.mountain;
+const peaks = log ? await getEntries(log.ids) : [];
+const base = ja ? '/ja' : '';
+const t = ja
+  ? { kind: '思い出', period: '。', photos: '写真', hint: 'スワイプ・横スクロール、またはボタンで全ての写真を見られます。', gallery: `${memory.data.title} の写真`, controls: '写真ギャラリーの操作', previous: '前へ', next: '次へ', back: '← 思い出の地図へ戻る', mountainKind: '登山の記録', summit: '登頂', reached: '登頂した', notReached: '山頂までは行かなかった', unknown: '未確定（本人の確認待ち）', hyakumeizan: '日本百名山', distance: '距離', gain: '累積標高（登り）', duration: '行動時間', route: 'ルート', mountains: '山の記録へ', minutes: (m: number) => `${Math.floor(m / 60)}時間${m % 60 ? `${m % 60}分` : ''}` }
+  : { kind: 'Memory', period: '.', photos: 'Photos', hint: 'Swipe, scroll, or use the buttons to see all photos.', gallery: `${memory.data.title} photo gallery`, controls: 'Photo gallery controls', previous: 'Previous', next: 'Next', back: '← Back to Memory Map', mountainKind: 'Mountain log', summit: 'Summit', reached: 'Reached the summit', notReached: 'Turned back before the summit', unknown: 'Not confirmed yet', hyakumeizan: 'Hyakumeizan', distance: 'Distance', gain: 'Elevation gain', duration: 'Moving time', route: 'Route', mountains: 'All mountains', minutes: (m: number) => `${Math.floor(m / 60)} h ${m % 60 ? `${m % 60} min` : ''}`.trim() };
+---
+
+<SiteLayout
+  locale={locale}
+  title={`${memory.data.title} — ${ja ? '思い出の地図' : 'Memory Map'} — Sho Ikeda`}
+  description={memory.data.summary}
+  ogType="article"
+  ogImage={memory.data.ogImage ?? contentOgImage('memory', memory.id, locale)}
+  ogImageAlt={memory.data.title}
+  publishedTime={memory.data.date}
+  alternates={counterpart ? [{ href: ja ? `/memories/${slug}/` : `/ja/memories/${slug}/`, locale: ja ? 'en' : 'ja' }] : []}
+>
+  <article class="article-content">
+    <p class="eyebrow">{log ? t.mountainKind : t.kind} · {date}</p>
+    <h1>{memory.data.title}<span>{t.period}</span></h1>
+    <p class="lede">{memory.data.summary}</p>
+    <p><strong>{memory.data.locationLabel}</strong></p>
+    {log && (
+      <dl class="ascent-facts">
+        {peaks.map((peak) => (
+          <div>
+            <dt>{mountainName(peak, locale)}</dt>
+            <dd>{formatElevation(peak.data.elevationMeters, locale)} · {prefectureLabel(peak, locale)}{peak.data.hyakumeizan && <> · {t.hyakumeizan} #{String(peak.data.hyakumeizan).padStart(3, '0')}</>}</dd>
+          </div>
+        ))}
+        <div><dt>{t.summit}</dt><dd class:list={{ 'is-unconfirmed': log.summitReached === undefined }}>{log.summitReached === true ? t.reached : log.summitReached === false ? t.notReached : t.unknown}</dd></div>
+        {log.route && <div><dt>{t.route}</dt><dd>{log.route}</dd></div>}
+        {log.distanceKm && <div><dt>{t.distance}</dt><dd>{log.distanceKm} km</dd></div>}
+        {log.elevationGainMeters !== undefined && <div><dt>{t.gain}</dt><dd>{formatElevation(log.elevationGainMeters, locale)}</dd></div>}
+        {log.durationMinutes && <div><dt>{t.duration}</dt><dd>{t.minutes(log.durationMinutes)}</dd></div>}
+      </dl>
+    )}
+    {memory.data.images.length > 0 && <section class="gallery" data-gallery>
+      <div class="gallery-heading"><h2>{t.photos}</h2>{memory.data.images.length > 1 && <p>{t.hint}</p>}</div>
+      <div id={galleryId} class="gallery-track" aria-label={t.gallery}>{memory.data.images.map((image, index) => <figure><img src={image.src} alt={image.alt} style={index === 0 ? `view-transition-name: memory-${slug}` : undefined} /></figure>)}</div>
+      {memory.data.images.length > 1 && <div class="gallery-controls" aria-label={t.controls}>
+        <button type="button" data-gallery-previous aria-controls={galleryId}>← <span>{t.previous}</span></button>
+        <p aria-live="polite"><span data-gallery-current>1</span> / {memory.data.images.length}</p>
+        <button type="button" data-gallery-next aria-controls={galleryId}><span>{t.next}</span> →</button>
+      </div>}
+    </section>}
+    <Content />
+    <p class="memory-back"><a href={`${base}/memories/`}>{t.back}</a>{log && <a href={`${base}/mountains/`}>{t.mountains} →</a>}</p>
+  </article>
+</SiteLayout>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((gallery) => {
+    const track = gallery.querySelector<HTMLElement>('.gallery-track');
+    const slides = Array.from(gallery.querySelectorAll('figure'));
+    const previous = gallery.querySelector<HTMLButtonElement>('[data-gallery-previous]');
+    const next = gallery.querySelector<HTMLButtonElement>('[data-gallery-next]');
+    const current = gallery.querySelector<HTMLElement>('[data-gallery-current]');
+    if (!track || slides.length < 2 || !previous || !next || !current) return;
+
+    const updateControls = () => {
+      const index = Math.min(slides.length - 1, Math.max(0, Math.round(track.scrollLeft / track.clientWidth)));
+      current.textContent = String(index + 1);
+      previous.disabled = index === 0;
+      next.disabled = index === slides.length - 1;
+    };
+    previous.addEventListener('click', () => track.scrollBy({ left: -track.clientWidth, behavior: 'smooth' }));
+    next.addEventListener('click', () => track.scrollBy({ left: track.clientWidth, behavior: 'smooth' }));
+    track.addEventListener('scroll', updateControls, { passive: true });
+    updateControls();
+  });
+</script>

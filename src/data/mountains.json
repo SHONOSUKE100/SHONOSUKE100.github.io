@@ -1,0 +1,2131 @@
+[
+  {
+    "id": "rishiri",
+    "wikidata": "Q2154758",
+    "name": {
+      "en": "Mount Rishiri",
+      "ja": "利尻山"
+    },
+    "prefectures": [
+      {
+        "en": "Hokkaido",
+        "ja": "北海道"
+      }
+    ],
+    "region": "hokkaido",
+    "latitude": 45.17865,
+    "longitude": 141.24192,
+    "elevationMeters": 1721,
+    "hyakumeizan": 1
+  },
+  {
+    "id": "rausu",
+    "wikidata": "Q714555",
+    "name": {
+      "en": "Mount Rausu",
+      "ja": "羅臼岳"
+    },
+    "prefectures": [
+      {
+        "en": "Hokkaido",
+        "ja": "北海道"
+      }
+    ],
+    "region": "hokkaido",
+    "latitude": 44.07583,
+    "longitude": 145.1225,
+    "elevationMeters": 1660,
+    "hyakumeizan": 2
+  },
+  {
+    "id": "shari",
+    "wikidata": "Q714564",
+    "name": {
+      "en": "Mount Shari",
+      "ja": "斜里岳"
+    },
+    "prefectures": [
+      {
+        "en": "Hokkaido",
+        "ja": "北海道"
+      }
+    ],
+    "region": "hokkaido",
+    "latitude": 43.76556,
+    "longitude": 144.71806,
+    "elevationMeters": 1547,
+    "hyakumeizan": 3
+  },
+  {
+    "id": "meakan",
+    "wikidata": "Q472705",
+    "name": {
+      "en": "Mount Meakan",
+      "ja": "雌阿寒岳"
+    },
+    "prefectures": [
+      {
+        "en": "Hokkaido",
+        "ja": "北海道"
+      }
+    ],
+    "region": "hokkaido",
+    "latitude": 43.38611,
+    "longitude": 144.00889,
+    "elevationMeters": 1499,
+    "hyakumeizan": 4
+  },
+  {
+    "id": "daisetsuzan",
+    "wikidata": "Q1157658",
+    "name": {
+      "en": "Daisetsuzan Volcanic Group",
+      "ja": "大雪山"
+    },
+    "prefectures": [
+      {
+        "en": "Hokkaido",
+        "ja": "北海道"
+      }
+    ],
+    "region": "hokkaido",
+    "latitude": 43.65,
+    "longitude": 142.85,
+    "elevationMeters": 2290,
+    "hyakumeizan": 5
+  },
+  {
+    "id": "tomuraushi",
+    "wikidata": "Q3139453",
+    "name": {
+      "en": "Mount Tomuraushi",
+      "ja": "トムラウシ山"
+    },
+    "prefectures": [
+      {
+        "en": "Hokkaido",
+        "ja": "北海道"
+      }
+    ],
+    "region": "hokkaido",
+    "latitude": 43.52722,
+    "longitude": 142.84861,
+    "elevationMeters": 2141,
+    "hyakumeizan": 6
+  },
+  {
+    "id": "tokachi",
+    "wikidata": "Q2620173",
+    "name": {
+      "en": "Mount Tokachi",
+      "ja": "十勝岳"
+    },
+    "prefectures": [
+      {
+        "en": "Hokkaido",
+        "ja": "北海道"
+      }
+    ],
+    "region": "hokkaido",
+    "latitude": 43.41783,
+    "longitude": 142.68622,
+    "elevationMeters": 2077,
+    "hyakumeizan": 7
+  },
+  {
+    "id": "poroshiri",
+    "wikidata": "Q3091748",
+    "name": {
+      "en": "Mount Poroshiri",
+      "ja": "幌尻岳"
+    },
+    "prefectures": [
+      {
+        "en": "Hokkaido",
+        "ja": "北海道"
+      }
+    ],
+    "region": "hokkaido",
+    "latitude": 42.71944,
+    "longitude": 142.68278,
+    "elevationMeters": 2053,
+    "hyakumeizan": 8
+  },
+  {
+    "id": "yotei",
+    "wikidata": "Q713619",
+    "name": {
+      "en": "Mount Yōtei",
+      "ja": "羊蹄山"
+    },
+    "prefectures": [
+      {
+        "en": "Hokkaido",
+        "ja": "北海道"
+      }
+    ],
+    "region": "hokkaido",
+    "latitude": 42.82722,
+    "longitude": 140.80639,
+    "elevationMeters": 1898,
+    "hyakumeizan": 9
+  },
+  {
+    "id": "iwaki",
+    "wikidata": "Q713857",
+    "name": {
+      "en": "Mount Iwaki",
+      "ja": "岩木山"
+    },
+    "prefectures": [
+      {
+        "en": "Aomori",
+        "ja": "青森県"
+      }
+    ],
+    "region": "tohoku",
+    "latitude": 40.65333,
+    "longitude": 140.30667,
+    "elevationMeters": 1625,
+    "hyakumeizan": 10
+  },
+  {
+    "id": "hakkoda",
+    "wikidata": "Q3047571",
+    "name": {
+      "en": "Hakkōda Mountains",
+      "ja": "八甲田山"
+    },
+    "prefectures": [
+      {
+        "en": "Aomori",
+        "ja": "青森県"
+      }
+    ],
+    "region": "tohoku",
+    "latitude": 40.65889,
+    "longitude": 140.87722,
+    "elevationMeters": 1585,
+    "hyakumeizan": 11
+  },
+  {
+    "id": "hachimantai",
+    "wikidata": "Q3075593",
+    "name": {
+      "en": "Hachimantai",
+      "ja": "八幡平"
+    },
+    "prefectures": [
+      {
+        "en": "Iwate",
+        "ja": "岩手県"
+      },
+      {
+        "en": "Akita",
+        "ja": "秋田県"
+      }
+    ],
+    "region": "tohoku",
+    "latitude": 39.95778,
+    "longitude": 140.85417,
+    "elevationMeters": 1613,
+    "hyakumeizan": 12
+  },
+  {
+    "id": "iwate",
+    "wikidata": "Q713836",
+    "name": {
+      "en": "Mount Iwate",
+      "ja": "岩手山"
+    },
+    "prefectures": [
+      {
+        "en": "Iwate",
+        "ja": "岩手県"
+      }
+    ],
+    "region": "tohoku",
+    "latitude": 39.8525,
+    "longitude": 141.00111,
+    "elevationMeters": 2038,
+    "hyakumeizan": 13
+  },
+  {
+    "id": "hayachine",
+    "wikidata": "Q3695496",
+    "name": {
+      "en": "Mount Hayachine",
+      "ja": "早池峰山"
+    },
+    "prefectures": [
+      {
+        "en": "Iwate",
+        "ja": "岩手県"
+      }
+    ],
+    "region": "tohoku",
+    "latitude": 39.5583,
+    "longitude": 141.4883,
+    "elevationMeters": 1917,
+    "hyakumeizan": 14
+  },
+  {
+    "id": "chokai",
+    "wikidata": "Q713826",
+    "name": {
+      "en": "Mount Chōkai",
+      "ja": "鳥海山"
+    },
+    "prefectures": [
+      {
+        "en": "Yamagata",
+        "ja": "山形県"
+      },
+      {
+        "en": "Akita",
+        "ja": "秋田県"
+      }
+    ],
+    "region": "tohoku",
+    "latitude": 39.09917,
+    "longitude": 140.04889,
+    "elevationMeters": 2236,
+    "hyakumeizan": 15
+  },
+  {
+    "id": "gassan",
+    "wikidata": "Q3174863",
+    "name": {
+      "en": "Mount Gassan",
+      "ja": "月山"
+    },
+    "prefectures": [
+      {
+        "en": "Yamagata",
+        "ja": "山形県"
+      }
+    ],
+    "region": "tohoku",
+    "latitude": 38.54556,
+    "longitude": 140.02694,
+    "elevationMeters": 1984,
+    "hyakumeizan": 16
+  },
+  {
+    "id": "oasahi-dake",
+    "wikidata": "Q31693466",
+    "name": {
+      "en": "Ōasahi Dake",
+      "ja": "大朝日岳"
+    },
+    "prefectures": [
+      {
+        "en": "Yamagata",
+        "ja": "山形県"
+      }
+    ],
+    "region": "tohoku",
+    "latitude": 38.26056,
+    "longitude": 139.92222,
+    "elevationMeters": 1871,
+    "hyakumeizan": 17
+  },
+  {
+    "id": "zao",
+    "wikidata": "Q167951",
+    "name": {
+      "en": "Mount Zaō",
+      "ja": "蔵王連峰"
+    },
+    "prefectures": [
+      {
+        "en": "Miyagi",
+        "ja": "宮城県"
+      },
+      {
+        "en": "Yamagata",
+        "ja": "山形県"
+      }
+    ],
+    "region": "tohoku",
+    "latitude": 38.141,
+    "longitude": 140.443,
+    "elevationMeters": 1841,
+    "hyakumeizan": 18
+  },
+  {
+    "id": "iide",
+    "wikidata": "Q3695789",
+    "name": {
+      "en": "Mount Iide",
+      "ja": "飯豊山"
+    },
+    "prefectures": [
+      {
+        "en": "Fukushima",
+        "ja": "福島県"
+      }
+    ],
+    "region": "tohoku",
+    "latitude": 37.85472,
+    "longitude": 139.70722,
+    "elevationMeters": 2105,
+    "hyakumeizan": 19
+  },
+  {
+    "id": "azuma",
+    "wikidata": "Q2669374",
+    "name": {
+      "en": "Mount Azuma",
+      "ja": "吾妻山"
+    },
+    "prefectures": [
+      {
+        "en": "Fukushima",
+        "ja": "福島県"
+      }
+    ],
+    "region": "tohoku",
+    "latitude": 37.73806,
+    "longitude": 140.14056,
+    "elevationMeters": 2035,
+    "hyakumeizan": 20
+  },
+  {
+    "id": "adatara",
+    "wikidata": "Q352675",
+    "name": {
+      "en": "Mount Adatara",
+      "ja": "安達太良山"
+    },
+    "prefectures": [
+      {
+        "en": "Fukushima",
+        "ja": "福島県"
+      }
+    ],
+    "region": "tohoku",
+    "latitude": 37.63333,
+    "longitude": 140.28333,
+    "elevationMeters": 1728,
+    "hyakumeizan": 21
+  },
+  {
+    "id": "bandai",
+    "wikidata": "Q714605",
+    "name": {
+      "en": "Mount Bandai",
+      "ja": "磐梯山"
+    },
+    "prefectures": [
+      {
+        "en": "Fukushima",
+        "ja": "福島県"
+      }
+    ],
+    "region": "tohoku",
+    "latitude": 37.60083,
+    "longitude": 140.07222,
+    "elevationMeters": 1819,
+    "hyakumeizan": 22
+  },
+  {
+    "id": "aizu-komagatake",
+    "wikidata": "Q3321652",
+    "name": {
+      "en": "Mount Aizu-Komagatake",
+      "ja": "会津駒ヶ岳"
+    },
+    "prefectures": [
+      {
+        "en": "Fukushima",
+        "ja": "福島県"
+      }
+    ],
+    "region": "tohoku",
+    "latitude": 37.04694,
+    "longitude": 139.35389,
+    "elevationMeters": 2113,
+    "hyakumeizan": 23
+  },
+  {
+    "id": "nasu",
+    "wikidata": "Q3695587",
+    "name": {
+      "en": "Mount Nasu",
+      "ja": "那須岳"
+    },
+    "prefectures": [
+      {
+        "en": "Tochigi",
+        "ja": "栃木県"
+      }
+    ],
+    "region": "kanto",
+    "latitude": 37.15,
+    "longitude": 139.95,
+    "elevationMeters": 1917,
+    "hyakumeizan": 24
+  },
+  {
+    "id": "echigo-komagatake",
+    "wikidata": "Q6920545",
+    "name": {
+      "en": "Mount Echigo-Komagatake",
+      "ja": "越後駒ヶ岳"
+    },
+    "prefectures": [
+      {
+        "en": "Niigata",
+        "ja": "新潟県"
+      }
+    ],
+    "region": "chubu",
+    "latitude": 37.12278,
+    "longitude": 139.07472,
+    "elevationMeters": 2003,
+    "hyakumeizan": 25
+  },
+  {
+    "id": "hiragatake",
+    "wikidata": "Q3695438",
+    "name": {
+      "en": "Mount Hiragatake",
+      "ja": "平ヶ岳"
+    },
+    "prefectures": [
+      {
+        "en": "Gunma",
+        "ja": "群馬県"
+      },
+      {
+        "en": "Niigata",
+        "ja": "新潟県"
+      }
+    ],
+    "region": "kanto",
+    "latitude": 37.00194,
+    "longitude": 139.17083,
+    "elevationMeters": 2141,
+    "hyakumeizan": 26
+  },
+  {
+    "id": "makihata",
+    "wikidata": "Q11479929",
+    "name": {
+      "en": "Mount Makihata",
+      "ja": "巻機山"
+    },
+    "prefectures": [
+      {
+        "en": "Gunma",
+        "ja": "群馬県"
+      },
+      {
+        "en": "Niigata",
+        "ja": "新潟県"
+      }
+    ],
+    "region": "kanto",
+    "latitude": 36.97861,
+    "longitude": 138.96417,
+    "elevationMeters": 1967,
+    "hyakumeizan": 27
+  },
+  {
+    "id": "hiuchigatake",
+    "wikidata": "Q3695505",
+    "name": {
+      "en": "Mount Hiuchigatake",
+      "ja": "燧ヶ岳"
+    },
+    "prefectures": [
+      {
+        "en": "Fukushima",
+        "ja": "福島県"
+      }
+    ],
+    "region": "tohoku",
+    "latitude": 36.95298,
+    "longitude": 139.28716,
+    "elevationMeters": 2356,
+    "hyakumeizan": 28
+  },
+  {
+    "id": "shibutsu",
+    "wikidata": "Q11613163",
+    "name": {
+      "en": "Mount Shibutsu",
+      "ja": "至仏山"
+    },
+    "prefectures": [
+      {
+        "en": "Gunma",
+        "ja": "群馬県"
+      }
+    ],
+    "region": "kanto",
+    "latitude": 36.9022,
+    "longitude": 139.1727,
+    "elevationMeters": 2228,
+    "hyakumeizan": 29
+  },
+  {
+    "id": "tanigawa",
+    "wikidata": "Q1109030",
+    "name": {
+      "en": "Mount Tanigawa",
+      "ja": "谷川岳"
+    },
+    "prefectures": [
+      {
+        "en": "Gunma",
+        "ja": "群馬県"
+      },
+      {
+        "en": "Niigata",
+        "ja": "新潟県"
+      }
+    ],
+    "region": "kanto",
+    "latitude": 36.83722,
+    "longitude": 138.92972,
+    "elevationMeters": 1977,
+    "hyakumeizan": 30
+  },
+  {
+    "id": "amakazari",
+    "wikidata": "Q11659787",
+    "name": {
+      "en": "Mount Amakazari",
+      "ja": "雨飾山"
+    },
+    "prefectures": [
+      {
+        "en": "Niigata",
+        "ja": "新潟県"
+      },
+      {
+        "en": "Nagano",
+        "ja": "長野県"
+      }
+    ],
+    "region": "chubu",
+    "latitude": 36.90194,
+    "longitude": 137.9625,
+    "elevationMeters": 1963,
+    "hyakumeizan": 31
+  },
+  {
+    "id": "naeba",
+    "wikidata": "Q2345178",
+    "name": {
+      "en": "Mount Naeba",
+      "ja": "苗場山"
+    },
+    "prefectures": [
+      {
+        "en": "Niigata",
+        "ja": "新潟県"
+      },
+      {
+        "en": "Nagano",
+        "ja": "長野県"
+      }
+    ],
+    "region": "chubu",
+    "latitude": 36.84583,
+    "longitude": 138.69028,
+    "elevationMeters": 2145,
+    "hyakumeizan": 32
+  },
+  {
+    "id": "myoko",
+    "wikidata": "Q717458",
+    "name": {
+      "en": "Mount Myōkō",
+      "ja": "妙高山"
+    },
+    "prefectures": [
+      {
+        "en": "Niigata",
+        "ja": "新潟県"
+      }
+    ],
+    "region": "chubu",
+    "latitude": 36.89138,
+    "longitude": 138.11339,
+    "elevationMeters": 2454,
+    "hyakumeizan": 33
+  },
+  {
+    "id": "hiuchi",
+    "wikidata": "Q3695451",
+    "name": {
+      "en": "Mount Hiuchi",
+      "ja": "火打山"
+    },
+    "prefectures": [
+      {
+        "en": "Niigata",
+        "ja": "新潟県"
+      }
+    ],
+    "region": "chubu",
+    "latitude": 36.92214,
+    "longitude": 138.0672,
+    "elevationMeters": 2462,
+    "hyakumeizan": 34
+  },
+  {
+    "id": "takatsuma",
+    "wikidata": "Q11669119",
+    "name": {
+      "en": "Mount Takatsuma",
+      "ja": "高妻山"
+    },
+    "prefectures": [
+      {
+        "en": "Niigata",
+        "ja": "新潟県"
+      },
+      {
+        "en": "Nagano",
+        "ja": "長野県"
+      }
+    ],
+    "region": "chubu",
+    "latitude": 36.8,
+    "longitude": 138.05194,
+    "elevationMeters": 2353,
+    "hyakumeizan": 35
+  },
+  {
+    "id": "nantai",
+    "wikidata": "Q1964765",
+    "name": {
+      "en": "Mount Nantai",
+      "ja": "男体山"
+    },
+    "prefectures": [
+      {
+        "en": "Tochigi",
+        "ja": "栃木県"
+      }
+    ],
+    "region": "kanto",
+    "latitude": 36.76194,
+    "longitude": 139.49389,
+    "elevationMeters": 2484,
+    "hyakumeizan": 36
+  },
+  {
+    "id": "nikko-shirane",
+    "wikidata": "Q2360542",
+    "name": {
+      "en": "Mount Nikkō-Shirane",
+      "ja": "日光白根山"
+    },
+    "prefectures": [
+      {
+        "en": "Gunma",
+        "ja": "群馬県"
+      },
+      {
+        "en": "Tochigi",
+        "ja": "栃木県"
+      }
+    ],
+    "region": "kanto",
+    "latitude": 36.79833,
+    "longitude": 139.37417,
+    "elevationMeters": 2578,
+    "hyakumeizan": 37
+  },
+  {
+    "id": "sukai",
+    "wikidata": "Q3695420",
+    "name": {
+      "en": "Mount Sukai",
+      "ja": "皇海山"
+    },
+    "prefectures": [
+      {
+        "en": "Gunma",
+        "ja": "群馬県"
+      },
+      {
+        "en": "Tochigi",
+        "ja": "栃木県"
+      }
+    ],
+    "region": "kanto",
+    "latitude": 36.69,
+    "longitude": 139.33694,
+    "elevationMeters": 2144,
+    "hyakumeizan": 38
+  },
+  {
+    "id": "hotaka-gunma",
+    "wikidata": "Q11545926",
+    "name": {
+      "en": "Mount Hotaka",
+      "ja": "武尊山"
+    },
+    "prefectures": [
+      {
+        "en": "Gunma",
+        "ja": "群馬県"
+      }
+    ],
+    "region": "kanto",
+    "latitude": 36.80528,
+    "longitude": 139.1325,
+    "elevationMeters": 2158,
+    "hyakumeizan": 39
+  },
+  {
+    "id": "akagi",
+    "wikidata": "Q415251",
+    "name": {
+      "en": "Mount Akagi",
+      "ja": "赤城山"
+    },
+    "prefectures": [
+      {
+        "en": "Gunma",
+        "ja": "群馬県"
+      }
+    ],
+    "region": "kanto",
+    "latitude": 36.56083,
+    "longitude": 139.19361,
+    "elevationMeters": 1828,
+    "hyakumeizan": 40
+  },
+  {
+    "id": "kusatsu-shirane",
+    "wikidata": "Q279915",
+    "name": {
+      "en": "Mount Kusatsu-Shirane",
+      "ja": "草津白根山"
+    },
+    "prefectures": [
+      {
+        "en": "Gunma",
+        "ja": "群馬県"
+      }
+    ],
+    "region": "kanto",
+    "latitude": 36.64528,
+    "longitude": 138.52833,
+    "elevationMeters": 2160,
+    "hyakumeizan": 41
+  },
+  {
+    "id": "azumaya",
+    "wikidata": "Q3695435",
+    "name": {
+      "en": "Mount Azumaya",
+      "ja": "四阿山"
+    },
+    "prefectures": [
+      {
+        "en": "Gunma",
+        "ja": "群馬県"
+      },
+      {
+        "en": "Nagano",
+        "ja": "長野県"
+      }
+    ],
+    "region": "kanto",
+    "latitude": 36.54167,
+    "longitude": 138.41306,
+    "elevationMeters": 2354,
+    "hyakumeizan": 42
+  },
+  {
+    "id": "asama",
+    "wikidata": "Q242730",
+    "name": {
+      "en": "Mount Asama",
+      "ja": "浅間山"
+    },
+    "prefectures": [
+      {
+        "en": "Gunma",
+        "ja": "群馬県"
+      },
+      {
+        "en": "Nagano",
+        "ja": "長野県"
+      }
+    ],
+    "region": "kanto",
+    "latitude": 36.4,
+    "longitude": 138.51667,
+    "elevationMeters": 2568,
+    "hyakumeizan": 43
+  },
+  {
+    "id": "tsukuba",
+    "wikidata": "Q1754619",
+    "name": {
+      "en": "Mount Tsukuba",
+      "ja": "筑波山"
+    },
+    "prefectures": [
+      {
+        "en": "Ibaraki",
+        "ja": "茨城県"
+      }
+    ],
+    "region": "kanto",
+    "latitude": 36.22581,
+    "longitude": 140.105,
+    "elevationMeters": 877,
+    "hyakumeizan": 44
+  },
+  {
+    "id": "shirouma",
+    "wikidata": "Q3695423",
+    "name": {
+      "en": "Mount Shirouma",
+      "ja": "白馬岳"
+    },
+    "prefectures": [
+      {
+        "en": "Nagano",
+        "ja": "長野県"
+      },
+      {
+        "en": "Toyama",
+        "ja": "富山県"
+      }
+    ],
+    "region": "chubu",
+    "latitude": 36.75855,
+    "longitude": 137.75843,
+    "elevationMeters": 2932,
+    "hyakumeizan": 45
+  },
+  {
+    "id": "goryu",
+    "wikidata": "Q11372594",
+    "name": {
+      "en": "Mount Goryu",
+      "ja": "五竜岳"
+    },
+    "prefectures": [
+      {
+        "en": "Nagano",
+        "ja": "長野県"
+      },
+      {
+        "en": "Toyama",
+        "ja": "富山県"
+      }
+    ],
+    "region": "chubu",
+    "latitude": 36.65833,
+    "longitude": 137.75278,
+    "elevationMeters": 2814,
+    "hyakumeizan": 46
+  },
+  {
+    "id": "kashimayari",
+    "wikidata": "Q11677135",
+    "name": {
+      "en": "Mount Kashimayari",
+      "ja": "鹿島槍ヶ岳"
+    },
+    "prefectures": [
+      {
+        "en": "Nagano",
+        "ja": "長野県"
+      },
+      {
+        "en": "Toyama",
+        "ja": "富山県"
+      }
+    ],
+    "region": "chubu",
+    "latitude": 36.62444,
+    "longitude": 137.74694,
+    "elevationMeters": 2889,
+    "hyakumeizan": 47
+  },
+  {
+    "id": "tsurugi-toyama",
+    "wikidata": "Q1109050",
+    "name": {
+      "en": "Mount Tsurugi",
+      "ja": "剱岳"
+    },
+    "prefectures": [
+      {
+        "en": "Toyama",
+        "ja": "富山県"
+      }
+    ],
+    "region": "chubu",
+    "latitude": 36.62333,
+    "longitude": 137.61722,
+    "elevationMeters": 2999,
+    "hyakumeizan": 48
+  },
+  {
+    "id": "tate",
+    "wikidata": "Q2977103",
+    "name": {
+      "en": "Mount Tate",
+      "ja": "立山"
+    },
+    "prefectures": [
+      {
+        "en": "Toyama",
+        "ja": "富山県"
+      }
+    ],
+    "region": "chubu",
+    "latitude": 36.57583,
+    "longitude": 137.61972,
+    "elevationMeters": 3015,
+    "hyakumeizan": 49
+  },
+  {
+    "id": "yakushi",
+    "wikidata": "Q3695488",
+    "name": {
+      "en": "Mount Yakushi",
+      "ja": "薬師岳"
+    },
+    "prefectures": [
+      {
+        "en": "Toyama",
+        "ja": "富山県"
+      }
+    ],
+    "region": "chubu",
+    "latitude": 36.46885,
+    "longitude": 137.54471,
+    "elevationMeters": 2926,
+    "hyakumeizan": 50
+  },
+  {
+    "id": "kurobegoro",
+    "wikidata": "Q6921736",
+    "name": {
+      "en": "Mount Kurobegorō",
+      "ja": "黒部五郎岳"
+    },
+    "prefectures": [
+      {
+        "en": "Gifu",
+        "ja": "岐阜県"
+      },
+      {
+        "en": "Toyama",
+        "ja": "富山県"
+      }
+    ],
+    "region": "chubu",
+    "latitude": 36.3925,
+    "longitude": 137.53972,
+    "elevationMeters": 2897,
+    "hyakumeizan": 51
+  },
+  {
+    "id": "suisho",
+    "wikidata": "Q11129955",
+    "name": {
+      "en": "Mount Suishō",
+      "ja": "水晶岳"
+    },
+    "prefectures": [
+      {
+        "en": "Toyama",
+        "ja": "富山県"
+      }
+    ],
+    "region": "chubu",
+    "latitude": 36.42708,
+    "longitude": 137.60221,
+    "elevationMeters": 2986,
+    "hyakumeizan": 52
+  },
+  {
+    "id": "washiba",
+    "wikidata": "Q11676291",
+    "name": {
+      "en": "Mount Washiba",
+      "ja": "鷲羽岳"
+    },
+    "prefectures": [
+      {
+        "en": "Nagano",
+        "ja": "長野県"
+      },
+      {
+        "en": "Toyama",
+        "ja": "富山県"
+      }
+    ],
+    "region": "chubu",
+    "latitude": 36.40222,
+    "longitude": 137.60528,
+    "elevationMeters": 2924,
+    "hyakumeizan": 53
+  },
+  {
+    "id": "yari",
+    "wikidata": "Q2592686",
+    "name": {
+      "en": "Mount Yari",
+      "ja": "槍ヶ岳"
+    },
+    "prefectures": [
+      {
+        "en": "Gifu",
+        "ja": "岐阜県"
+      },
+      {
+        "en": "Nagano",
+        "ja": "長野県"
+      }
+    ],
+    "region": "chubu",
+    "latitude": 36.34194,
+    "longitude": 137.6475,
+    "elevationMeters": 3180,
+    "hyakumeizan": 54
+  },
+  {
+    "id": "hotaka-gifu",
+    "wikidata": "Q656026",
+    "name": {
+      "en": "Hotaka Mountains",
+      "ja": "穂高岳"
+    },
+    "prefectures": [
+      {
+        "en": "Gifu",
+        "ja": "岐阜県"
+      },
+      {
+        "en": "Nagano",
+        "ja": "長野県"
+      }
+    ],
+    "region": "chubu",
+    "latitude": 36.28917,
+    "longitude": 137.64806,
+    "elevationMeters": 3190,
+    "hyakumeizan": 55
+  },
+  {
+    "id": "jonen",
+    "wikidata": "Q3695503",
+    "name": {
+      "en": "Mount Jōnen",
+      "ja": "常念岳"
+    },
+    "prefectures": [
+      {
+        "en": "Nagano",
+        "ja": "長野県"
+      }
+    ],
+    "region": "chubu",
+    "latitude": 36.32556,
+    "longitude": 137.7275,
+    "elevationMeters": 2857,
+    "hyakumeizan": 56
+  },
+  {
+    "id": "kasa",
+    "wikidata": "Q3695461",
+    "name": {
+      "en": "Mount Kasa",
+      "ja": "笠ヶ岳"
+    },
+    "prefectures": [
+      {
+        "en": "Gifu",
+        "ja": "岐阜県"
+      }
+    ],
+    "region": "chubu",
+    "latitude": 36.31568,
+    "longitude": 137.55063,
+    "elevationMeters": 2897,
+    "hyakumeizan": 57
+  },
+  {
+    "id": "yake",
+    "wikidata": "Q3276924",
+    "name": {
+      "en": "Mount Yake",
+      "ja": "焼岳"
+    },
+    "prefectures": [
+      {
+        "en": "Gifu",
+        "ja": "岐阜県"
+      },
+      {
+        "en": "Nagano",
+        "ja": "長野県"
+      }
+    ],
+    "region": "chubu",
+    "latitude": 36.22887,
+    "longitude": 137.58824,
+    "elevationMeters": 2455,
+    "hyakumeizan": 58
+  },
+  {
+    "id": "norikura",
+    "wikidata": "Q3133588",
+    "name": {
+      "en": "Mount Norikura",
+      "ja": "乗鞍岳"
+    },
+    "prefectures": [
+      {
+        "en": "Gifu",
+        "ja": "岐阜県"
+      },
+      {
+        "en": "Nagano",
+        "ja": "長野県"
+      }
+    ],
+    "region": "chubu",
+    "latitude": 36.10639,
+    "longitude": 137.55361,
+    "elevationMeters": 3026,
+    "hyakumeizan": 59
+  },
+  {
+    "id": "ontake",
+    "wikidata": "Q1754806",
+    "name": {
+      "en": "Mount Ontake",
+      "ja": "御嶽山"
+    },
+    "prefectures": [
+      {
+        "en": "Gifu",
+        "ja": "岐阜県"
+      },
+      {
+        "en": "Nagano",
+        "ja": "長野県"
+      }
+    ],
+    "region": "chubu",
+    "latitude": 35.89306,
+    "longitude": 137.48056,
+    "elevationMeters": 3067,
+    "hyakumeizan": 60
+  },
+  {
+    "id": "utsukushigahara",
+    "wikidata": "Q11608718",
+    "name": {
+      "en": "Utsukushigahara",
+      "ja": "美ヶ原"
+    },
+    "prefectures": [
+      {
+        "en": "Nagano",
+        "ja": "長野県"
+      }
+    ],
+    "region": "chubu",
+    "latitude": 36.2258,
+    "longitude": 138.10744,
+    "elevationMeters": 2034,
+    "hyakumeizan": 61
+  },
+  {
+    "id": "kirigamine",
+    "wikidata": "Q3695499",
+    "name": {
+      "en": "Mount Kirigamine",
+      "ja": "霧ヶ峰"
+    },
+    "prefectures": [
+      {
+        "en": "Nagano",
+        "ja": "長野県"
+      }
+    ],
+    "region": "chubu",
+    "latitude": 36.1,
+    "longitude": 138.167,
+    "elevationMeters": 1925,
+    "hyakumeizan": 62
+  },
+  {
+    "id": "tateshina",
+    "wikidata": "Q717453",
+    "name": {
+      "en": "Mount Tateshina",
+      "ja": "蓼科山"
+    },
+    "prefectures": [
+      {
+        "en": "Nagano",
+        "ja": "長野県"
+      }
+    ],
+    "region": "chubu",
+    "latitude": 36.10361,
+    "longitude": 138.295,
+    "elevationMeters": 2530,
+    "hyakumeizan": 63
+  },
+  {
+    "id": "southern-yatsugatake",
+    "wikidata": "Q905588",
+    "name": {
+      "en": "Southern Yatsugatake Volcanic Group",
+      "ja": "八ヶ岳"
+    },
+    "prefectures": [
+      {
+        "en": "Yamanashi",
+        "ja": "山梨県"
+      },
+      {
+        "en": "Nagano",
+        "ja": "長野県"
+      }
+    ],
+    "region": "chubu",
+    "latitude": 35.97083,
+    "longitude": 138.37,
+    "elevationMeters": 2899,
+    "hyakumeizan": 64
+  },
+  {
+    "id": "ryokami",
+    "wikidata": "Q11362665",
+    "name": {
+      "en": "Mount Ryōkami",
+      "ja": "両神山"
+    },
+    "prefectures": [
+      {
+        "en": "Saitama",
+        "ja": "埼玉県"
+      }
+    ],
+    "region": "kanto",
+    "latitude": 36.0236,
+    "longitude": 138.8392,
+    "elevationMeters": 1723,
+    "hyakumeizan": 65
+  },
+  {
+    "id": "kumotori",
+    "wikidata": "Q1781878",
+    "name": {
+      "en": "Mount Kumotori",
+      "ja": "雲取山"
+    },
+    "prefectures": [
+      {
+        "en": "Saitama",
+        "ja": "埼玉県"
+      },
+      {
+        "en": "Yamanashi",
+        "ja": "山梨県"
+      },
+      {
+        "en": "Tokyo",
+        "ja": "東京都"
+      }
+    ],
+    "region": "kanto",
+    "latitude": 35.85528,
+    "longitude": 138.94361,
+    "elevationMeters": 2017,
+    "hyakumeizan": 66
+  },
+  {
+    "id": "kobushi",
+    "wikidata": "Q11577943",
+    "name": {
+      "en": "Mount Kobushi",
+      "ja": "甲武信ヶ岳"
+    },
+    "prefectures": [
+      {
+        "en": "Saitama",
+        "ja": "埼玉県"
+      },
+      {
+        "en": "Yamanashi",
+        "ja": "山梨県"
+      },
+      {
+        "en": "Nagano",
+        "ja": "長野県"
+      }
+    ],
+    "region": "kanto",
+    "latitude": 35.90889,
+    "longitude": 138.72889,
+    "elevationMeters": 2475,
+    "hyakumeizan": 67
+  },
+  {
+    "id": "kinpu",
+    "wikidata": "Q6921689",
+    "name": {
+      "en": "Mount Kinpu",
+      "ja": "金峰山"
+    },
+    "prefectures": [
+      {
+        "en": "Yamanashi",
+        "ja": "山梨県"
+      },
+      {
+        "en": "Nagano",
+        "ja": "長野県"
+      }
+    ],
+    "region": "chubu",
+    "latitude": 35.87167,
+    "longitude": 138.62528,
+    "elevationMeters": 2599,
+    "hyakumeizan": 68
+  },
+  {
+    "id": "mizugaki",
+    "wikidata": "Q11573920",
+    "name": {
+      "en": "Mount Mizugaki",
+      "ja": "瑞牆山"
+    },
+    "prefectures": [
+      {
+        "en": "Yamanashi",
+        "ja": "山梨県"
+      }
+    ],
+    "region": "chubu",
+    "latitude": 35.89333,
+    "longitude": 138.59194,
+    "elevationMeters": 2230,
+    "hyakumeizan": 69
+  },
+  {
+    "id": "daibosatsu",
+    "wikidata": "Q11438685",
+    "name": {
+      "en": "Mount Daibosatsu",
+      "ja": "大菩薩嶺"
+    },
+    "prefectures": [
+      {
+        "en": "Yamanashi",
+        "ja": "山梨県"
+      }
+    ],
+    "region": "chubu",
+    "latitude": 35.74861,
+    "longitude": 138.84528,
+    "elevationMeters": 2057,
+    "hyakumeizan": 70
+  },
+  {
+    "id": "tanzawa",
+    "wikidata": "Q3694522",
+    "name": {
+      "en": "Mount Tanzawa",
+      "ja": "丹沢山"
+    },
+    "prefectures": [
+      {
+        "en": "Kanagawa",
+        "ja": "神奈川県"
+      }
+    ],
+    "region": "kanto",
+    "latitude": 35.47417,
+    "longitude": 139.16278,
+    "elevationMeters": 1567,
+    "hyakumeizan": 71
+  },
+  {
+    "id": "fuji",
+    "wikidata": "Q39231",
+    "name": {
+      "en": "Mount Fuji",
+      "ja": "富士山"
+    },
+    "prefectures": [
+      {
+        "en": "Yamanashi",
+        "ja": "山梨県"
+      },
+      {
+        "en": "Shizuoka",
+        "ja": "静岡県"
+      }
+    ],
+    "region": "chubu",
+    "latitude": 35.36056,
+    "longitude": 138.7275,
+    "elevationMeters": 3777,
+    "hyakumeizan": 72
+  },
+  {
+    "id": "amagi",
+    "wikidata": "Q3276672",
+    "name": {
+      "en": "Mount Amagi",
+      "ja": "天城山"
+    },
+    "prefectures": [
+      {
+        "en": "Shizuoka",
+        "ja": "静岡県"
+      }
+    ],
+    "region": "chubu",
+    "latitude": 34.86278,
+    "longitude": 139.00167,
+    "elevationMeters": 1406,
+    "hyakumeizan": 73
+  },
+  {
+    "id": "kisokoma",
+    "wikidata": "Q3695791",
+    "name": {
+      "en": "Mount Kisokoma",
+      "ja": "木曽駒ヶ岳"
+    },
+    "prefectures": [
+      {
+        "en": "Nagano",
+        "ja": "長野県"
+      }
+    ],
+    "region": "chubu",
+    "latitude": 35.78944,
+    "longitude": 137.80444,
+    "elevationMeters": 2956,
+    "hyakumeizan": 74
+  },
+  {
+    "id": "utsugi",
+    "wikidata": "Q3695515",
+    "name": {
+      "en": "Mount Utsugi",
+      "ja": "空木岳"
+    },
+    "prefectures": [
+      {
+        "en": "Nagano",
+        "ja": "長野県"
+      }
+    ],
+    "region": "chubu",
+    "latitude": 35.71889,
+    "longitude": 137.81694,
+    "elevationMeters": 2864,
+    "hyakumeizan": 75
+  },
+  {
+    "id": "ena",
+    "wikidata": "Q1339920",
+    "name": {
+      "en": "Mount Ena",
+      "ja": "恵那山"
+    },
+    "prefectures": [
+      {
+        "en": "Gifu",
+        "ja": "岐阜県"
+      }
+    ],
+    "region": "chubu",
+    "latitude": 35.44306,
+    "longitude": 137.59694,
+    "elevationMeters": 2190,
+    "hyakumeizan": 76
+  },
+  {
+    "id": "kaikoma",
+    "wikidata": "Q3695507",
+    "name": {
+      "en": "Mount Kaikoma",
+      "ja": "甲斐駒ヶ岳"
+    },
+    "prefectures": [
+      {
+        "en": "Yamanashi",
+        "ja": "山梨県"
+      },
+      {
+        "en": "Nagano",
+        "ja": "長野県"
+      }
+    ],
+    "region": "chubu",
+    "latitude": 35.7578,
+    "longitude": 138.2365,
+    "elevationMeters": 2967,
+    "hyakumeizan": 77
+  },
+  {
+    "id": "senjo",
+    "wikidata": "Q3695490",
+    "name": {
+      "en": "Mount Senjō",
+      "ja": "仙丈ヶ岳"
+    },
+    "prefectures": [
+      {
+        "en": "Yamanashi",
+        "ja": "山梨県"
+      },
+      {
+        "en": "Nagano",
+        "ja": "長野県"
+      }
+    ],
+    "region": "chubu",
+    "latitude": 35.72,
+    "longitude": 138.18333,
+    "elevationMeters": 3033,
+    "hyakumeizan": 78
+  },
+  {
+    "id": "hoo",
+    "wikidata": "Q3695432",
+    "name": {
+      "en": "Mount Hōō",
+      "ja": "鳳凰山"
+    },
+    "prefectures": [
+      {
+        "en": "Yamanashi",
+        "ja": "山梨県"
+      }
+    ],
+    "region": "chubu",
+    "latitude": 35.70167,
+    "longitude": 138.30444,
+    "elevationMeters": 2840,
+    "hyakumeizan": 79
+  },
+  {
+    "id": "kita",
+    "wikidata": "Q961873",
+    "name": {
+      "en": "Mount Kita",
+      "ja": "北岳"
+    },
+    "prefectures": [
+      {
+        "en": "Yamanashi",
+        "ja": "山梨県"
+      }
+    ],
+    "region": "chubu",
+    "latitude": 35.67432,
+    "longitude": 138.23874,
+    "elevationMeters": 3193,
+    "hyakumeizan": 80
+  },
+  {
+    "id": "ainodake",
+    "wikidata": "Q3695492",
+    "name": {
+      "en": "Ainodake",
+      "ja": "間ノ岳"
+    },
+    "prefectures": [
+      {
+        "en": "Yamanashi",
+        "ja": "山梨県"
+      },
+      {
+        "en": "Shizuoka",
+        "ja": "静岡県"
+      }
+    ],
+    "region": "chubu",
+    "latitude": 35.64611,
+    "longitude": 138.22833,
+    "elevationMeters": 3189,
+    "hyakumeizan": 81
+  },
+  {
+    "id": "shiomi",
+    "wikidata": "Q3695444",
+    "name": {
+      "en": "Mount Shiomi",
+      "ja": "塩見岳"
+    },
+    "prefectures": [
+      {
+        "en": "Shizuoka",
+        "ja": "静岡県"
+      },
+      {
+        "en": "Nagano",
+        "ja": "長野県"
+      }
+    ],
+    "region": "chubu",
+    "latitude": 35.57301,
+    "longitude": 138.18329,
+    "elevationMeters": 3047,
+    "hyakumeizan": 82
+  },
+  {
+    "id": "warusawa",
+    "wikidata": "Q3695510",
+    "name": {
+      "en": "Mount Warusawa",
+      "ja": "悪沢岳"
+    },
+    "prefectures": [
+      {
+        "en": "Shizuoka",
+        "ja": "静岡県"
+      }
+    ],
+    "region": "chubu",
+    "latitude": 35.50083,
+    "longitude": 138.1825,
+    "elevationMeters": 3141,
+    "hyakumeizan": 83
+  },
+  {
+    "id": "akaishi",
+    "wikidata": "Q3695513",
+    "name": {
+      "en": "Mount Akaishi",
+      "ja": "赤石岳"
+    },
+    "prefectures": [
+      {
+        "en": "Shizuoka",
+        "ja": "静岡県"
+      },
+      {
+        "en": "Nagano",
+        "ja": "長野県"
+      }
+    ],
+    "region": "chubu",
+    "latitude": 35.46111,
+    "longitude": 138.15722,
+    "elevationMeters": 3120,
+    "hyakumeizan": 84
+  },
+  {
+    "id": "hijiri",
+    "wikidata": "Q3595684",
+    "name": {
+      "en": "Mount Hijiri",
+      "ja": "聖岳"
+    },
+    "prefectures": [
+      {
+        "en": "Shizuoka",
+        "ja": "静岡県"
+      },
+      {
+        "en": "Nagano",
+        "ja": "長野県"
+      }
+    ],
+    "region": "chubu",
+    "latitude": 35.42278,
+    "longitude": 138.13972,
+    "elevationMeters": 3013,
+    "hyakumeizan": 85
+  },
+  {
+    "id": "tekari",
+    "wikidata": "Q3695441",
+    "name": {
+      "en": "Mount Tekari",
+      "ja": "光岳"
+    },
+    "prefectures": [
+      {
+        "en": "Shizuoka",
+        "ja": "静岡県"
+      },
+      {
+        "en": "Nagano",
+        "ja": "長野県"
+      }
+    ],
+    "region": "chubu",
+    "latitude": 35.33806,
+    "longitude": 138.08389,
+    "elevationMeters": 2591,
+    "hyakumeizan": 86
+  },
+  {
+    "id": "haku",
+    "wikidata": "Q2639098",
+    "name": {
+      "en": "Mount Haku",
+      "ja": "白山"
+    },
+    "prefectures": [
+      {
+        "en": "Gifu",
+        "ja": "岐阜県"
+      },
+      {
+        "en": "Ishikawa",
+        "ja": "石川県"
+      }
+    ],
+    "region": "chubu",
+    "latitude": 36.1,
+    "longitude": 136.5,
+    "elevationMeters": 2702,
+    "hyakumeizan": 87
+  },
+  {
+    "id": "arashima",
+    "wikidata": "Q11618492",
+    "name": {
+      "en": "Mount Arashima",
+      "ja": "荒島岳"
+    },
+    "prefectures": [
+      {
+        "en": "Fukui",
+        "ja": "福井県"
+      }
+    ],
+    "region": "chubu",
+    "latitude": 35.93417,
+    "longitude": 136.60139,
+    "elevationMeters": 1523,
+    "hyakumeizan": 88
+  },
+  {
+    "id": "ibuki",
+    "wikidata": "Q2624360",
+    "name": {
+      "en": "Mount Ibuki",
+      "ja": "伊吹山"
+    },
+    "prefectures": [
+      {
+        "en": "Gifu",
+        "ja": "岐阜県"
+      },
+      {
+        "en": "Shiga",
+        "ja": "滋賀県"
+      }
+    ],
+    "region": "chubu",
+    "latitude": 35.41794,
+    "longitude": 136.40591,
+    "elevationMeters": 1377,
+    "hyakumeizan": 89
+  },
+  {
+    "id": "odaigahara",
+    "wikidata": "Q3139461",
+    "name": {
+      "en": "Mount Ōdaigahara",
+      "ja": "大台ヶ原山"
+    },
+    "prefectures": [
+      {
+        "en": "Mie",
+        "ja": "三重県"
+      },
+      {
+        "en": "Nara",
+        "ja": "奈良県"
+      }
+    ],
+    "region": "kinki",
+    "latitude": 34.11,
+    "longitude": 136.03,
+    "elevationMeters": 1695,
+    "hyakumeizan": 90
+  },
+  {
+    "id": "omine",
+    "wikidata": "Q3695989",
+    "name": {
+      "en": "Mount Ōmine",
+      "ja": "大峰山"
+    },
+    "prefectures": [
+      {
+        "en": "Nara",
+        "ja": "奈良県"
+      }
+    ],
+    "region": "kinki",
+    "latitude": 34.25278,
+    "longitude": 135.94056,
+    "elevationMeters": 1719,
+    "hyakumeizan": 91
+  },
+  {
+    "id": "daisen",
+    "wikidata": "Q715498",
+    "name": {
+      "en": "Daisen",
+      "ja": "大山"
+    },
+    "prefectures": [
+      {
+        "en": "Tottori",
+        "ja": "鳥取県"
+      }
+    ],
+    "region": "chugoku",
+    "latitude": 35.37111,
+    "longitude": 133.54639,
+    "elevationMeters": 1729,
+    "hyakumeizan": 92
+  },
+  {
+    "id": "tsurugi-tokushima",
+    "wikidata": "Q3695995",
+    "name": {
+      "en": "Mount Tsurugi",
+      "ja": "剣山"
+    },
+    "prefectures": [
+      {
+        "en": "Tokushima",
+        "ja": "徳島県"
+      }
+    ],
+    "region": "shikoku",
+    "latitude": 33.85361,
+    "longitude": 134.09417,
+    "elevationMeters": 1955,
+    "hyakumeizan": 93
+  },
+  {
+    "id": "ishizuchi",
+    "wikidata": "Q2744214",
+    "name": {
+      "en": "Mount Ishizuchi",
+      "ja": "石鎚山"
+    },
+    "prefectures": [
+      {
+        "en": "Ehime",
+        "ja": "愛媛県"
+      }
+    ],
+    "region": "shikoku",
+    "latitude": 33.76667,
+    "longitude": 133.11667,
+    "elevationMeters": 1982,
+    "hyakumeizan": 94
+  },
+  {
+    "id": "kuju",
+    "wikidata": "Q6921721",
+    "name": {
+      "en": "Kuju Mountains",
+      "ja": "九重山"
+    },
+    "prefectures": [
+      {
+        "en": "Ōita",
+        "ja": "大分県"
+      }
+    ],
+    "region": "kyushu",
+    "latitude": 33.08222,
+    "longitude": 131.24083,
+    "elevationMeters": 1791,
+    "hyakumeizan": 95
+  },
+  {
+    "id": "sobo",
+    "wikidata": "Q3695986",
+    "name": {
+      "en": "Mount Sobo",
+      "ja": "祖母山"
+    },
+    "prefectures": [
+      {
+        "en": "Miyazaki",
+        "ja": "宮崎県"
+      },
+      {
+        "en": "Ōita",
+        "ja": "大分県"
+      }
+    ],
+    "region": "kyushu",
+    "latitude": 32.82806,
+    "longitude": 131.34694,
+    "elevationMeters": 1756,
+    "hyakumeizan": 96
+  },
+  {
+    "id": "aso",
+    "wikidata": "Q733710",
+    "name": {
+      "en": "Mount Aso",
+      "ja": "阿蘇山"
+    },
+    "prefectures": [
+      {
+        "en": "Kumamoto",
+        "ja": "熊本県"
+      }
+    ],
+    "region": "kyushu",
+    "latitude": 32.885,
+    "longitude": 131.10417,
+    "elevationMeters": 1592,
+    "hyakumeizan": 97
+  },
+  {
+    "id": "kirishima",
+    "wikidata": "Q1319361",
+    "name": {
+      "en": "Mount Kirishima",
+      "ja": "霧島山"
+    },
+    "prefectures": [
+      {
+        "en": "Miyazaki",
+        "ja": "宮崎県"
+      },
+      {
+        "en": "Kagoshima",
+        "ja": "鹿児島県"
+      }
+    ],
+    "region": "kyushu",
+    "latitude": 31.91667,
+    "longitude": 130.86667,
+    "elevationMeters": 1700,
+    "hyakumeizan": 98
+  },
+  {
+    "id": "kaimon",
+    "wikidata": "Q713847",
+    "name": {
+      "en": "Mount Kaimon",
+      "ja": "開聞岳"
+    },
+    "prefectures": [
+      {
+        "en": "Kagoshima",
+        "ja": "鹿児島県"
+      }
+    ],
+    "region": "kyushu",
+    "latitude": 31.18,
+    "longitude": 130.52833,
+    "elevationMeters": 924,
+    "hyakumeizan": 99
+  },
+  {
+    "id": "miyanoura",
+    "wikidata": "Q10950373",
+    "name": {
+      "en": "Mount Miyanoura",
+      "ja": "宮之浦岳"
+    },
+    "prefectures": [
+      {
+        "en": "Kagoshima",
+        "ja": "鹿児島県"
+      }
+    ],
+    "region": "kyushu",
+    "latitude": 30.33333,
+    "longitude": 130.51667,
+    "elevationMeters": 1936,
+    "hyakumeizan": 100
+  },
+  {
+    "id": "buko",
+    "wikidata": "Q6352347",
+    "name": {
+      "en": "Mount Bukō",
+      "ja": "武甲山"
+    },
+    "prefectures": [
+      {
+        "en": "Saitama",
+        "ja": "埼玉県"
+      }
+    ],
+    "region": "kanto",
+    "latitude": 35.95167,
+    "longitude": 139.09778,
+    "elevationMeters": 1304,
+    "hyakumeizan": null
+  },
+  {
+    "id": "jinba",
+    "wikidata": "Q6921518",
+    "name": {
+      "en": "Mount Jinba",
+      "ja": "陣馬山"
+    },
+    "prefectures": [
+      {
+        "en": "Tokyo",
+        "ja": "東京都"
+      },
+      {
+        "en": "Kanagawa",
+        "ja": "神奈川県"
+      }
+    ],
+    "region": "kanto",
+    "latitude": 35.65222,
+    "longitude": 139.16667,
+    "elevationMeters": 855,
+    "hyakumeizan": null
+  },
+  {
+    "id": "nokogiri",
+    "wikidata": "Q5120896",
+    "name": {
+      "en": "Mount Nokogiri",
+      "ja": "鋸山"
+    },
+    "prefectures": [
+      {
+        "en": "Chiba",
+        "ja": "千葉県"
+      }
+    ],
+    "region": "kanto",
+    "latitude": 35.16028,
+    "longitude": 139.84083,
+    "elevationMeters": 329,
+    "hyakumeizan": null
+  }
+]

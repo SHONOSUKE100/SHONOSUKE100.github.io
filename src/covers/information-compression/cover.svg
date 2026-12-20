@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g class="ic-ghost" stroke="#24434a" stroke-width="1" stroke-dasharray="2 2.5" opacity=".55"><rect x="40" y="48" width="20" height="20"/><rect x="64" y="48" width="20" height="20"/><rect x="88" y="48" width="20" height="20"/><rect x="112" y="48" width="20" height="20"/><rect x="136" y="48" width="20" height="20"/><rect x="160" y="48" width="20" height="20"/><rect x="184" y="48" width="20" height="20"/><rect x="208" y="48" width="20" height="20"/><rect x="232" y="48" width="20" height="20"/><rect x="256" y="48" width="20" height="20"/></g>
+<g class="ic-rule" stroke="#24434a" stroke-width="1"><path d="M40 146 H276"/><path d="M40 142 V150 M276 142 V150 M140 142 V150"/></g>
+<rect class="ic-saved" x="143" y="104" width="133" height="20" stroke="#24434a" stroke-width="1" stroke-dasharray="3 3" opacity=".5"/>
+<g class="ic-codes">
+<rect x="40" y="104" width="10" height="20" fill="#648b90" stroke="#08232d" stroke-width="1" style="--i:0;--dx:0px;--k:2.000"/>
+<rect x="52" y="104" width="4" height="20" fill="#b9cbc6" stroke="#08232d" stroke-width="1" style="--i:1;--dx:12px;--k:5.000"/>
+<rect x="58" y="104" width="3" height="20" fill="#b9cbc6" stroke="#08232d" stroke-width="1" style="--i:2;--dx:30px;--k:6.667"/>
+<rect x="63" y="104" width="6" height="20" fill="#b9cbc6" stroke="#08232d" stroke-width="1" style="--i:3;--dx:49px;--k:3.333"/>
+<rect x="71" y="104" width="26" height="20" fill="#08232d" stroke="#08232d" stroke-width="1" style="--i:4;--dx:65px;--k:0.769"/>
+<rect x="99" y="104" width="12" height="20" fill="#648b90" stroke="#08232d" stroke-width="1" style="--i:5;--dx:61px;--k:1.667"/>
+<rect x="113" y="104" width="3" height="20" fill="#b9cbc6" stroke="#08232d" stroke-width="1" style="--i:6;--dx:71px;--k:6.667"/>
+<rect x="118" y="104" width="8" height="20" fill="#b9cbc6" stroke="#08232d" stroke-width="1" style="--i:7;--dx:90px;--k:2.500"/>
+<rect x="128" y="104" width="4" height="20" fill="#b9cbc6" stroke="#08232d" stroke-width="1" style="--i:8;--dx:104px;--k:5.000"/>
+<rect x="134" y="104" width="6" height="20" fill="#b9cbc6" stroke="#08232d" stroke-width="1" style="--i:9;--dx:122px;--k:3.333"/>
+</g>
+<circle class="ic-dot" cx="150" cy="114" r="5" fill="#ffad09" stroke="#08232d" stroke-width="1.5"/>
+</svg>

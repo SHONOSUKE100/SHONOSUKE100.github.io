@@ -1,0 +1,174 @@
+---
+import MemoryTabs from './MemoryTabs.astro';
+import MountainMap from './MountainMap.astro';
+import PageTitle from './PageTitle.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { publishedMemories } from '../lib/memories';
+import {
+  HYAKUMEIZAN_TOTAL, formatElevation, mountainJournal, mountainName, mountainsForMap, prefectureLabel, regionLabels,
+  type Mountain,
+} from '../lib/mountains';
+import { formatDate, type Locale } from '../lib/writing';
+
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const ja = locale === 'ja';
+const { mountains, ascents, stats } = await mountainJournal(locale);
+const mapData = mountainsForMap(mountains, ascents, locale);
+const memoriesCount = (await publishedMemories(locale)).length;
+const hyakumeizan = mountains.filter((mountain) => mountain.data.hyakumeizan !== null);
+const regions = [...new Set(hyakumeizan.map((mountain) => mountain.data.region))];
+const statusOf = (mountain: Mountain) => mapData.find((item) => item.id === mountain.id)?.status ?? 'unclimbed';
+const pad = (value: number, size = 2) => String(value).padStart(size, '0');
+const years = [...new Set(ascents.map((ascent) => (ascent.draft || !ascent.memory.data.date ? 'draft' : String(ascent.memory.data.date.getFullYear()))))];
+const maxElevation = 4000;
+
+const t = ja
+  ? {
+    title: '山の記録 — Sho Ikeda', eyebrow: '思い出 / 山', description: '登った山と、日本百名山への道のり。',
+    progress: '日本百名山', progressNote: '登頂を確認した百名山の数',
+    records: '登山の記録', peaks: '登った山（ユニーク）', remaining: '未踏の百名山', unconfirmed: '登頂が未確定の記録',
+    logged: '記録した山', noLogs: 'まだ公開した登山の記録はありません。記録を書くと、ここと地図に自動で並びます。',
+    drafts: (n: number) => `確認待ちの下書き ${n} 件（開発サーバーだけに表示）`,
+    journal: 'Field Journal', journalNote: '登山ごとの日誌。同じ山に何度登っても、ここでは一回ずつ残す。',
+    draftBadge: '下書き・要確認', noDate: '日付未入力', unconfirmedBadge: '登頂未確定', read: '日誌を読む', noPhoto: '写真なし',
+    skyline: '百名山の標高', skylineNote: '深田久弥の収録順（北から南）に並べた 100 座の標高。オレンジは登頂済み。',
+    index: '日本百名山 一覧', indexNote: '地図が使えないときも、ここからすべての山を確かめられます。',
+    show: '地図で見る', statusText: { summited: '登頂済み', logged: '記録あり（未確定）', unclimbed: '未踏' },
+    sources: 'データ：山の位置・標高は Wikidata（CC0）、百名山の番号は深田久弥『日本百名山』（1964）の収録順。地図は国土地理院の地理院タイル（淡色地図）。',
+  }
+  : {
+    title: 'Mountains — Sho Ikeda', eyebrow: 'Memories / Mountains', description: "A record of the mountains I've climbed, and the way toward Japan's 100 Famous Mountains.",
+    progress: 'Hyakumeizan', progressNote: 'of the 100 Famous Mountains summited',
+    records: 'Ascents logged', peaks: 'Unique peaks summited', remaining: 'Hyakumeizan to go', unconfirmed: 'Ascents not yet confirmed',
+    logged: 'Logged peaks', noLogs: 'No mountain logs are published yet. Once a log is written, it appears here and on the map automatically.',
+    drafts: (n: number) => `${n} drafts awaiting confirmation (shown on the dev server only)`,
+    journal: 'Field Journal', journalNote: 'One entry per climb. Climbing the same peak twice leaves two entries but counts once.',
+    draftBadge: 'Draft · needs facts', noDate: 'Date not set', unconfirmedBadge: 'Summit unconfirmed', read: 'Read the log', noPhoto: 'No photo yet',
+    skyline: 'Hyakumeizan by elevation', skylineNote: "The 100 peaks in Fukada's order, north to south. Orange marks the ones summited.",
+    index: 'The 100 Famous Mountains', indexNote: 'Every peak is listed here too, for when the map is unavailable.',
+    show: 'Show on map', statusText: { summited: 'Summited', logged: 'Logged (unconfirmed)', unclimbed: 'Not yet' },
+    sources: "Data: locations and elevations from Wikidata (CC0); Hyakumeizan numbering follows Kyūya Fukada's Nihon Hyakumeizan (1964). Map: GSI Tiles (pale map) by the Geospatial Information Authority of Japan.",
+  };
+---
+
+<SiteLayout locale={locale} title={t.title} description={t.description}>
+  <PageTitle eyebrow={t.eyebrow} title="Mountains" description={t.description} />
+  <MemoryTabs locale={locale} current="mountains" counts={{ memories: memoriesCount, mountains: stats.records }} />
+
+  <section class="shell mountains-layout">
+    <MountainMap mountains={mapData} locale={locale} statusText={t.statusText} />
+
+    <aside class="mountain-stats" aria-label={ja ? '登山の集計' : 'Mountain statistics'} data-reveal>
+      <p class="mountain-score"><b>{pad(stats.hyakumeizan)}</b><span>/ {HYAKUMEIZAN_TOTAL}</span></p>
+      <p class="mountain-score-label"><strong>{t.progress}</strong> {t.progressNote}</p>
+      <span class="progress" role="progressbar" aria-valuemin="0" aria-valuemax={HYAKUMEIZAN_TOTAL} aria-valuenow={stats.hyakumeizan} aria-label={t.progress}><span style={`--progress:${stats.hyakumeizan / HYAKUMEIZAN_TOTAL}`}></span></span>
+      <dl class="mountain-figures">
+        <div><dt>{t.records}</dt><dd>{pad(stats.records)}</dd></div>
+        <div><dt>{t.peaks}</dt><dd>{pad(stats.uniquePeaks)}</dd></div>
+        <div><dt>{t.remaining}</dt><dd>{pad(stats.hyakumeizanRemaining)}</dd></div>
+        {stats.unconfirmed > 0 && <div><dt>{t.unconfirmed}</dt><dd>{pad(stats.unconfirmed)}</dd></div>}
+      </dl>
+      <h2 class="mountain-subheading">{t.logged}</h2>
+      {ascents.length === 0 ? <p class="mountain-empty">{t.noLogs}</p> : (
+        <ul class="mountain-logged">
+          {ascents.flatMap((ascent) => ascent.mountains.map((mountain) => (
+            <li>
+              <button type="button" data-mountain-select={mountain.id}>
+                <span class:list={['status-mark', `status-mark--${statusOf(mountain)}`]} aria-hidden="true"></span>
+                <strong>{mountainName(mountain, locale)}</strong>
+                <span>{formatElevation(mountain.data.elevationMeters, locale)} · {prefectureLabel(mountain, locale)}</span>
+              </button>
+            </li>
+          )))}
+        </ul>
+      )}
+      {ascents.length > 0 && stats.records === 0 && <p class="mountain-empty">{t.noLogs}</p>}
+      {stats.drafts > 0 && <p class="mountain-drafts">{t.drafts(stats.drafts)}</p>}
+    </aside>
+  </section>
+
+  <section class="shell mountain-journal" aria-labelledby="mountain-journal-heading">
+    <div class="mountain-section-heading">
+      <h2 id="mountain-journal-heading">{t.journal}</h2>
+      <p>{t.journalNote}</p>
+    </div>
+    {ascents.length === 0 ? <p class="mountain-empty">{t.noLogs}</p> : years.map((year) => (
+      <section class="journal-year">
+        <h3 class="writing-year-heading">{year === 'draft' ? t.draftBadge : year}</h3>
+        <ol class="journal-cards">
+          {ascents.filter((ascent) => (ascent.draft || !ascent.memory.data.date ? 'draft' : String(ascent.memory.data.date.getFullYear())) === year).map((ascent, index) => {
+            const peak = ascent.mountains[0];
+            const photo = ascent.memory.data.images[0];
+            const linked = !ascent.draft;
+            const Tag = linked ? 'a' : 'div';
+            return (
+              <li data-reveal style={`--reveal-index:${index % 3}`}>
+                <Tag class:list={['journal-card', { 'is-draft': ascent.draft }]} href={linked ? ascent.href : undefined}>
+                  <span class="journal-photo">
+                    {photo ? <img src={photo.src} alt={photo.alt} loading="lazy" style={`view-transition-name: memory-${ascent.recordId}`} /> : <span class="journal-photo-empty">{t.noPhoto}</span>}
+                  </span>
+                  <span class="journal-copy">
+                    <span class="journal-meta">
+                      {ascent.memory.data.date ? <time datetime={ascent.memory.data.date.toISOString()}>{formatDate(ascent.memory.data.date)}</time> : <span>{t.noDate}</span>}
+                      {ascent.draft && <span class="journal-badge">{t.draftBadge}</span>}
+                      {!ascent.draft && ascent.summitReached === undefined && <span class="journal-badge">{t.unconfirmedBadge}</span>}
+                    </span>
+                    <strong class="journal-title">{ascent.mountains.map((mountain) => mountainName(mountain, locale)).join(' — ')}</strong>
+                    <span class="journal-facts">{formatElevation(peak.data.elevationMeters, locale)} / {prefectureLabel(peak, locale)}{peak.data.hyakumeizan && <> / #{pad(peak.data.hyakumeizan, 3)}</>}</span>
+                    <span class="journal-summary">{ascent.memory.data.summary}</span>
+                    {linked && <span class="journal-arrow" aria-hidden="true">→</span>}
+                  </span>
+                </Tag>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+    ))}
+  </section>
+
+  <section class="shell mountain-skyline" aria-labelledby="mountain-skyline-heading" data-reveal>
+    <div class="mountain-section-heading">
+      <h2 id="mountain-skyline-heading">{t.skyline}</h2>
+      <p>{t.skylineNote}</p>
+    </div>
+    <div class="skyline-frame">
+      <svg class="skyline" viewBox="0 0 1000 220" preserveAspectRatio="none" role="img" aria-label={t.skylineNote}>
+        {[1000, 2000, 3000].map((meters) => <path class="skyline-grid" d={`M0 ${200 - (meters / maxElevation) * 190} H1000`} />)}
+        {hyakumeizan.map((mountain, index) => {
+          const height = (mountain.data.elevationMeters / maxElevation) * 190;
+          return <rect class:list={['skyline-bar', `skyline-bar--${statusOf(mountain)}`]} x={index * 10 + 1} y={200 - height} width="8" height={height} style={`--d:${index}`}><title>{`#${pad(mountain.data.hyakumeizan ?? 0, 3)} ${mountainName(mountain, locale)} ${formatElevation(mountain.data.elevationMeters, locale)}`}</title></rect>;
+        })}
+        <path class="skyline-base" d="M0 200 H1000" />
+      </svg>
+      {[1000, 2000, 3000].map((meters) => <span class="skyline-label" aria-hidden="true" style={`top:${((200 - (meters / maxElevation) * 190) / 220) * 100}%`}>{meters.toLocaleString('en-US')} m</span>)}
+    </div>
+    <div class="skyline-axis" aria-hidden="true"><span>{ja ? '北 · 001' : 'North · 001'}</span><span>{ja ? '100 · 南' : '100 · South'}</span></div>
+  </section>
+
+  <section class="shell mountain-index" aria-labelledby="mountain-index-heading">
+    <div class="mountain-section-heading">
+      <h2 id="mountain-index-heading">{t.index}</h2>
+      <p>{t.indexNote}</p>
+    </div>
+    <div class="mountain-regions">
+      {regions.map((region) => (
+        <section class="mountain-region">
+          <h3>{regionLabels[region][locale]}</h3>
+          <ol>
+            {hyakumeizan.filter((mountain) => mountain.data.region === region).map((mountain) => (
+              <li class={`is-${statusOf(mountain)}`}>
+                <span class="mountain-number">{pad(mountain.data.hyakumeizan ?? 0, 3)}</span>
+                <button type="button" class="mountain-name" data-mountain-select={mountain.id} title={t.show}>{mountainName(mountain, locale)}</button>
+                <span class="mountain-elevation">{formatElevation(mountain.data.elevationMeters, locale)}</span>
+                <span class="visually-hidden">{t.statusText[statusOf(mountain)]}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))}
+    </div>
+    <p class="mountain-sources">{t.sources}</p>
+  </section>
+</SiteLayout>

@@ -22,7 +22,7 @@ async function exists(file) {
 async function translate(source, target, targetLocale) {
   const prompt = `Translate this portfolio Markdown from ${targetLocale === 'ja' ? 'English to natural Japanese' : 'Japanese to natural English'}.
 
-Return only a complete Markdown document. Preserve the YAML frontmatter structure, dates, URLs, image paths, numeric coordinates, categories, tags, and draft value exactly. Set the frontmatter locale value to "${targetLocale}". Translate title, description, summary, locationLabel, image alt text, and body prose. Do not add commentary or Markdown code fences.
+Return only a complete Markdown document. Preserve the YAML frontmatter structure, dates, URLs, image paths, numeric coordinates, categories, tags, coverId, the mountain block (ids, summitReached, route numbers, track), and draft value exactly. Set the frontmatter locale value to "${targetLocale}". Translate title, description, summary, locationLabel, coverAlt, image alt text, mountain route names, and body prose. Do not add commentary or Markdown code fences.
 
 SOURCE:\n${source}`;
   const response = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent', {

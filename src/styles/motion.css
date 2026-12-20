@@ -1,0 +1,71 @@
+/* ==========================================================================
+   Motion — 共通の動き
+   - 動きは内容を伝えるためだけに使う。原則 1 回再生して落ち着く。
+   - <html class="motion-ok"> は SiteLayout の先頭スクリプトが付ける。
+     JavaScript がない・動きを減らす設定のときは付かないので、すべて最終状態で表示される。
+   - transform と opacity だけを動かし、レイアウトを動かさない。
+   ========================================================================== */
+
+/* ---------- 出現（スクロールで視界に入ったとき 1 回） ---------- */
+.motion-ok [data-reveal] {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out);
+  transition-delay: calc(var(--reveal-index, 0) * 70ms);
+}
+.motion-ok [data-reveal].is-revealed { opacity: 1; transform: none; }
+
+/* ---------- 見出しを行ごとに出す（.headline-line > span） ---------- */
+.headline-line { display: block; overflow: hidden; padding-bottom: .04em; margin-bottom: -.04em; }
+.headline-line > span { display: inline-block; }
+.motion-ok .headline-line > span {
+  animation: headline-rise 720ms var(--ease-out) both;
+  animation-delay: calc(120ms + var(--line-index, 0) * 110ms);
+}
+.motion-ok .headline-period {
+  display: inline-block;
+  animation: period-land 520ms var(--ease-spring) both;
+  animation-delay: calc(260ms + var(--line-count, 3) * 110ms + 380ms);
+  transform-origin: 50% 85%;
+}
+@keyframes headline-rise { from { transform: translateY(104%); } to { transform: none; } }
+@keyframes period-land { from { transform: scale(0); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* ---------- 探索の点（地図のピン、進捗、選択中） ---------- */
+.signal-dot {
+  display: inline-block;
+  width: .62em; height: .62em;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  background: var(--signal);
+  vertical-align: .05em;
+}
+.motion-ok .signal-dot--pulse { animation: signal-pulse 2.4s var(--ease-in-out) 1 both; }
+@keyframes signal-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(255, 173, 9, .55); }
+  70% { box-shadow: 0 0 0 10px rgba(255, 173, 9, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 173, 9, 0); }
+}
+
+/* ---------- ページ遷移（ブラウザ標準の View Transition。対応していなければ普通の移動） ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: 160ms var(--ease-out) both vt-fade-out; }
+  ::view-transition-new(root) { animation: 240ms var(--ease-out) both vt-fade-in; }
+  ::view-transition-group(*) { animation-duration: 320ms; animation-timing-function: var(--ease-out); }
+  /* ヘッダーは移動の前後で同じなので、動かさない */
+  .site-header { view-transition-name: site-header; }
+  ::view-transition-group(site-header) { animation: none; }
+}
+@keyframes vt-fade-out { to { opacity: 0; } }
+@keyframes vt-fade-in { from { opacity: 0; transform: translateY(6px); } }
+
+/* ---------- 動きを減らす設定 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}

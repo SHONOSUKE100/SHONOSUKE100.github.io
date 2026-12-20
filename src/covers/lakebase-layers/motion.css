@@ -1,0 +1,39 @@
+/* 書き込みは WAL として流れて層に積もり、キャッシュミスしたページは Pageserver から組み立てて戻る */
+.article-cover.is-playing[data-cover='lakebase-layers'] .lb-wal rect {
+  animation: lb-wal 1.6s var(--ease-in-out) both;
+  animation-delay: calc(150ms + var(--i) * 200ms);
+}
+.article-cover.is-playing[data-cover='lakebase-layers'] .lb-layers rect {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: lb-settle 420ms var(--ease-out) both;
+  animation-delay: calc(1.3s + var(--i) * 45ms);
+}
+.article-cover.is-playing[data-cover='lakebase-layers'] .lb-miss { animation: lb-miss var(--dur-scene) linear both; }
+.article-cover.is-playing[data-cover='lakebase-layers'] .lb-hit { animation: lb-hit var(--dur-scene) var(--ease-out) both; }
+.article-cover.is-playing[data-cover='lakebase-layers'] .lb-read { stroke-dasharray: 1; animation: lb-read var(--dur-scene) linear both; }
+.article-cover.is-playing[data-cover='lakebase-layers'] .lb-stack { animation: lb-rebuild var(--dur-scene) linear both; }
+.article-cover.is-playing[data-cover='lakebase-layers'] .lb-dot { animation: lb-fetch var(--dur-scene) var(--ease-in-out) both; }
+@keyframes lb-wal {
+  0% { transform: translate(var(--dx), -10px); opacity: 0; }
+  12% { opacity: 1; }
+  45% { transform: translate(var(--sx), -10px); }
+  100% { transform: none; opacity: 1; }
+}
+@keyframes lb-settle { from { transform: scaleY(0); } }
+@keyframes lb-miss { 0%, 48% { opacity: 1; } 51% { opacity: .2; } 54% { opacity: 1; } 57% { opacity: .2; } 60%, 100% { opacity: 1; } }
+@keyframes lb-hit { 0%, 90% { opacity: 0; } 96%, 100% { opacity: 1; } }
+@keyframes lb-read { 0%, 54% { stroke-dashoffset: 1; } 70%, 100% { stroke-dashoffset: 0; } }
+@keyframes lb-rebuild { 0%, 70% { fill: #648b90; } 74%, 78% { fill: #ffad09; } 84%, 100% { fill: #648b90; } }
+@keyframes lb-fetch {
+  0%, 52% { transform: none; opacity: 0; }
+  55% { transform: none; opacity: 1; }
+  58% { transform: translate(23.5px, -18.25px); }
+  62% { transform: translate(79.5px, -28.5px); }
+  66% { transform: translate(135.5px, -27.5px); }
+  70%, 78% { transform: translate(161px, -16px); }
+  82% { transform: translate(135.5px, -27.5px); }
+  85% { transform: translate(79.5px, -28.5px); }
+  88% { transform: translate(23.5px, -18.25px); }
+  92%, 100% { transform: none; opacity: 1; }
+}

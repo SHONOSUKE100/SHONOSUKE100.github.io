@@ -1,0 +1,41 @@
+---
+// 百名山の位置を点だけで描いた、小さな日本の地図（実際の緯度経度を正距円筒で投影）。
+// 登頂済みはオレンジ、記録はあるが未確定はオレンジの輪、未踏は輪郭だけ。
+import type { mountainsForMap } from '../lib/mountains';
+
+type MapMountain = ReturnType<typeof mountainsForMap>[number];
+interface Props { mountains: MapMountain[]; tone?: 'dark' | 'light'; label: string; }
+const { mountains, tone = 'dark', label } = Astro.props;
+
+const bounds = { west: 129.4, east: 146.2, south: 30, north: 45.9 };
+const scaleX = Math.cos((38 * Math.PI) / 180);
+const width = 200;
+const height = Math.round((width * (bounds.north - bounds.south)) / ((bounds.east - bounds.west) * scaleX));
+const project = (lng: number, lat: number) => [
+  ((lng - bounds.west) / (bounds.east - bounds.west)) * width,
+  ((bounds.north - lat) / (bounds.north - bounds.south)) * height,
+];
+const points = [...mountains]
+  .sort((a, b) => b.lat - a.lat)
+  .map((mountain, index) => {
+    const [x, y] = project(mountain.lng, mountain.lat);
+    return { ...mountain, x: x.toFixed(1), y: y.toFixed(1), index };
+  });
+---
+<svg class:list={['peak-dots', `peak-dots--${tone}`]} viewBox={`-6 -6 ${width + 12} ${height + 12}`} role="img" aria-label={label}>
+  {points.map((point) => (
+    <circle cx={point.x} cy={point.y} r={point.status === 'unclimbed' ? 1.7 : 3.6} class={`peak-dot peak-dot--${point.status}`} style={`--d:${point.index}`}><title>{point.name}</title></circle>
+  ))}
+</svg>
+
+<style>
+  .peak-dots { display: block; width: 100%; height: auto; overflow: visible; }
+  .peak-dot { stroke-width: 1; }
+  .peak-dots--dark .peak-dot--unclimbed { fill: rgba(248, 242, 232, .18); stroke: rgba(248, 242, 232, .6); stroke-width: .8; }
+  .peak-dots--light .peak-dot--unclimbed { fill: var(--paper); stroke: var(--teal); }
+  .peak-dot--logged { fill: none; stroke: var(--signal); stroke-width: 1.6; }
+  .peak-dot--summited { fill: var(--signal); stroke: var(--ink); stroke-width: 1.2; }
+  /* 北から南へ、点が順に灯る（親に data-reveal があるとき） */
+  :global(.motion-ok) :global([data-reveal]) .peak-dot { opacity: 0; transition: opacity 300ms var(--ease-out); transition-delay: calc(200ms + var(--d) * 9ms); }
+  :global(.motion-ok) :global([data-reveal].is-revealed) .peak-dot { opacity: 1; }
+</style>

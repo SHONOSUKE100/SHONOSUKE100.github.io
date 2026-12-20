@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content';
 import 'katex/dist/katex.min.css';
+import ArticleCover from './ArticleCover.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { contentOgImage } from '../config/seo';
 import { site } from '../config/site';
@@ -48,6 +49,11 @@ const base = ja ? '/ja' : '';
   <div class="article-page shell">
     <header class="article-header">
       <p class="article-path"><a href={`${base}/writing/`}>~/writing</a><span>/{slug}</span></p>
+      {post.data.coverId && (
+        <div class="article-hero-cover">
+          <ArticleCover coverId={post.data.coverId} alt={post.data.coverAlt} seed={slug} locale={locale} variant="hero" play="view" fallback={false} transitionName={`cover-${slug}`} />
+        </div>
+      )}
       <p class="article-category">{categoryLabel(post.data.category, locale)}</p>
       <h1 class="article-title">{post.data.title}</h1>
       <p class="article-lede">{post.data.description}</p>

@@ -6,6 +6,7 @@ publishedAt: 2026-12-15
 category: "learning-data"
 tags: ["information-theory", "compression", "machine-learning"]
 draft: false
+coverId: "information-compression"
 ---
 
 ## 次の文字を当てるゲーム

@@ -1,5 +1,6 @@
 ---
-import { categoryLabel, formatDate, publishedWritings, writingHref, type Locale } from '../lib/writing';
+import ArticleCover from './ArticleCover.astro';
+import { categoryLabel, formatDate, publishedWritings, slugOf, writingHref, type Locale } from '../lib/writing';
 
 interface Props { locale: Locale; }
 const { locale } = Astro.props;
@@ -7,13 +8,20 @@ const ja = locale === 'ja';
 const posts = await publishedWritings(locale);
 const categories = [...new Set(posts.map((post) => post.data.category))];
 const years = [...new Set(posts.map((post) => post.data.publishedAt.getFullYear()))];
+const countLabel = (count: number) => (ja ? `${count} 件の記事` : `${count} ${count === 1 ? 'note' : 'notes'}`);
 ---
 
-<section class="shell writing-index">
-  <div class="writing-filters" role="group" aria-label={ja ? 'カテゴリで絞り込む' : 'Filter by category'}>
-    <span class="writing-count">{posts.length} {ja ? '件の記事' : posts.length === 1 ? 'note' : 'notes'}</span>
-    <button type="button" data-category="all" aria-pressed="true">{ja ? 'すべて' : 'All'}</button>
-    {categories.map((category) => <button type="button" data-category={category} aria-pressed="false">{categoryLabel(category, locale)}</button>)}
+<section class="shell writing-index" data-count-one={countLabel(1)} data-count-many={countLabel(2).replace('2', '{n}')}>
+  <div class="writing-tools">
+    <div class="writing-filters" role="group" aria-label={ja ? 'カテゴリで絞り込む' : 'Filter by category'}>
+      <button type="button" data-category="all" aria-pressed="true">{ja ? 'すべて' : 'All'}</button>
+      {categories.map((category) => <button type="button" data-category={category} aria-pressed="false">{categoryLabel(category, locale)}</button>)}
+    </div>
+    <div class="writing-search">
+      <label for="writing-search-input" class="visually-hidden">{ja ? '記事を検索' : 'Search notes'}</label>
+      <input id="writing-search-input" type="search" placeholder={ja ? 'タイトル・タグで検索' : 'Search titles and tags'} autocomplete="off" hidden />
+      <span class="writing-count" aria-live="polite">{countLabel(posts.length)}</span>
+    </div>
   </div>
 
   {years.map((year) => (
@@ -21,10 +29,11 @@ const years = [...new Set(posts.map((post) => post.data.publishedAt.getFullYear(
       <h2 class="writing-year-heading">{year}</h2>
       <ol class="article-list">
         {posts.filter((post) => post.data.publishedAt.getFullYear() === year).map((post) => (
-          <li data-category={post.data.category}>
-            <a class="article-row" href={writingHref(post)}>
-              <time datetime={post.data.publishedAt.toISOString()}>{formatDate(post.data.publishedAt)}</time>
+          <li data-category={post.data.category} data-search={`${post.data.title} ${post.data.description} ${post.data.tags.join(' ')} ${categoryLabel(post.data.category, locale)}`.toLowerCase()}>
+            <a class="article-row" href={writingHref(post)} data-cover-trigger>
+              <ArticleCover coverId={post.data.coverId} seed={slugOf(post)} locale={locale} variant="thumb" decorative transitionName={`cover-${slugOf(post)}`} />
               <div class="article-row-main">
+                <time datetime={post.data.publishedAt.toISOString()}>{formatDate(post.data.publishedAt)}</time>
                 <h3>{post.data.title}</h3>
                 <p>{post.data.description}</p>
               </div>
@@ -38,24 +47,44 @@ const years = [...new Set(posts.map((post) => post.data.publishedAt.getFullYear(
       </ol>
     </section>
   ))}
+  <p class="writing-empty" hidden>{ja ? '条件に合う記事はありません。' : 'No notes match.'}</p>
 </section>
 
 <script>
-  // カテゴリのボタンで記事を絞り込む（JavaScript がなくても全件表示される）
+  // カテゴリと検索語で記事を絞り込む（JavaScript がなくても全件表示される）
+  const root = document.querySelector<HTMLElement>('.writing-index');
   const buttons = [...document.querySelectorAll<HTMLButtonElement>('.writing-filters button')];
+  const input = document.querySelector<HTMLInputElement>('#writing-search-input');
+  const count = document.querySelector<HTMLElement>('.writing-count');
+  const empty = document.querySelector<HTMLElement>('.writing-empty');
+  let category = 'all';
+
+  const apply = () => {
+    const query = (input?.value ?? '').trim().toLowerCase();
+    let total = 0;
+    document.querySelectorAll<HTMLElement>('.writing-year').forEach((section) => {
+      let visible = 0;
+      section.querySelectorAll<HTMLElement>('li[data-category]').forEach((item) => {
+        const show = (category === 'all' || item.dataset.category === category) && (!query || (item.dataset.search ?? '').includes(query));
+        item.hidden = !show;
+        if (show) visible += 1;
+      });
+      section.hidden = visible === 0;
+      total += visible;
+    });
+    if (count && root) count.textContent = total === 1 ? root.dataset.countOne ?? '' : (root.dataset.countMany ?? '').replace('{n}', String(total));
+    if (empty) empty.hidden = total > 0;
+  };
+
   for (const button of buttons) {
     button.addEventListener('click', () => {
-      const category = button.dataset.category;
+      category = button.dataset.category ?? 'all';
       buttons.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
-      document.querySelectorAll<HTMLElement>('.writing-year').forEach((section) => {
-        let visible = 0;
-        section.querySelectorAll<HTMLElement>('li[data-category]').forEach((item) => {
-          const show = category === 'all' || item.dataset.category === category;
-          item.hidden = !show;
-          if (show) visible += 1;
-        });
-        section.hidden = visible === 0;
-      });
+      apply();
     });
+  }
+  if (input) {
+    input.hidden = false;
+    input.addEventListener('input', apply);
   }
 </script>

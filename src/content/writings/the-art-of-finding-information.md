@@ -6,6 +6,7 @@ publishedAt: 2026-12-12
 category: "engineering-systems"
 tags: ["database", "indexing", "information-retrieval"]
 draft: false
+coverId: "tree-search"
 ---
 
 ## Finding Information
