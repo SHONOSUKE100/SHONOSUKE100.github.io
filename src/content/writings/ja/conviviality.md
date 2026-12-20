@@ -1,5 +1,6 @@
 ---
 title: "道具に使われないために"
+coverId: "convivial-tools"
 locale: ja
 description: "道具に使われないために。 道具を選び、作り変え、手放すことができるプロダクトを考える。"
 publishedAt: 2026-08-24

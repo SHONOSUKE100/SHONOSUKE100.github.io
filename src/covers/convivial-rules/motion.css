@@ -1,0 +1,14 @@
+/* ルールをつくり、見直し、手放す：柵を立て、人が通る道とぶつかる所を見直し、その一枚を外す */
+.article-cover.is-playing[data-cover='convivial-rules'] .cr-seg { transform-box: fill-box; transform-origin: 50% 100%; animation: cr-build 420ms var(--ease-out) both; animation-delay: calc(150ms + var(--i) * 80ms); }
+.article-cover.is-playing[data-cover='convivial-rules'] .cr-seg-gone { animation: cr-build 420ms var(--ease-out) 550ms both, cr-remove 600ms var(--ease-in-out) 2.4s both; }
+.article-cover.is-playing[data-cover='convivial-rules'] .cr-ghost { animation: cr-fade 300ms linear 2.7s both; }
+.article-cover.is-playing[data-cover='convivial-rules'] .cr-dot { animation: cr-walk var(--dur-scene) var(--ease-in-out) both; }
+@keyframes cr-build { from { transform: scaleY(0); } }
+@keyframes cr-remove { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-14px); } }
+@keyframes cr-fade { from { opacity: 0; } }
+@keyframes cr-walk {
+  0%, 25% { transform: translate(-232px, 134px); opacity: 0; }
+  30% { opacity: 1; }
+  50%, 62% { transform: translate(-122px, 86px); }
+  100% { transform: none; opacity: 1; }
+}

@@ -58,7 +58,11 @@ const resolvedOgImage = ogImage ?? staticOgImage(staticPage ?? 'home', locale);
     <meta charset="utf-8" />
     <script is:inline>
       // 動きを減らす設定でなければ、出現やパララックスを有効にする（JavaScript がないときは最終状態のまま）
-      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion-ok');
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('motion-ok');
+        // 動きの JS が読めなかったときに、隠したままにしない
+        setTimeout(() => { if (!document.documentElement.dataset.motionReady) document.documentElement.classList.remove('motion-ok'); }, 2500);
+      }
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />

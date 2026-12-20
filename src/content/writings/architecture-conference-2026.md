@@ -1,5 +1,6 @@
 ---
 title: "Architecture Conference 2026: Reflections"
+coverId: "c4-zoom"
 locale: en
 description: "What I took away from Architecture Conference 2026, from design principles and AI agents to data mesh and the C4 model."
 publishedAt: 2026-11-28

@@ -1,5 +1,6 @@
 ---
 title: "「似ているから」という理由で抽象化するのが危険なわけ"
+coverId: "shared-knowledge"
 locale: ja
 description: "DRYとSRPは、抽象化が共有された知識と共通の変更理由に従うときに、真の相乗効果を発揮します。"
 publishedAt: 2026-07-25

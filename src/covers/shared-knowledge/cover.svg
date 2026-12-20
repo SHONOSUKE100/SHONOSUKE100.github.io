@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g stroke="#08232d" stroke-width="1.5" fill="#f8f2e8"><rect x="28" y="40" width="84" height="100"/><rect x="208" y="40" width="84" height="100"/></g>
+<g class="sk-links" stroke="#24434a" stroke-width="1"><path pathLength="1" d="M112 76 H130"/><path pathLength="1" d="M190 76 H208"/></g>
+<rect class="sk-shared" x="130" y="58" width="60" height="36" fill="#f8f2e8" stroke="#08232d" stroke-width="1.5"/>
+<rect class="sk-k sk-k-a" x="140" y="69" width="40" height="14" fill="#08232d" style="--dx:-90px"/>
+<rect class="sk-k sk-k-b" x="140" y="69" width="40" height="14" fill="#08232d" style="--dx:90px"/>
+<rect class="sk-like sk-like-a" x="50" y="104" width="40" height="14" fill="#648b90" stroke="#08232d" stroke-width="1"/>
+<rect class="sk-like sk-like-b" x="230" y="104" width="40" height="14" fill="#b9cbc6" stroke="#08232d" stroke-width="1"/>
+<circle class="sk-ripple" cx="70" cy="111" r="18" stroke="#ffad09" stroke-width="1.5" opacity="0"/>
+<circle class="sk-dot" cx="96" cy="104" r="5" fill="#ffad09" stroke="#08232d" stroke-width="1.5"/>
+</svg>

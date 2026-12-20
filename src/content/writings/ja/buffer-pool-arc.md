@@ -1,5 +1,6 @@
 ---
 title: "LRU と LFU と ARC、ヒット率で勝つのはどれか"
+coverId: "cache-eviction"
 locale: ja
 description: "データベースのバッファプールで使われるキャッシュの追い出し方式を、4つのワークロードで実験して比べる"
 publishedAt: 2026-11-22

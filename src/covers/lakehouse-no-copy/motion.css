@@ -1,0 +1,11 @@
+/* コピーせずに同じデータを使う：アプリは行を書き、分析は同じテーブルを列で読む。交わる所がいちばん新しいデータ */
+.article-cover.is-playing[data-cover='lakehouse-no-copy'] .lh-row { animation: lh-write 320ms var(--ease-out) both; animation-delay: calc(300ms + var(--i) * 110ms); }
+.article-cover.is-playing[data-cover='lakehouse-no-copy'] .lh-col { animation: lh-scan 320ms var(--ease-out) both; animation-delay: calc(1.6s + var(--i) * 120ms); }
+.article-cover.is-playing[data-cover='lakehouse-no-copy'] .lh-hit { animation: lh-hit 360ms var(--ease-out) 2.5s both; }
+.article-cover.is-playing[data-cover='lakehouse-no-copy'] .lh-dot { transform-box: fill-box; transform-origin: 50% 100%; animation: lh-pop 420ms var(--ease-spring) 2.7s both; }
+.article-cover.is-playing[data-cover='lakehouse-no-copy'] .lh-bar { transform-box: fill-box; transform-origin: 50% 100%; animation: lh-grow 420ms var(--ease-out) both; animation-delay: calc(3.1s + var(--i) * 110ms); }
+@keyframes lh-write { from { fill: #f8f2e8; } }
+@keyframes lh-scan { from { fill: #f8f2e8; } }
+@keyframes lh-hit { from { fill: #f8f2e8; } }
+@keyframes lh-pop { from { transform: scale(0); } }
+@keyframes lh-grow { from { transform: scaleY(0); } }

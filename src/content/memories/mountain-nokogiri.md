@@ -1,9 +1,9 @@
 ---
-# 下書き：日付・登頂したか・写真を確かめてから draft: false にする（DESIGN.md「登山の記録」）
+# 下書き：登頂したか（summitReached）と本文を確かめてから draft: false にする（DESIGN.md「登山の記録」）
 title: "Mount Nokogiri"
 locale: en
 # date: YYYY-MM-DD
-summary: "To be written."
+summary: "A mountain on the Boso Peninsula."
 categories: ["mountain"]
 latitude: 35.16028
 longitude: 139.84083
@@ -16,4 +16,4 @@ mountain:
 draft: true
 ---
 
-<!-- TODO: route, who you went with, what you saw. -->
+To be written.

@@ -1,0 +1,15 @@
+/* 同じ知識だけをまとめる：同じ知識の部品は共有され、見た目が似ているだけの部品は別のまま。変更は片方にだけ届く */
+.article-cover.is-playing[data-cover='shared-knowledge'] .sk-k { animation: sk-merge 900ms var(--ease-in-out) 300ms both; }
+.article-cover.is-playing[data-cover='shared-knowledge'] .sk-shared { transform-box: fill-box; transform-origin: center; animation: sk-appear 420ms var(--ease-out) 900ms both; }
+.article-cover.is-playing[data-cover='shared-knowledge'] .sk-links path { stroke-dasharray: 1; animation: sk-draw 500ms var(--ease-out) 1.3s both; }
+.article-cover.is-playing[data-cover='shared-knowledge'] .sk-like-a { animation: sk-try-a 900ms var(--ease-in-out) 1.8s both; }
+.article-cover.is-playing[data-cover='shared-knowledge'] .sk-like-b { animation: sk-try-b 900ms var(--ease-in-out) 1.8s both; }
+.article-cover.is-playing[data-cover='shared-knowledge'] .sk-dot { animation: sk-change 1s var(--ease-in-out) 2.8s both; }
+.article-cover.is-playing[data-cover='shared-knowledge'] .sk-ripple { transform-box: fill-box; transform-origin: center; animation: sk-ripple 600ms var(--ease-out) 3.7s forwards; }
+@keyframes sk-merge { from { transform: translate(var(--dx), -16px); } }
+@keyframes sk-appear { from { transform: scale(.6); opacity: 0; } }
+@keyframes sk-draw { from { stroke-dashoffset: 1; } }
+@keyframes sk-try-a { 50% { transform: translateX(34px); } }
+@keyframes sk-try-b { 50% { transform: translateX(-34px); } }
+@keyframes sk-change { from { transform: translate(64px, -86px); opacity: 0; } 20% { opacity: 1; } }
+@keyframes sk-ripple { from { transform: scale(.4); opacity: 1; } to { transform: scale(1.3); opacity: 0; } }

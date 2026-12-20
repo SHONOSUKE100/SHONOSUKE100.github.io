@@ -1,19 +1,20 @@
 ---
-# 下書き：日付・登頂したか・写真を確かめてから draft: false にする（DESIGN.md「登山の記録」）
 title: "武甲山"
 locale: ja
-# date: YYYY-MM-DD
-summary: "（あとで書く）"
+date: 2026-10-11
+summary: "秩父の街を見下ろす、標高1304mの山頂。"
 categories: ["mountain"]
 latitude: 35.95167
 longitude: 139.09778
 locationLabel: "武甲山（埼玉県）"
 elevationMeters: 1304
-images: []
+images:
+  - src: "/images/memories/mountain-buko/buko-summit-post.jpg"
+    alt: "標高1304mと書かれた武甲山の山頂の標柱と、眼下に広がる秩父の街"
 mountain:
   ids: ["buko"]
-  # summitReached: true
-draft: true
+  summitReached: true
+draft: false
 ---
 
-<!-- TODO: ルート、一緒に行った人、見たもの。 -->
+山頂の標柱には「標高1304m」。柵の向こうには、秋晴れの空の下に秩父の盆地がまるごと広がっていました。

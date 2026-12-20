@@ -1,5 +1,6 @@
 ---
 title: "How Machines See What Can't Be Written as a Formula: Cat Faces, Neuron Patterns, and the Textures of Nature"
+coverId: "texture-features"
 locale: en
 description: "Inside an image model trained on photos, there is no definition of a cat or a leaf. Instead there is a vocabulary of patterns. I check this with three experiments: where a model looks in cat photos, what patterns individual channels respond to, and redrawing bark, leaves, and honeycomb from feature statistics alone."
 publishedAt: 2026-12-04

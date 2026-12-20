@@ -1,5 +1,6 @@
 ---
 title: "To Avoid Being Used by Our Tools"
+coverId: "convivial-tools"
 locale: en
 description: "To avoid being used by our tools. Designing products that allow us to choose, reshape, and let go of our tools."
 publishedAt: 2026-08-24

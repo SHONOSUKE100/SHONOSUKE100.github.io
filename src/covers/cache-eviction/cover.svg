@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g class="ce-ghost-1" stroke="#24434a" stroke-width="1" stroke-dasharray="2 2"><rect x="26" y="74" width="13" height="22"/><rect x="41" y="74" width="13" height="22"/><rect x="56" y="74" width="13" height="22"/></g>
+<g class="ce-ghost-2" stroke="#24434a" stroke-width="1" stroke-dasharray="2 2"><rect x="247" y="74" width="13" height="22"/><rect x="262" y="74" width="13" height="22"/><rect x="277" y="74" width="13" height="22"/></g>
+<rect class="ce-evicted" x="56" y="74" width="13" height="22" fill="#b9cbc6" opacity=".45" stroke="#08232d" stroke-width="1" style="--dx:28px"/>
+<g class="ce-slots">
+<rect class="ce-slot" x="84" y="74" width="13" height="22" fill="#b9cbc6" stroke="#08232d" stroke-width="1" style="--i:0"/>
+<rect class="ce-slot" x="99" y="74" width="13" height="22" fill="#b9cbc6" stroke="#08232d" stroke-width="1" style="--i:1"/>
+<rect class="ce-slot" x="114" y="74" width="13" height="22" fill="#b9cbc6" stroke="#08232d" stroke-width="1" style="--i:2"/>
+<rect class="ce-slot" x="129" y="74" width="13" height="22" fill="#b9cbc6" stroke="#08232d" stroke-width="1" style="--i:3"/>
+<rect class="ce-slot ce-shift" x="144" y="74" width="13" height="22" fill="#b9cbc6" stroke="#08232d" stroke-width="1" style="--i:4"/>
+<rect class="ce-slot ce-shift" x="159" y="74" width="13" height="22" fill="#b9cbc6" stroke="#08232d" stroke-width="1" style="--i:5"/>
+<rect class="ce-slot" x="174" y="74" width="13" height="22" fill="#648b90" stroke="#08232d" stroke-width="1" style="--i:6"/>
+<rect class="ce-slot" x="189" y="74" width="13" height="22" fill="#648b90" stroke="#08232d" stroke-width="1" style="--i:7"/>
+<rect class="ce-slot" x="204" y="74" width="13" height="22" fill="#648b90" stroke="#08232d" stroke-width="1" style="--i:8"/>
+<rect class="ce-slot" x="219" y="74" width="13" height="22" fill="#648b90" stroke="#08232d" stroke-width="1" style="--i:9"/>
+</g>
+<path d="M84 108 H170" stroke="#b9cbc6" stroke-width="3" class="ce-t1"/><path d="M176 108 H232" stroke="#648b90" stroke-width="3" class="ce-t2"/>
+<g class="ce-divider" style="--dx:-30px"><path d="M173 64 V116" stroke="#ffad09" stroke-width="2.25"/><circle class="ce-dot" cx="173" cy="58" r="5" fill="#ffad09" stroke="#08232d" stroke-width="1.5"/></g>
+<g class="ce-requests" fill="#08232d"><rect x="87" y="81" width="7" height="7" style="--i:0"/><rect x="102" y="81" width="7" height="7" style="--i:1"/></g>
+</svg>

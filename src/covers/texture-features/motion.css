@@ -1,0 +1,19 @@
+/* 式で書けない質感：模様を特徴の統計（どの模様がどれだけあるか）に分け、並びの違う同じ質感を描き直す */
+.article-cover.is-playing[data-cover='texture-features'] .tf-dot { animation: tf-scan var(--dur-scene) var(--ease-in-out) both; }
+.article-cover.is-playing[data-cover='texture-features'] .tf-stats rect { transform-box: fill-box; transform-origin: 50% 100%; animation: tf-count 520ms var(--ease-out) both; animation-delay: calc(1.3s + var(--i) * 120ms); }
+.article-cover.is-playing[data-cover='texture-features'] .tf-synth > * { transform-box: fill-box; transform-origin: center; animation: tf-place 360ms var(--ease-spring) both; animation-delay: calc(2.2s + var(--i) * 75ms); }
+@keyframes tf-count { from { transform: scaleY(0); } }
+@keyframes tf-place { from { transform: scale(0); opacity: 0; } }
+@keyframes tf-scan {
+  0% { transform: translate(-254px, 12px); opacity: 0; }
+  5% { transform: translate(-254px, 12px); opacity: 1; }
+  14% { transform: translate(-194px, 12px); }
+  19% { transform: translate(-194px, 32px); }
+  28% { transform: translate(-254px, 32px); }
+  33% { transform: translate(-254px, 52px); }
+  42% { transform: translate(-194px, 52px); }
+  47% { transform: translate(-194px, 72px); }
+  52% { transform: translate(-254px, 72px); }
+  60% { transform: translate(-130px, 30px); }
+  100% { transform: none; opacity: 1; }
+}

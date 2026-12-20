@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path class="cr-trail" d="M44 160 C90 150 120 128 150 108 S196 70 214 56 S258 32 276 26" stroke="#24434a" stroke-width="1.25" stroke-dasharray="1.5 5"/>
+<g class="cr-fence">
+<g class="cr-seg" style="--i:0"><path d="M30 86 V104 M56 86 V104" stroke="#08232d" stroke-width="1.5"/><path d="M30 90 H56 M30 99 H56" stroke="#08232d" stroke-width="1.25"/></g>
+<g class="cr-seg" style="--i:1"><path d="M56 86 V104 M82 86 V104" stroke="#08232d" stroke-width="1.5"/><path d="M56 90 H82 M56 99 H82" stroke="#08232d" stroke-width="1.25"/></g>
+<g class="cr-seg" style="--i:2"><path d="M82 86 V104 M108 86 V104" stroke="#08232d" stroke-width="1.5"/><path d="M82 90 H108 M82 99 H108" stroke="#08232d" stroke-width="1.25"/></g>
+<g class="cr-seg" style="--i:3"><path d="M108 86 V104 M134 86 V104" stroke="#08232d" stroke-width="1.5"/><path d="M108 90 H134 M108 99 H134" stroke="#08232d" stroke-width="1.25"/></g>
+<g class="cr-seg" style="--i:4"><path d="M134 86 V104 M160 86 V104" stroke="#08232d" stroke-width="1.5"/><path d="M134 90 H160 M134 99 H160" stroke="#08232d" stroke-width="1.25"/></g>
+<g class="cr-seg cr-seg-gone" style="--i:5" opacity="0"><path d="M160 86 V104 M186 86 V104" stroke="#08232d" stroke-width="1.5"/><path d="M160 90 H186 M160 99 H186" stroke="#08232d" stroke-width="1.25"/></g>
+<g class="cr-seg" style="--i:6"><path d="M186 86 V104 M212 86 V104" stroke="#08232d" stroke-width="1.5"/><path d="M186 90 H212 M186 99 H212" stroke="#08232d" stroke-width="1.25"/></g>
+<g class="cr-seg" style="--i:7"><path d="M212 86 V104 M238 86 V104" stroke="#08232d" stroke-width="1.5"/><path d="M212 90 H238 M212 99 H238" stroke="#08232d" stroke-width="1.25"/></g>
+<g class="cr-seg" style="--i:8"><path d="M238 86 V104 M264 86 V104" stroke="#08232d" stroke-width="1.5"/><path d="M238 90 H264 M238 99 H264" stroke="#08232d" stroke-width="1.25"/></g>
+<g class="cr-seg" style="--i:9"><path d="M264 86 V104 M290 86 V104" stroke="#08232d" stroke-width="1.5"/><path d="M264 90 H290 M264 99 H290" stroke="#08232d" stroke-width="1.25"/></g>
+<path class="cr-ghost" d="M160 90 H186 M160 99 H186" stroke="#24434a" stroke-width="1" stroke-dasharray="2 3" opacity=".5"/>
+<path d="M160 86 V104 M186 86 V104" stroke="#08232d" stroke-width="1.5"/>
+</g>
+<circle class="cr-dot" cx="276" cy="26" r="5" fill="#ffad09" stroke="#08232d" stroke-width="1.5"/>
+</svg>

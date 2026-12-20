@@ -46,6 +46,7 @@ const base = ja ? '/ja' : '';
   modifiedTime={post.data.updatedAt}
   alternates={counterpart ? [{ href: writingHref(counterpart), locale: otherLocale }] : []}
 >
+  <div class="reading-progress" aria-hidden="true"></div>
   <div class="article-page shell">
     <header class="article-header">
       <p class="article-path"><a href={`${base}/writing/`}>~/writing</a><span>/{slug}</span></p>
@@ -76,7 +77,7 @@ const base = ja ? '/ja' : '';
           </details>
         </aside>
       )}
-      <article class="prose">
+      <article class="prose" data-reading-progress>
         <Content />
       </article>
     </div>

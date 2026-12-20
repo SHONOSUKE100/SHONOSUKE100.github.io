@@ -1,0 +1,13 @@
+/* 道具に使われない：人が中心にいて、道具を選び（つなぐ）、作り変え（向きを変える）、手放す（棚に戻す） */
+.article-cover.is-playing[data-cover='convivial-tools'] .ct-m4 { animation: ct-choose 800ms var(--ease-out) 300ms both; }
+.article-cover.is-playing[data-cover='convivial-tools'] .ct-link-m4 { stroke-dasharray: 1; animation: ct-draw 400ms var(--ease-out) 1s both; }
+.article-cover.is-playing[data-cover='convivial-tools'] .ct-m2 { transform-box: fill-box; transform-origin: center; animation: ct-reshape 700ms var(--ease-spring) 1.6s both; }
+.article-cover.is-playing[data-cover='convivial-tools'] .ct-m3 { animation: ct-release 1s var(--ease-in-out) 2.4s both; }
+.article-cover.is-playing[data-cover='convivial-tools'] .ct-ghost-link { animation: ct-unlink 1s linear 2.4s both; }
+.article-cover.is-playing[data-cover='convivial-tools'] .ct-hub { transform-box: fill-box; transform-origin: center; animation: ct-breathe 600ms var(--ease-out) 3.5s both; }
+@keyframes ct-choose { from { transform: translate(-80px, 20px); opacity: 0; } }
+@keyframes ct-draw { from { stroke-dashoffset: 1; } }
+@keyframes ct-reshape { from { transform: rotate(-90deg); } }
+@keyframes ct-release { from { transform: translate(-43px, -65px); } }
+@keyframes ct-unlink { from { stroke-dasharray: none; opacity: 1; } 60% { opacity: 1; } }
+@keyframes ct-breathe { 50% { transform: scale(1.25); } }
